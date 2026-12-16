@@ -1,0 +1,1708 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Work / From Thought to Form | Koodins</title>
+    <meta
+      name="description"
+      content="Six projects by Rihards Kudins: websites for an audiovisual creator and a psychology practice, electronics, repair, research and everyday objects."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Koodins" />
+    <meta property="og:title" content="Work / From Thought to Form | Koodins" />
+    <meta
+      property="og:description"
+      content="Six projects by Rihards Kudins: websites for an audiovisual creator and a psychology practice, electronics, repair, research and everyday objects."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="stylesheet" href="assets/site-chrome.css" />
+    <style>
+      :root {
+        --paper: #f5eedd;
+        --ink: #202523;
+        --blue: #274e9d;
+        --red: #c4323d;
+        --jade: #a9d5c5;
+        --rule: #b4afa2;
+        --marta: #0d121d;
+        --pink: #eca5cb;
+        --cyan: #35e0e7;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: Jost, "Gill Sans MT", "Trebuchet MS", Cabin, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid var(--red);
+        outline-offset: 5px;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure {
+        margin: 0;
+      }
+      .frame {
+        max-width: 1600px;
+        padding-inline: clamp(20px, 4.4vw, 72px);
+        margin: auto;
+      }
+      .mono,
+      .eyebrow,
+      .meta {
+        font:
+          12px/1.5 "Courier New",
+          monospace;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+      }
+      .hero-work {
+        padding: 54px 0 48px;
+        position: relative;
+        overflow: hidden;
+        border-bottom: 1px solid var(--ink);
+      }
+      .work-top {
+        display: grid;
+        grid-template-columns: 1.45fr 0.8fr;
+        gap: 4vw;
+        align-items: end;
+      }
+      .hero-work h1 {
+        font-size: clamp(57px, 7.1vw, 112px);
+        letter-spacing: -0.085em;
+        line-height: 0.86;
+        font-weight: 800;
+        margin: 30px 0 26px;
+      }
+      .hero-work h1 span {
+        color: var(--blue);
+      }
+      .hero-work .statement {
+        font:
+          italic clamp(23px, 2.1vw, 34px)/1.2 Georgia,
+          serif;
+        max-width: 680px;
+      }
+      .hero-art {
+        width: 100%;
+        max-height: 350px;
+        display: block;
+      }
+      .intro-meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        align-items: end;
+        border-top: 1px solid var(--rule);
+        padding-top: 16px;
+        margin-top: 36px;
+      }
+      .intro-meta p {
+        max-width: 650px;
+        font-size: 15px;
+      }
+      .directory {
+        padding-block: 40px 76px;
+      }
+      .directory-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 30px;
+      }
+      .filter-set,
+      .view-set {
+        display: flex;
+        gap: 0;
+        flex-wrap: wrap;
+      }
+      .filter-set button,
+      .view-set button {
+        border: 1px solid var(--ink);
+        margin-right: -1px;
+        background: transparent;
+        color: var(--ink);
+        padding: 9px 14px;
+        font-size: 12px;
+        letter-spacing: 0.035em;
+      }
+      .filter-set button[aria-pressed="true"],
+      .view-set button[aria-pressed="true"] {
+        background: var(--ink);
+        color: var(--paper);
+      }
+      .catalogue {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 28px 24px;
+      }
+      .project-card {
+        grid-column: span 6;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        border-top: 2px solid var(--ink);
+        padding-top: 12px;
+        scroll-margin-top: 20px;
+      }
+      .project-card:nth-child(1) {
+        grid-column: span 7;
+      }
+      .project-card:nth-child(2) {
+        grid-column: span 5;
+      }
+      .project-card:nth-child(3) {
+        grid-column: span 5;
+      }
+      .project-card:nth-child(4) {
+        grid-column: span 7;
+      }
+      .project-card:nth-child(5) {
+        grid-column: span 7;
+      }
+      .project-card:nth-child(6) {
+        grid-column: span 5;
+      }
+      .project-card[hidden] {
+        display: none;
+      }
+      .card-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .card-meta strong {
+        font-size: 22px;
+        color: var(--accent);
+      }
+      .cover {
+        position: relative;
+        overflow: hidden;
+        background: var(--accent);
+        aspect-ratio: 1.75;
+        display: block;
+        isolation: isolate;
+      }
+      .cover img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.35s;
+      }
+      .cover:hover img,
+      .project-card:hover .cover img {
+        transform: scale(1.035);
+      }
+      .cover:after {
+        content: "↗";
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        background: var(--accent);
+        color: var(--arrow, #fff);
+        font-size: 27px;
+        padding: 3px 14px;
+        line-height: 1.4;
+        z-index: 4;
+      }
+      .cover-label {
+        position: absolute;
+        left: 12px;
+        top: 12px;
+        color: #fff;
+        background: #202523;
+        padding: 4px 7px;
+        font:
+          10px/1.4 "Courier New",
+          monospace;
+        text-transform: uppercase;
+        z-index: 3;
+      }
+      .card-body {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: start;
+        gap: 8px 14px;
+        padding-block: 18px 10px;
+      }
+      .card-body h2 {
+        font-size: clamp(25px, 2.7vw, 41px);
+        letter-spacing: -0.055em;
+        line-height: 1.05;
+      }
+      .card-body p {
+        grid-column: 1/-1;
+        max-width: 65ch;
+        color: #424842;
+        font-size: 15px;
+      }
+      .status {
+        font:
+          10px/1.4 "Courier New",
+          monospace;
+        border: 1px solid var(--rule);
+        padding: 5px 8px;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .action-row {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-top: 9px;
+      }
+      .action-row a,
+      .link {
+        border-bottom: 1px solid currentColor;
+        padding-bottom: 3px;
+        font-weight: 600;
+        font-size: 13px;
+        color: var(--blue);
+      }
+      .project-card details {
+        margin-top: 10px;
+        border-top: 1px solid var(--rule);
+        padding: 10px 0 0;
+        font-size: 14px;
+        color: #424842;
+      }
+      .project-card summary {
+        cursor: pointer;
+        font-weight: bold;
+        color: var(--ink);
+      }
+      .project-card details p {
+        margin-top: 9px;
+      }
+      .catalogue.list {
+        display: block;
+      }
+      .catalogue.list .project-card {
+        display: grid;
+        grid-template-columns: minmax(160px, 1fr) minmax(0, 2fr);
+        gap: 8px 24px;
+        margin-bottom: 24px;
+      }
+      .catalogue.list .project-card[hidden] {
+        display: none;
+      }
+      .catalogue.list .card-meta {
+        grid-column: 1/-1;
+      }
+      .catalogue.list .cover {
+        grid-column: 1;
+        grid-row: 2/5;
+      }
+      .catalogue.list .card-body,
+      .catalogue.list .action-row,
+      .catalogue.list details {
+        grid-column: 2;
+      }
+      .catalogue.list .card-body {
+        padding: 0;
+      }
+      .catalogue.list .card-body h2 {
+        font-size: clamp(25px, 3vw, 40px);
+      }
+      .work-end {
+        padding: 44px 0;
+        background: var(--jade);
+        border-top: 1px solid var(--ink);
+      }
+      .work-end .frame {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 30px;
+      }
+      .work-end p {
+        font:
+          italic clamp(25px, 3vw, 43px)/1.15 Georgia,
+          serif;
+        max-width: 700px;
+      }
+      .work-end a {
+        border-bottom: 1px solid currentColor;
+        white-space: nowrap;
+      }
+      .study {
+        border-top: 2px solid var(--ink);
+        padding-top: 12px;
+      }
+      .study h3 {
+        font-size: 24px;
+        line-height: 1.1;
+        letter-spacing: -0.045em;
+        margin: 8px 0;
+      }
+      .study p {
+        font-size: 14px;
+        color: #464b45;
+        line-height: 1.55;
+        margin-top: 10px;
+      }
+      .skip {
+        position: absolute;
+        left: -9999px;
+      }
+      .skip:focus {
+        left: 10px;
+        top: 10px;
+        z-index: 99;
+        background: white;
+        padding: 8px;
+      }
+      @media (max-width: 950px) {
+        .hero-work h1 {
+          font-size: clamp(55px, 8vw, 85px);
+        }
+        .project-card:nth-child(n) {
+          grid-column: span 6;
+        }
+        .card-body {
+          grid-template-columns: 1fr;
+        }
+        .status {
+          justify-self: start;
+        }
+        .hero-art {
+          max-height: 270px;
+        }
+      }
+      @media (max-width: 600px) {
+        .work-top {
+          grid-template-columns: 1fr;
+        }
+        .hero-work {
+          padding: 32px 0;
+        }
+        .hero-work h1 {
+          margin: 22px 0;
+          font-size: clamp(48px, 13vw, 72px);
+        }
+        .hero-art {
+          max-height: 180px;
+          width: 72%;
+          margin-left: auto;
+        }
+        .intro-meta {
+          display: block;
+        }
+        .intro-meta .mono {
+          display: block;
+          margin-top: 12px;
+        }
+        .catalogue {
+          grid-template-columns: 1fr;
+          gap: 26px;
+        }
+        .project-card:nth-child(n) {
+          grid-column: 1;
+        }
+        .card-body {
+          grid-template-columns: 1fr auto;
+        }
+        .card-body h2 {
+          font-size: 29px;
+        }
+        .card-body .status {
+          font-size: 9px;
+          white-space: normal;
+        }
+        .catalogue.list .project-card {
+          grid-template-columns: 1fr;
+        }
+        .catalogue.list .cover,
+        .catalogue.list .card-body,
+        .catalogue.list .action-row,
+        .catalogue.list details {
+          grid-column: 1;
+          grid-row: auto;
+        }
+        .filter-set button,
+        .view-set button {
+          padding: 8px 10px;
+        }
+        .work-end .frame {
+          display: block;
+        }
+        .work-end a {
+          display: inline-block;
+          margin-top: 18px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto !important;
+          transition: none !important;
+        }
+      }
+      .static-cover:after {
+        display: none;
+      }
+      .project-card#painted-city .cover img {
+        object-position: center 48%;
+      }
+      .project-card#everyday-objects .cover img {
+        object-position: center 45%;
+      } /* V18 / functional grid / consistent baseline, undistorted archive photographs */
+      :root {
+        --marta: #060a12;
+        --pink: #e3a0c5;
+        --cyan: #36e7f0;
+      }
+      .frame {
+        max-width: 1440px;
+        padding-inline: clamp(20px, 4vw, 64px);
+      }
+      .work-top {
+        grid-template-columns: 2fr 1fr;
+        gap: 32px;
+        align-items: center;
+      }
+      .hero-work {
+        padding-block: 48px 32px;
+      }
+      .hero-work h1 {
+        font-size: clamp(54px, 6.3vw, 96px);
+        line-height: 0.94;
+        letter-spacing: -0.065em;
+        margin: 18px 0 18px;
+      }
+      .hero-work .statement {
+        font-family: Jost, "Gill Sans MT", "Trebuchet MS", Cabin, sans-serif;
+        font-style: normal;
+        font-size: clamp(18px, 1.8vw, 26px);
+        font-weight: 400;
+        letter-spacing: -0.02em;
+      }
+      .hero-art {
+        max-height: none;
+        display: block;
+        aspect-ratio: 8/5;
+      }
+      .intro-meta {
+        margin-top: 28px;
+        align-items: center;
+      }
+      .directory {
+        padding-block: 32px 64px;
+      }
+      .directory-top {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .view-set {
+        justify-self: end;
+      }
+      .catalogue {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 44px 24px;
+        align-items: stretch;
+      }
+      .catalogue:not(.list) .project-card:nth-child(n) {
+        grid-column: auto;
+        display: grid;
+        grid-template-rows: auto auto auto 1fr auto auto;
+        align-content: start;
+        gap: 0;
+        min-width: 0;
+      }
+      .catalogue:not(.list) .project-card[hidden] {
+        display: none;
+      }
+      .card-meta {
+        min-height: 32px;
+        margin: 0 0 12px;
+        align-items: center;
+      }
+      .card-meta strong {
+        font-size: 26px;
+        line-height: 1;
+      }
+      .cover {
+        aspect-ratio: 4/3;
+        background: #e3dac5;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        border: 1px solid #b4afa2;
+      }
+      .cover img {
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        transform: none !important;
+        align-self: center;
+        justify-self: center;
+      }
+      .cover:after {
+        font-size: 20px;
+        padding: 2px 10px;
+      }
+      .cover-label {
+        position: static;
+        background: transparent;
+        color: #515951;
+        font-size: 10px;
+        min-height: 28px;
+        padding: 6px 0 0;
+        line-height: 1.4;
+      }
+      .card-body {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 14px 0 14px;
+        border-bottom: 1px solid var(--rule);
+      }
+      .card-body h2 {
+        font-size: clamp(24px, 2.3vw, 34px);
+        line-height: 1.08;
+        letter-spacing: -0.045em;
+        min-height: 2.16em;
+      }
+      .card-body p {
+        font-size: 15px;
+        line-height: 1.55;
+        max-width: none;
+      }
+      .status {
+        font-size: 10px;
+        white-space: normal;
+        border: 0;
+        border-left: 3px solid var(--accent);
+        padding: 2px 8px;
+        line-height: 1.4;
+        color: #394039;
+      }
+      .project-card .action-row {
+        min-height: 39px;
+        margin-top: 12px;
+        align-items: flex-start;
+      }
+      .project-card details {
+        margin-top: 0;
+        min-width: 0;
+      }
+      .project-card summary {
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .project-card#painted-city .cover img {
+        max-width: 307px;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+      }
+      .project-card#painted-city .cover {
+        background: #ddd2b9;
+      }
+      .catalogue.list .project-card {
+        grid-template-columns: minmax(160px, 1fr) minmax(0, 2fr);
+        column-gap: 28px;
+        grid-template-rows: auto auto auto auto auto;
+        align-items: start;
+      }
+      .catalogue.list .cover {
+        grid-row: 2/5;
+      }
+      .catalogue.list .cover-label {
+        grid-column: 1;
+        grid-row: 5;
+      }
+      .catalogue.list .card-body h2 {
+        min-height: 0;
+      }
+      .catalogue.list .card-body {
+        border: 0;
+      }
+      .catalogue.list .project-card > .action-row {
+        grid-column: 2;
+        grid-row: 3;
+      }
+      .catalogue.list .project-card > details {
+        grid-column: 2;
+        grid-row: 4;
+      }
+      .work-end p {
+        font-family: Jost, "Gill Sans MT", "Trebuchet MS", Cabin, sans-serif;
+        font-style: normal;
+        letter-spacing: -0.04em;
+        font-weight: 600;
+      } /* A case study is a sequence, not an exhibition collage. */
+      .study {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        padding-top: 0;
+        border-top: 0;
+      }
+      .study h3 {
+        font-size: 22px;
+        min-height: 2.2em;
+        line-height: 1.1;
+        margin-top: 13px;
+      }
+      .study > .action-row {
+        margin-top: auto;
+        padding-top: 14px;
+      }
+      @media (max-width: 1000px) {
+        .catalogue {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .directory-top {
+          grid-template-columns: 1fr auto;
+        }
+        .directory-top #count {
+          grid-column: 1;
+          grid-row: 2;
+        }
+        .view-set {
+          grid-column: 2;
+          grid-row: 1;
+        }
+        .card-body h2 {
+          min-height: 0;
+        }
+      }
+      @media (max-width: 600px) {
+        .work-top {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        .hero-work {
+          padding-block: 32px 24px;
+        }
+        .hero-work h1 {
+          font-size: clamp(48px, 12vw, 70px);
+        }
+        .hero-art {
+          width: 100%;
+          max-height: 180px;
+          margin: 0;
+        }
+        .catalogue {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+        .directory-top {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          gap: 12px;
+        }
+        .directory-top #count {
+          order: 2;
+        }
+        .view-set {
+          order: 3;
+        }
+        .catalogue.list .project-card {
+          grid-template-columns: 1fr;
+          grid-template-rows: auto;
+        }
+        .catalogue.list .project-card > .cover,
+        .catalogue.list .project-card > .cover-label,
+        .catalogue.list .project-card > .card-body,
+        .catalogue.list .project-card > .action-row,
+        .catalogue.list .project-card > details {
+          grid-column: 1;
+          grid-row: auto;
+        }
+        .study h3 {
+          min-height: 0;
+        }
+      } /* Keep the original image aspect ratio inside the fixed catalogue module. */
+      .cover > img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        object-position: center !important;
+      }
+      .project-card#painted-city .cover > img {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 100%;
+        height: 100%;
+        max-width: 307px;
+        max-height: 410px;
+        object-fit: contain;
+      }
+      @supports (grid-template-rows: subgrid) {
+        @media (min-width: 601px) {
+          .catalogue:not(.list) {
+            row-gap: 0;
+          }
+          .catalogue:not(.list) .project-card:nth-child(n) {
+            grid-row: span 6;
+            grid-template-rows: subgrid;
+            padding-bottom: 36px;
+          }
+          .catalogue:not(.list) .project-card .card-body {
+            height: 100%;
+          }
+          .catalogue:not(.list) .project-card .action-row {
+            align-self: start;
+          }
+          .catalogue:not(.list) .project-card details {
+            align-self: start;
+          }
+        }
+      } /* V19 / Bauhaus catalogue: graphic signs aligned to the modular grid */
+      .work-page .directory-top {
+        position: relative;
+        border-bottom: 1px solid var(--rule);
+        padding-bottom: 18px;
+      }
+      .work-page .card-meta {
+        display: grid;
+        grid-template-columns: 42px minmax(0, 1fr) 55px;
+        align-items: center;
+        gap: 10px;
+        min-height: 54px;
+        margin-bottom: 12px;
+      }
+      .work-page .card-meta strong {
+        font-size: 32px;
+        letter-spacing: -0.075em;
+        color: var(--ink);
+      }
+      .work-page .card-meta > span {
+        justify-self: start;
+        font-size: 11px;
+        letter-spacing: 0.045em;
+        line-height: 1.35;
+      }
+      .work-page .catalogue-sign {
+        display: block;
+        width: 55px;
+        height: 42px;
+        justify-self: end;
+      }
+      .work-page .project-card {
+        border-top: 3px solid var(--accent);
+        position: relative;
+      }
+      .work-page .cover {
+        border: 0;
+        background: #e8dfca;
+      }
+      .work-page .cover:after {
+        background: var(--accent);
+        min-width: 33px;
+        text-align: center;
+      }
+      .work-page .status {
+        border-left: 0;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .work-page .status:before {
+        content: "";
+        display: block;
+        width: 8px;
+        height: 8px;
+        background: var(--accent);
+        flex: none;
+      }
+      .work-page .project-card:nth-child(2n) .status:before {
+        border-radius: 50%;
+      }
+      .work-page .catalogue.list .project-card {
+        border-top: 1px solid var(--rule);
+        padding-top: 14px;
+        margin-bottom: 22px;
+      }
+      .work-page .catalogue.list .card-meta {
+        grid-template-columns: 42px minmax(0, 1fr) 55px;
+        background: linear-gradient(90deg, var(--accent) 0 3px, transparent 3px);
+        padding-left: 12px;
+      }
+      .work-page .catalogue.list .cover {
+        max-height: 300px;
+      }
+      .work-page .filter-set button {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .filter-glyph {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        background: var(--glyph);
+        flex: none;
+      }
+      .filter-glyph.circle {
+        border-radius: 50%;
+      }
+      .filter-glyph.triangle {
+        clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      }
+      .filter-glyph.ring {
+        background: transparent;
+        border: 2px solid var(--glyph);
+        border-radius: 50%;
+      }
+      .work-page .filter-set button[aria-pressed="true"] .filter-glyph {
+        --glyph: #f5eedd !important;
+      }
+      .work-page .catalogue-key {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 0;
+        margin: 0 0 22px;
+        border-top: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+        min-height: 43px;
+      }
+      .work-page .catalogue-key > div {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 10px;
+        border-right: 1px solid var(--rule);
+        min-width: 0;
+        font:
+          10px/1.4 "Courier New",
+          monospace;
+        text-transform: uppercase;
+      }
+      .work-page .catalogue-key > div:last-child {
+        border-right: 0;
+      }
+      .catalogue-key svg {
+        width: 24px;
+        height: 24px;
+        flex: none;
+      }
+      @media (max-width: 1000px) {
+        .work-page .catalogue-key {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .work-page .catalogue-key > div:nth-child(3) {
+          border-right: 0;
+        }
+        .work-page .catalogue-key > div:nth-child(-n + 3) {
+          border-bottom: 1px solid var(--rule);
+        }
+      }
+      @media (max-width: 600px) {
+        .work-page .catalogue-key {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .work-page .catalogue-key > div:nth-child(n) {
+          border-right: 1px solid var(--rule);
+          border-bottom: 1px solid var(--rule);
+        }
+        .work-page .catalogue-key > div:nth-child(2n) {
+          border-right: 0;
+        }
+        .work-page .catalogue-key > div:nth-child(n + 5) {
+          border-bottom: 0;
+        }
+        .work-page .card-meta {
+          grid-template-columns: 40px 1fr 48px;
+        }
+        .work-page .catalogue-sign {
+          width: 48px;
+        }
+      } /* V22: quieter, more legible site navigation */ /* V23: geometric, regular-weight portfolio navigation only. */
+      .design-annotation {
+        position: relative;
+        isolation: isolate;
+        width: min(100%, 340px);
+        margin: 24px 0 3px auto;
+        padding: 12px 15px 13px;
+        background: var(--annotation-paper);
+        color: var(--annotation-ink);
+        border: 1px solid var(--annotation-line);
+        box-shadow: 3px 4px 0 #252c2418;
+        transform: rotate(-1deg);
+        text-align: left;
+        line-height: 1.35;
+        z-index: 3;
+      }
+      .design-annotation > span {
+        font:
+          10px/1.3 "Courier New",
+          monospace;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 5px;
+      }
+      .design-annotation strong {
+        display: block;
+        font:
+          600 14px/1.3 Georgia,
+          serif;
+        letter-spacing: 0;
+        text-transform: none;
+        color: var(--annotation-ink);
+      }
+      .design-annotation p {
+        font:
+          13px/1.4 Georgia,
+          serif !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+        margin: 5px 0 0 !important;
+        color: var(--annotation-ink) !important;
+      }
+      .design-annotation .annotation-arrow {
+        position: absolute;
+        right: 100%;
+        top: 7px;
+        width: 52px;
+        height: 36px;
+        color: var(--annotation-line);
+        overflow: visible;
+        pointer-events: none;
+      }
+      @media (max-width: 600px) {
+        .design-annotation {
+          margin: 18px 0 5px auto;
+          transform: none;
+          max-width: 100%;
+        }
+        .design-annotation .annotation-arrow {
+          display: none;
+        }
+      } /*koodins-img-ratio*/
+      :where(img[width][height]) {
+        height: auto;
+      }
+    </style>
+    <style>
+      /* V20 / original design documentation */
+      .export-gallery {
+        border-top: 2px solid var(--ink);
+        margin-top: 30px;
+        padding-top: 17px;
+      }
+      .gallery-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+      .gallery-heading h3 {
+        font-size: 25px;
+        line-height: 1.15;
+        letter-spacing: -0.035em;
+        margin: 5px 0;
+      }
+      .gallery-heading .mono {
+        color: var(--blue);
+      }
+      .gallery-controls {
+        display: flex;
+        gap: 12px;
+        align-items: end;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .gallery-controls label {
+        font:
+          11px/1.4 "Courier New",
+          monospace;
+        text-transform: uppercase;
+        display: grid;
+        gap: 5px;
+        flex: 1;
+        min-width: 135px;
+      }
+      .gallery-controls select,
+      .gallery-open {
+        border: 1px solid var(--ink);
+        color: var(--ink);
+        background: var(--paper);
+        font:
+          14px Jost,
+          "Gill Sans MT",
+          "Trebuchet MS",
+          Cabin,
+          sans-serif;
+        min-height: 42px;
+        padding: 9px;
+        max-width: 100%;
+        border-radius: 0;
+      }
+      .gallery-open {
+        background: var(--ink);
+        color: var(--paper);
+        font-weight: bold;
+      }
+      .gallery-preview {
+        border: 0;
+        padding: 12px;
+        background: #e7ddc9;
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        cursor: zoom-in;
+        min-height: 100px;
+      }
+      .gallery-preview img {
+        width: auto;
+        max-width: 100%;
+        height: auto;
+        max-height: 480px;
+        object-fit: contain;
+      }
+      .gallery-meta {
+        margin-top: 8px;
+        color: #4e554d;
+      }
+      .export-dialog {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: min(96vw, 1500px);
+        height: 94vh;
+        max-width: none;
+        max-height: none;
+        border: 1px solid #827b69;
+        background: #f5eedd;
+        color: #202523;
+        padding: 0;
+        overflow: hidden;
+      }
+      .export-dialog::backdrop {
+        background: #080b13d9;
+      }
+      .dialog-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 10px 16px;
+        border-bottom: 1px solid #bbb2a2;
+        background: #f5eedd;
+        min-height: 55px;
+      }
+      .dialog-bar strong {
+        font-size: 14px;
+      }
+      .dialog-actions {
+        display: flex;
+        gap: 7px;
+        flex: none;
+      }
+      .dialog-actions button {
+        background: #202523;
+        color: #f5eedd;
+        border: 0;
+        padding: 7px 12px;
+        font-size: 13px;
+      }
+      .dialog-scroll {
+        overflow: auto;
+        height: calc(100% - 58px);
+        padding: 16px;
+        background: #dcd5c7;
+        overscroll-behavior: contain;
+      }
+      .dialog-scroll img {
+        max-width: 100%;
+        height: auto;
+        margin: 0 auto;
+        display: block;
+      }
+      .dialog-scroll.native img {
+        max-width: none;
+        margin: 0;
+      }
+      .gallery-open:hover {
+        background: var(--blue);
+      }
+      .project-card#eva-stikane .cover img,
+      .project-card#marta .cover img {
+        object-fit: contain !important;
+        max-height: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        transform: none !important;
+      }
+      @media (max-width: 600px) {
+        .gallery-controls {
+          gap: 8px;
+        }
+        .gallery-open {
+          width: 100%;
+        }
+        .gallery-heading h3 {
+          font-size: 21px;
+        }
+        .gallery-preview {
+          padding: 6px;
+        }
+        .gallery-preview img {
+          max-height: 320px;
+        }
+        .dialog-bar {
+          padding: 8px;
+          align-items: flex-start;
+        }
+        .dialog-bar strong {
+          font-size: 12px;
+        }
+        .dialog-actions button {
+          padding: 7px;
+          font-size: 11px;
+        }
+        .dialog-scroll {
+          padding: 8px;
+        }
+      } /* V27: only primary portfolio navigation. */
+    </style>
+  </head>
+  <body class="work-page">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="frame">
+        <a aria-label="Home" class="site-tag" href="index.html"
+          ><img alt="Koodins" src="assets/1255b9132312.png" /></a
+        ><span class="edition">A personal exhibition / 2026</span>
+        <nav aria-label="Portfolio navigation">
+          <a aria-current="page" href="work.html">work</a><a href="archive.html">archive</a
+          ><a href="research.html">research</a><a href="about.html">about</a
+          ><a href="contact.html">contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero-work">
+        <div class="frame">
+          <div class="work-top">
+            <div>
+              <span class="eyebrow" style="color: var(--blue)"
+                >The Nature of Things / 02 / Work</span
+              >
+              <h1>From thought<br />to <span>form.</span></h1>
+              <p class="statement">An idea finds its purpose through execution.</p>
+            </div>
+            <svg
+              aria-label="Bauhaus-inspired modular study of form and function"
+              class="hero-art"
+              role="img"
+              viewbox="0 0 480 300"
+            >
+              <path d="M0 0H480V300H0Z" fill="#e9e0cb"></path>
+              <path d="M0 0H160V150H0Z" fill="#274e9d"></path>
+              <circle cx="80" cy="75" fill="#f5eedd" r="54"></circle>
+              <path d="M160 0H320V150H160Z" fill="#f4cb69"></path>
+              <path d="M160 150L320 0V150Z" fill="#c4323d"></path>
+              <path d="M320 0H480V150H320Z" fill="#202523"></path>
+              <path d="M346 26H454V124H346Z" fill="#a9d5c5"></path>
+              <path d="M0 150H160V300H0Z" fill="#a9d5c5"></path>
+              <path d="M0 300L160 150H0Z" fill="#274e9d"></path>
+              <path d="M160 150H320V300H160Z" fill="#f5eedd"></path>
+              <circle cx="240" cy="225" fill="#c4323d" r="54"></circle>
+              <path d="M320 150H480V300H320Z" fill="#f4cb69"></path>
+              <path d="M320 150L480 300H320Z" fill="#202523"></path>
+              <path
+                d="M0 0H480V300H0ZM160 0V300M320 0V300M0 150H480"
+                fill="none"
+                stroke="#202523"
+                stroke-width="1"
+              ></path>
+            </svg>
+          </div>
+          <div class="intro-meta">
+            <p>
+              Six bodies of work through which I have explored design, technology and research. They
+              are quite different from one another, yet all come from a desire to understand and
+              improve things.
+            </p>
+            <span class="mono">01 / 06 / Selected work</span>
+          </div>
+          <aside
+            aria-label="Artistic direction"
+            class="design-annotation"
+            style="
+              --annotation-paper: #f3e5c3;
+              --annotation-ink: #263b61;
+              --annotation-line: #9a662e;
+            "
+          >
+            <svg aria-hidden="true" class="annotation-arrow" viewbox="0 0 64 42">
+              <path
+                d="M62 33C40 39 34 8 5 10M5 10l12-6M5 10l10 9"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.6"
+              ></path></svg
+            ><span>Artistic direction</span><strong>Bauhaus · Functionalism</strong>
+            <p>Modular grids, geometric composition and form following purpose.</p>
+          </aside>
+        </div>
+      </section>
+      <section aria-label="Selected projects" class="directory frame">
+        <div class="directory-top">
+          <div aria-label="Filter work" class="filter-set">
+            <button aria-pressed="true" data-filter="all" type="button">
+              <span aria-hidden="true" class="filter-glyph ring" style="--glyph: #202523"></span
+              >All</button
+            ><button aria-pressed="false" data-filter="digital" type="button">
+              <span aria-hidden="true" class="filter-glyph" style="--glyph: #274e9d"></span
+              >Digital</button
+            ><button aria-pressed="false" data-filter="technical" type="button">
+              <span aria-hidden="true" class="filter-glyph circle" style="--glyph: #356e5c"></span
+              >Technology</button
+            ><button aria-pressed="false" data-filter="physical" type="button">
+              <span aria-hidden="true" class="filter-glyph triangle" style="--glyph: #815c10"></span
+              >Physical</button
+            ><button aria-pressed="false" data-filter="research" type="button">
+              <span aria-hidden="true" class="filter-glyph ring" style="--glyph: #c4323d"></span
+              >Research
+            </button>
+          </div>
+          <span aria-live="polite" class="mono" id="count">06 / 06 projects</span>
+          <div aria-label="Catalogue view" class="view-set">
+            <button aria-pressed="true" data-view="grid">Grid</button
+            ><button aria-pressed="false" data-view="list">List</button>
+          </div>
+        </div>
+        <div aria-label="Project disciplines" class="catalogue-key">
+          <div>
+            <svg aria-hidden="true" class="key-icon" focusable="false" viewbox="0 0 60 42">
+              <rect fill="#274e9d" height="40" width="40" x="1" y="1"></rect>
+              <circle cx="41" cy="21" fill="#c4323d" r="20"></circle>
+              <path d="M21 1v40" stroke="#f5eedd" stroke-width="2"></path></svg
+            ><span>Digital identity</span>
+          </div>
+          <div>
+            <svg aria-hidden="true" class="key-icon" focusable="false" viewbox="0 0 60 42">
+              <rect fill="#f4cb69" height="40" width="40" x="1" y="1"></rect>
+              <path d="M1 41L41 1v40Z" fill="#a55177"></path>
+              <circle cx="47" cy="10" fill="#274e9d" r="9"></circle></svg
+            ><span>Digital service</span>
+          </div>
+          <div>
+            <svg aria-hidden="true" class="key-icon" focusable="false" viewbox="0 0 60 42">
+              <circle cx="20" cy="21" fill="#356e5c" r="20"></circle>
+              <rect fill="#f4cb69" height="18" width="38" x="20" y="12"></rect>
+              <path d="M8 21H58" stroke="#202523" stroke-width="2"></path></svg
+            ><span>Electronic systems</span>
+          </div>
+          <div>
+            <svg aria-hidden="true" class="key-icon" focusable="false" viewbox="0 0 60 42">
+              <circle cx="21" cy="21" fill="#c4323d" r="20"></circle>
+              <circle cx="21" cy="21" fill="#f5eedd" r="9"></circle>
+              <path d="M41 1L59 21L41 41Z" fill="#202523"></path></svg
+            ><span>Repair</span>
+          </div>
+          <div>
+            <svg aria-hidden="true" class="key-icon" focusable="false" viewbox="0 0 60 42">
+              <rect fill="#815c10" height="40" width="28" x="1" y="1"></rect>
+              <rect fill="#f4cb69" height="20" width="29" x="30" y="1"></rect>
+              <rect fill="#274e9d" height="19" width="29" x="30" y="22"></rect></svg
+            ><span>Functional objects</span>
+          </div>
+          <div>
+            <svg aria-hidden="true" class="key-icon" focusable="false" viewbox="0 0 60 42">
+              <path d="M1 41L21 1L41 41Z" fill="#274e9d"></path>
+              <path d="M19 41L39 1L59 41Z" fill="#c4323d"></path>
+              <circle cx="39" cy="21" fill="#f4cb69" r="7"></circle></svg
+            ><span>Speculative research</span>
+          </div>
+        </div>
+        <div class="catalogue" id="catalogue">
+          <article
+            class="project-card"
+            data-category="digital"
+            id="marta"
+            style="--accent: #274e9d"
+          >
+            <div class="card-meta">
+              <strong class="mono">01</strong><span class="mono">Digital design</span
+              ><svg aria-hidden="true" class="catalogue-sign" focusable="false" viewbox="0 0 60 42">
+                <rect fill="#274e9d" height="40" width="40" x="1" y="1"></rect>
+                <circle cx="41" cy="21" fill="#c4323d" r="20"></circle>
+                <path d="M21 1v40" stroke="#f5eedd" stroke-width="2"></path>
+              </svg>
+            </div>
+            <a aria-label="Read case study" class="cover" href="marta.html"
+              ><img
+                alt="Original Marta Productions final homepage"
+                src="assets/06f5591902ed.webp"
+                width="1440"
+                height="893" /></a
+            ><span class="cover-label">Original final Figma design / opening section</span>
+            <div class="card-body">
+              <h2>Marta Productions</h2>
+              <span class="status">Live website</span>
+              <p>
+                A website for an audiovisual creator. Through experimentation and feedback, we found
+                a way to express her creative identity online.
+              </p>
+            </div>
+            <div class="action-row"><a href="marta.html">Read case study ↗</a></div>
+          </article>
+          <article
+            class="project-card"
+            data-category="digital"
+            id="eva-stikane"
+            style="--accent: #a55177"
+          >
+            <div class="card-meta">
+              <strong class="mono">02</strong><span class="mono">Digital design</span
+              ><svg aria-hidden="true" class="catalogue-sign" focusable="false" viewbox="0 0 60 42">
+                <rect fill="#f4cb69" height="40" width="40" x="1" y="1"></rect>
+                <path d="M1 41L41 1v40Z" fill="#a55177"></path>
+                <circle cx="47" cy="10" fill="#274e9d" r="9"></circle>
+              </svg>
+            </div>
+            <a aria-label="Read case study" class="cover" href="eva.html"
+              ><img
+                alt="Original Eva Stikane final homepage"
+                src="assets/177fc0c822d5.webp"
+                width="1440"
+                height="893" /></a
+            ><span class="cover-label">Original final Figma design / opening section</span>
+            <div class="card-body">
+              <h2>Eva Stikane</h2>
+              <span class="status">Live website</span>
+              <p>
+                A website for a psychology practice, developed through many iterations, from
+                WordPress to Cloudflare. I also worked on reaching Latvian- and Russian-speaking
+                audiences.
+              </p>
+            </div>
+            <div class="action-row"><a href="eva.html">Read case study ↗</a></div>
+          </article>
+          <article
+            class="project-card"
+            data-category="technical"
+            id="studies-in-making"
+            style="--accent: #356e5c"
+          >
+            <div class="card-meta">
+              <strong class="mono">03</strong><span class="mono">Creative technology</span
+              ><svg aria-hidden="true" class="catalogue-sign" focusable="false" viewbox="0 0 60 42">
+                <circle cx="20" cy="21" fill="#356e5c" r="20"></circle>
+                <rect fill="#f4cb69" height="18" width="38" x="20" y="12"></rect>
+                <path d="M8 21H58" stroke="#202523" stroke-width="2"></path>
+              </svg>
+            </div>
+            <a aria-label="Explore Studies in Making" class="cover" href="studies.html"
+              ><img
+                alt="Original Arduino and LCD experiment"
+                src="assets/2a9f92c59e83.webp"
+                loading="lazy"
+                decoding="async"
+                width="2200"
+                height="1238" /></a
+            ><span class="cover-label">Original hardware</span>
+            <div class="card-body">
+              <h2>Studies in Making</h2>
+              <span class="status">Mixed outcomes</span>
+              <p>
+                My experiments with electronics, programming and physical interaction, from working
+                games and sensors to a wireless robotic arm.
+              </p>
+            </div>
+            <div class="action-row"><a href="studies.html">Explore the laboratory ↗</a></div>
+            <details>
+              <summary>Project overview</summary>
+              <p>
+                The games and sensor experiments worked on physical hardware. The wireless arm also
+                taught me where my understanding of mechanical construction needed to improve.
+              </p>
+            </details>
+          </article>
+          <article
+            class="project-card"
+            data-category="technical"
+            id="anatomy-of-a-repair"
+            style="--accent: #c4323d"
+          >
+            <div class="card-meta">
+              <strong class="mono">04</strong><span class="mono">Engineering &amp; repair</span
+              ><svg aria-hidden="true" class="catalogue-sign" focusable="false" viewbox="0 0 60 42">
+                <circle cx="21" cy="21" fill="#c4323d" r="20"></circle>
+                <circle cx="21" cy="21" fill="#f5eedd" r="9"></circle>
+                <path d="M41 1L59 21L41 41Z" fill="#202523"></path>
+              </svg>
+            </div>
+            <a aria-label="Open Anatomy of a Repair" class="cover" href="repair.html"
+              ><img
+                alt="Original photograph of opened hub motor"
+                src="assets/904023635bf4.webp"
+                loading="lazy"
+                decoding="async"
+                width="1650"
+                height="2200" /></a
+            ><span class="cover-label">Original repair documentation</span>
+            <div class="card-body">
+              <h2>Anatomy of a Repair</h2>
+              <span class="status">Repair documented</span>
+              <p>
+                An attempt to understand and repair an e-bike motor with damaged wiring, rather than
+                simply replace it.
+              </p>
+            </div>
+            <div class="action-row"><a href="repair.html">Explore the repair ↗</a></div>
+            <details>
+              <summary>Project overview</summary>
+              <p>
+                I checked for shorts, replaced damaged wires, soldered the connections and put the
+                mechanism back together.
+              </p>
+            </details>
+          </article>
+          <article
+            class="project-card"
+            data-category="physical"
+            id="everyday-objects"
+            style="--accent: #815c10"
+          >
+            <div class="card-meta">
+              <strong class="mono">05</strong><span class="mono">Functional design</span
+              ><svg aria-hidden="true" class="catalogue-sign" focusable="false" viewbox="0 0 60 42">
+                <rect fill="#815c10" height="40" width="28" x="1" y="1"></rect>
+                <rect fill="#f4cb69" height="20" width="29" x="30" y="1"></rect>
+                <rect fill="#274e9d" height="19" width="29" x="30" y="22"></rect>
+              </svg>
+            </div>
+            <div class="cover static-cover">
+              <img
+                alt="Green painted pallet coffee table with castor wheels"
+                src="assets/b17bb3b66bf3.webp"
+                loading="lazy"
+                decoding="async"
+                width="1448"
+                height="1086"
+              />
+            </div>
+            <span class="cover-label">Original shelving photograph</span>
+            <div class="card-body">
+              <h2>Everyday Objects, Reimagined</h2>
+              <span class="status">Built objects</span>
+              <p>Objects and spaces I have changed to better suit the way I live and work.</p>
+            </div>
+            <div class="action-row"><a href="objects.html">Explore everyday objects ↗</a></div>
+            <details>
+              <summary>Project overview</summary>
+              <p>
+                Shelving, a coffee table made from a pallet and an adapted electric standing desk.
+                Each began with something I wanted to improve or make for myself.
+              </p>
+            </details>
+          </article>
+          <article
+            class="project-card"
+            data-category="research"
+            id="painted-city"
+            style="--accent: #274e9d"
+          >
+            <div class="card-meta">
+              <strong class="mono">06</strong><span class="mono">Speculative design</span
+              ><svg aria-hidden="true" class="catalogue-sign" focusable="false" viewbox="0 0 60 42">
+                <path d="M1 41L21 1L41 41Z" fill="#274e9d"></path>
+                <path d="M19 41L39 1L59 41Z" fill="#c4323d"></path>
+                <circle cx="39" cy="21" fill="#f4cb69" r="7"></circle>
+              </svg>
+            </div>
+            <div class="cover static-cover">
+              <img
+                alt="Bijlmer wayfinding fieldwork from group logbook"
+                src="assets/2d5899bcacff.jpg"
+                loading="lazy"
+                decoding="async"
+                width="307"
+                height="410"
+              />
+            </div>
+            <span class="cover-label">Group logbook / fieldwork</span>
+            <div class="card-body">
+              <h2>The Painted City</h2>
+              <span class="status">Group research</span>
+              <p>
+                What would happen if we could no longer rely on digital navigation? A group
+                investigation into how art and architecture might help us find our way.
+              </p>
+            </div>
+            <a class="action-row" href="painted.html">View project ↗</a>
+            <details>
+              <summary>Project overview</summary>
+              <p>
+                We explored the Bijlmer, discussed the ethical implications and developed a
+                speculative concept together, including its interpretation and script.
+              </p>
+            </details>
+          </article>
+        </div>
+      </section>
+      <section class="work-end">
+        <div class="frame"><a href="index.html">Return to The Nature of Things ↗</a></div>
+      </section>
+    </main>
+    <script>
+      const cards = [...document.querySelectorAll(".project-card")],
+        filters = [...document.querySelectorAll("[data-filter]")];
+      function filter(v) {
+        filters.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === v)));
+        let n = 0;
+        cards.forEach((c) => {
+          c.hidden = v !== "all" && c.dataset.category !== v;
+          if (!c.hidden) n++;
+        });
+        document.getElementById("count").textContent =
+          String(n).padStart(2, "0") + " / 06 projects";
+      }
+      filters.forEach((b) => b.addEventListener("click", () => filter(b.dataset.filter)));
+      document.querySelectorAll("[data-view]").forEach((b) =>
+        b.addEventListener("click", () => {
+          document.getElementById("catalogue").classList.toggle("list", b.dataset.view === "list");
+          document
+            .querySelectorAll("[data-view]")
+            .forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        }),
+      );
+      if (location.hash) {
+        const c = document.getElementById(location.hash.slice(1));
+        if (c) {
+          const d = c.querySelector("details");
+          if (d) d.open = true;
+        }
+      }
+    </script>
+    <footer class="footer">
+      <div class="frame">
+        <span>Koodins / The Nature of Things</span><span>Independent creative practice</span
+        ><a href="index.html">Back to the exhibition ↑</a>
+      </div>
+    </footer>
+    <script>
+      (() => {
+        const dialog = document.createElement("dialog");
+        dialog.className = "export-dialog";
+        dialog.innerHTML =
+          '<div class="dialog-bar"><strong id="dialog-title"></strong><div class="dialog-actions"><button type="button" id="zoom-mode">Actual size</button><button type="button" id="close-export">Close ×</button></div></div><div class="dialog-scroll"><img alt=""></div>';
+        dialog.setAttribute("aria-labelledby", "dialog-title");
+        document.body.append(dialog);
+        const panel = dialog.querySelector(".dialog-scroll"),
+          large = panel.querySelector("img"),
+          zoom = dialog.querySelector("#zoom-mode");
+        let last = null;
+        function show(item, trigger) {
+          last = trigger;
+          dialog.querySelector("#dialog-title").textContent =
+            item.label + " / " + item.group + " / " + item.w + " × " + item.h;
+          large.src = item.src;
+          large.alt = item.label + " / " + item.group;
+          large.style.width = item.w + "px";
+          panel.classList.remove("native");
+          zoom.textContent = "Actual size";
+          dialog.showModal();
+          panel.scrollTop = 0;
+          panel.scrollLeft = 0;
+          dialog.querySelector("#close-export").focus();
+        }
+        zoom.addEventListener("click", () => {
+          const n = panel.classList.toggle("native");
+          zoom.textContent = n ? "Fit to window" : "Actual size";
+        });
+        dialog.querySelector("#close-export").addEventListener("click", () => dialog.close());
+        dialog.addEventListener("close", () => {
+          large.removeAttribute("src");
+          last?.focus();
+        });
+        for (const g of document.querySelectorAll(".export-gallery")) {
+          const items = JSON.parse(g.querySelector(".gallery-data").textContent),
+            group = g.querySelector(".gallery-group"),
+            screen = g.querySelector(".gallery-screen"),
+            preview = g.querySelector(".gallery-preview"),
+            img = preview.querySelector("img"),
+            meta = g.querySelector(".gallery-meta");
+          let item;
+          function sync() {
+            item = items[Number(screen.value)];
+            img.src = item.thumb;
+            img.alt = item.label + " / " + item.group;
+            meta.textContent =
+              item.group +
+              " / " +
+              item.label +
+              " / " +
+              item.w +
+              " × " +
+              item.h +
+              " px · opening section preview";
+          }
+          function choices() {
+            screen.replaceChildren(
+              ...items
+                .map((v, i) => ({ v, i }))
+                .filter((x) => x.v.group === group.value)
+                .map((x) => new Option(x.v.label, x.i)),
+            );
+            sync();
+          }
+          group.addEventListener("change", choices);
+          screen.addEventListener("change", sync);
+          for (const b of [preview, g.querySelector(".gallery-open")])
+            b.addEventListener("click", () => show(item, b));
+          choices();
+        }
+      })();
+    </script>
+  </body>
+</html>

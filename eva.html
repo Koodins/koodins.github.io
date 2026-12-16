@@ -1,0 +1,2129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Eva Stikane / Case Study | Koodins</title>
+    <meta
+      name="description"
+      content="Case study: designing and building a website for a psychology practice, from first feedback to a live site for Latvian and Russian speakers."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Koodins" />
+    <meta property="og:title" content="Eva Stikane / Case Study | Koodins" />
+    <meta
+      property="og:description"
+      content="Case study: designing and building a website for a psychology practice, from first feedback to a live site for Latvian and Russian speakers."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="stylesheet" href="assets/site-chrome.css" />
+    <style>
+      @font-face {
+        font-family: "Jost";
+        src: url(fonts/jost-var.woff) format("woff");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Newsreader";
+        src: url(fonts/newsreader-var.woff) format("woff");
+        font-weight: 200 800;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        src: url(fonts/jetbrains-mono-var.woff) format("woff");
+        font-weight: 100 800;
+        font-style: normal;
+        font-display: swap;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      .skip {
+        position: absolute;
+        left: -9999px;
+      }
+      .skip:focus {
+        left: 10px;
+        top: 10px;
+        z-index: 99;
+        background: #fff;
+        color: #202523;
+        padding: 8px;
+      }
+      .frame {
+        max-width: 1440px;
+        padding-inline: clamp(20px, 4vw, 64px);
+        margin: auto;
+      }
+      .ic {
+        display: inline-block;
+        width: 0.78em;
+        height: 0.78em;
+        margin-left: 0.42em;
+        background: currentColor;
+        vertical-align: -0.02em;
+        -webkit-mask: var(--m) center/contain no-repeat;
+        mask: var(--m) center/contain no-repeat;
+      }
+      .ic.ext {
+        --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12L12 4M5.5 4H12v6.5'/%3E%3C/svg%3E");
+      }
+      .ic.go {
+        --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8h11M9 3.5L13.5 8 9 12.5'/%3E%3C/svg%3E");
+      }
+      .ic.back {
+        --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.5 8h-11M7 3.5L2.5 8 7 12.5'/%3E%3C/svg%3E");
+      }
+      .ic.back {
+        margin-left: 0;
+        margin-right: 0.42em;
+      }
+      .export-dialog {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: min(96vw, 1500px);
+        height: 94vh;
+        max-width: none;
+        max-height: none;
+        border: 1px solid var(--d-line);
+        background: var(--d-bg);
+        color: var(--d-ink);
+        padding: 0;
+        overflow: hidden;
+      }
+      .export-dialog::backdrop {
+        background: #080b13e6;
+      }
+      .dialog-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--d-line);
+        background: var(--d-bg);
+        min-height: 55px;
+      }
+      .dialog-bar strong {
+        font: 500 14px/1.3 var(--sans);
+      }
+      .dialog-actions {
+        display: flex;
+        gap: 7px;
+        flex: none;
+      }
+      .dialog-actions button {
+        background: var(--d-btn);
+        color: var(--d-btn-ink);
+        border: 0;
+        padding: 8px 14px;
+        font: 500 13px var(--sans);
+      }
+      .dialog-scroll {
+        overflow: auto;
+        height: calc(100% - 58px);
+        padding: 16px;
+        background: var(--d-scroll);
+        overscroll-behavior: contain;
+      }
+      .dialog-scroll img {
+        max-width: 100%;
+        height: auto;
+        margin: 0 auto;
+        display: block;
+      }
+      .dialog-scroll.native img {
+        max-width: none;
+        margin: 0;
+      }
+      @media (max-width: 600px) {
+        .dialog-bar {
+          padding: 8px;
+          align-items: flex-start;
+        }
+        .dialog-bar strong {
+          font-size: 12px;
+        }
+        .dialog-actions button {
+          padding: 7px;
+          font-size: 11px;
+        }
+        .dialog-scroll {
+          padding: 8px;
+        }
+      }
+      :root {
+        --e-cream: #fefaf1;
+        --e-brown: #3b2214;
+        --e-bronze: #523623;
+        --e-gold: #e5ac4c;
+        --e-pale: #f3eadb;
+        --e-muted: #705848;
+        --e-line: #e1d6c6;
+        --serif: "Newsreader", Georgia, "Times New Roman", serif;
+        --sans: "Jost", "Gill Sans MT", "Trebuchet MS", Cabin, sans-serif;
+        --d-bg: #fefaf1;
+        --d-ink: #3b2214;
+        --d-line: #b9a98f;
+        --d-scroll: #e1d6c6;
+        --d-btn: #3b2214;
+        --d-btn-ink: #fefaf1;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 70px;
+      }
+      body {
+        margin: 0;
+        background: var(--e-cream);
+        color: var(--e-brown);
+        font: 400 20px/1.6 var(--serif);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure,
+      dl,
+      dd,
+      ol,
+      ul {
+        margin: 0;
+        padding: 0;
+      }
+      ol,
+      ul {
+        list-style: none;
+      }
+      button,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      main a:focus-visible,
+      main button:focus-visible,
+      main summary:focus-visible,
+      main select:focus-visible,
+      main [tabindex]:focus-visible {
+        outline: 3px solid var(--e-bronze);
+        outline-offset: 4px;
+      }
+      .lab {
+        font: 500 12px/1.4 var(--sans);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--e-bronze);
+      }
+      .tl {
+        font: 500 16px/1.4 var(--sans);
+        color: var(--e-bronze);
+        border-bottom: 2px solid var(--e-gold);
+        padding-bottom: 3px;
+        display: inline-block;
+      }
+      .tl:hover {
+        background: #e5ac4c33;
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px 30px;
+        margin-top: clamp(22px, 2.6vw, 34px);
+      } /* hero: one calm sentence, light page */
+      .hero {
+        padding-block: clamp(26px, 3.4vw, 48px) clamp(52px, 6vw, 96px);
+      }
+      .crumb {
+        margin-bottom: clamp(34px, 6vw, 84px);
+      }
+      .crumb a {
+        border-bottom: 1px solid currentColor;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 6.3fr) minmax(0, 5.7fr);
+        gap: clamp(32px, 5vw, 80px);
+        align-items: end;
+      }
+      .hero .name {
+        display: block;
+        margin-bottom: clamp(16px, 2.2vw, 30px);
+      }
+      .hero .tagline {
+        display: block;
+        font: 300 clamp(44px, 6.7vw, 110px)/1 var(--serif);
+        letter-spacing: -0.028em;
+      }
+      .lede {
+        font-size: clamp(20px, 1.65vw, 24px);
+        line-height: 1.55;
+        max-width: 31em;
+        margin-top: clamp(24px, 3vw, 42px);
+        color: #4a3626;
+      }
+      .shot img {
+        border: 1px solid var(--e-line);
+        box-shadow: 0 34px 60px -38px #3b2214aa;
+        background: #fff;
+      }
+      .shot figcaption,
+      .cap {
+        font: 400 13px/1.45 var(--sans);
+        color: var(--e-muted);
+        margin-top: 10px;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin-top: clamp(48px, 6vw, 92px);
+        border-top: 1px solid var(--e-brown);
+      }
+      .facts > div {
+        padding: 18px 24px 0 0;
+      }
+      .facts dt {
+        font: 500 12px/1.4 var(--sans);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--e-bronze);
+        margin-bottom: 6px;
+      }
+      .facts dd {
+        font-size: 18px;
+        line-height: 1.45;
+      }
+      .direction {
+        margin-top: clamp(28px, 3.4vw, 48px);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+        gap: 12px 24px;
+        align-items: baseline;
+        border-left: 3px solid var(--e-gold);
+        padding-left: 18px;
+      }
+      .direction strong {
+        font: 400 22px/1.3 var(--serif);
+        display: block;
+      }
+      .direction p {
+        font-size: 17px;
+        line-height: 1.5;
+        color: var(--e-muted);
+        margin-top: 2px;
+      } /* the thread: five steps, replacing tabs and next-links */
+      .thread {
+        position: fixed;
+        left: max(10px, calc((100vw - 1440px) / 2 + 12px));
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 20;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.35s;
+      }
+      .thread.on {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .thread ol {
+        position: relative;
+        display: grid;
+        gap: 22px;
+      }
+      .thread ol::before {
+        content: "";
+        position: absolute;
+        left: 4.5px;
+        top: 6px;
+        bottom: 6px;
+        width: 1px;
+        background: var(--e-brown);
+        opacity: 0.3;
+      }
+      .thread a {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font: 500 11px/1 var(--sans);
+        letter-spacing: 0.08em;
+        color: var(--e-muted);
+        padding: 4px 6px 4px 0;
+      }
+      .thread a::before {
+        content: "";
+        flex: none;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: 1.5px solid var(--e-bronze);
+        background: var(--e-cream);
+        transition:
+          transform 0.25s,
+          background 0.25s;
+      }
+      .thread .t {
+        position: absolute;
+        left: 100%;
+        margin-left: 2px;
+        white-space: nowrap;
+        background: var(--e-brown);
+        color: var(--e-cream);
+        padding: 6px 10px;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateX(-4px);
+        transition:
+          opacity 0.2s,
+          transform 0.2s;
+        letter-spacing: 0.06em;
+      }
+      .thread a:hover .t,
+      .thread a:focus-visible .t {
+        opacity: 1;
+        transform: none;
+      }
+      .thread i {
+        font-style: normal;
+      }
+      .thread a.is-current {
+        color: var(--e-brown);
+      }
+      .thread a.is-current::before {
+        background: var(--e-gold);
+        transform: scale(1.35);
+      }
+      .thread a.done::before {
+        background: var(--e-bronze);
+      } /* steps */
+      .step {
+        padding-block: clamp(72px, 10vw, 150px);
+        border-top: 1px solid var(--e-line);
+      }
+      .step-head {
+        margin-bottom: clamp(30px, 4vw, 56px);
+      }
+      .step-head .lab {
+        display: block;
+        margin-bottom: 16px;
+      }
+      .step h2 {
+        font: 300 clamp(40px, 5.7vw, 88px)/1.02 var(--serif);
+        letter-spacing: -0.025em;
+        max-width: 13ch;
+      }
+      .prose {
+        max-width: 34em;
+      }
+      .prose p {
+        font-size: clamp(19px, 1.5vw, 22px);
+        line-height: 1.68;
+      }
+      .offset {
+        margin-left: calc(100% / 12 * 3);
+      }
+      .sub {
+        font: 400 clamp(26px, 2.4vw, 34px)/1.2 var(--serif);
+        letter-spacing: -0.012em;
+        margin: 0 0 18px;
+      }
+      .sub.mt {
+        margin-top: clamp(56px, 7vw, 104px);
+      }
+      @media (min-width: 1180px) {
+        .thread i {
+          display: none;
+        }
+      } /* brief */
+      .trio {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        gap: clamp(28px, 5vw, 96px);
+        margin-top: clamp(44px, 6vw, 88px);
+        align-items: stretch;
+      }
+      .trio .art {
+        background: var(--e-bronze);
+        padding: clamp(16px, 2.4vw, 32px);
+        display: grid;
+        align-items: center;
+      }
+      .trio .art svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .trio ol {
+        display: grid;
+        align-content: center;
+      }
+      .trio li {
+        padding: clamp(16px, 1.8vw, 24px) 0;
+        border-top: 1px solid var(--e-line);
+      }
+      .trio li:first-child {
+        border-top: 1px solid var(--e-brown);
+      }
+      .trio li:last-child {
+        border-bottom: 1px solid var(--e-line);
+      }
+      .trio h3 {
+        font: 400 clamp(24px, 2.2vw, 32px)/1.2 var(--serif);
+        letter-spacing: -0.012em;
+        margin: 6px 0 4px;
+      }
+      .trio p {
+        font-size: 18px;
+        line-height: 1.55;
+        color: #4a3626;
+      } /* iteration: marked-up feedback first, then the layouts settling */
+      .fb {
+        display: grid;
+        grid-template-columns: minmax(0, 8fr) minmax(0, 3.6fr);
+        grid-template-areas: "a c" "b c";
+        gap: clamp(20px, 3vw, 44px);
+        align-items: start;
+      }
+      .fb figure:nth-child(1) {
+        grid-area: a;
+      }
+      .fb figure:nth-child(2) {
+        grid-area: b;
+      }
+      .fb figure:nth-child(3) {
+        grid-area: c;
+      }
+      .fb img {
+        width: 100%;
+        border: 1px solid var(--e-line);
+      }
+      .fb .cap {
+        max-width: 30em;
+      }
+      .settle {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(16px, 2.4vw, 36px);
+        margin-top: clamp(24px, 3vw, 40px);
+      }
+      .stage-btn {
+        display: block;
+        width: 100%;
+        border: 1px solid var(--e-line);
+        background: var(--e-pale);
+        padding: clamp(6px, 0.9vw, 12px);
+        cursor: zoom-in;
+        transition:
+          border-color 0.25s,
+          transform 0.35s;
+      }
+      .stage-btn:hover {
+        border-color: var(--e-bronze);
+      }
+      .stage-btn img {
+        width: 100%;
+        aspect-ratio: 3/2;
+        object-fit: contain;
+        background: var(--e-pale);
+      }
+      .settle figure:nth-child(2) {
+        transition-delay: 0.12s;
+      }
+      .settle figure:nth-child(3) {
+        transition-delay: 0.24s;
+      } /* design */
+      .palette {
+        display: grid;
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        margin-top: clamp(40px, 5vw, 72px);
+        border: 1px solid var(--e-line);
+      }
+      .swatch {
+        min-height: clamp(180px, 20vw, 280px);
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: 2px;
+        font: 400 13px/1.35 var(--sans);
+        overflow-wrap: anywhere;
+      }
+      .swatch b {
+        font-weight: 500;
+        font-size: 14px;
+      }
+      .swatch span {
+        opacity: 0.85;
+        font-variant-numeric: tabular-nums;
+      }
+      .sitemap {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0 clamp(24px, 4vw, 64px);
+      }
+      .sitemap li {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        padding: 14px 0;
+        border-top: 1px solid var(--e-line);
+        min-width: 0;
+      }
+      .sitemap b {
+        font: 400 clamp(20px, 1.7vw, 24px)/1.25 var(--serif);
+      }
+      .sitemap span {
+        font: 400 15px/1.3 var(--sans);
+        color: var(--e-muted);
+        text-align: right;
+      } /* final */
+      .pair {
+        display: grid;
+        grid-template-columns: minmax(0, 3.69fr) minmax(0, 1fr);
+        gap: clamp(16px, 2.4vw, 32px);
+        align-items: start;
+        margin-top: clamp(40px, 5vw, 72px);
+      }
+      .pair img {
+        width: 100%;
+        border: 1px solid var(--e-line);
+        background: #fff;
+      } /* delivery: a path in three stops */
+      .path {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0;
+        margin-top: clamp(44px, 6vw, 88px);
+      }
+      .path li {
+        position: relative;
+        padding: 34px 28px 0 0;
+      }
+      .path li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        background: var(--e-bronze);
+      }
+      .path li:last-child::before {
+        background: var(--e-gold);
+        box-shadow: 0 0 0 1px var(--e-bronze);
+      }
+      .path li::after {
+        content: "";
+        position: absolute;
+        left: 21px;
+        right: 8px;
+        top: 6px;
+        height: 1px;
+        background: var(--e-bronze);
+        opacity: 0.45;
+      }
+      .path li:last-child::after {
+        display: none;
+      }
+      .path b {
+        display: block;
+        font: 400 clamp(24px, 2.2vw, 30px)/1.2 var(--serif);
+        margin-bottom: 6px;
+      }
+      .path span {
+        font: 400 16px/1.5 var(--sans);
+        color: #4a3626;
+      }
+      .learn {
+        margin-top: clamp(64px, 8vw, 128px);
+      }
+      .learn p {
+        font: 300 clamp(24px, 2.4vw, 34px)/1.5 var(--serif);
+        letter-spacing: -0.01em;
+        max-width: 28em;
+      } /* close */
+      .close {
+        background: var(--e-pale);
+        padding-block: clamp(72px, 9vw, 140px);
+        border-top: 1px solid var(--e-line);
+      }
+      .close h2 {
+        font: 300 clamp(42px, 6vw, 96px)/1.02 var(--serif);
+        letter-spacing: -0.028em;
+        max-width: 12ch;
+        margin: 16px 0 20px;
+      }
+      .close > .frame > p {
+        max-width: 30em;
+        color: #4a3626;
+      }
+      .close ul {
+        margin-top: clamp(36px, 5vw, 64px);
+        border-top: 1px solid var(--e-brown);
+        max-width: 760px;
+      }
+      .close li a {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--e-line);
+        font: 400 clamp(22px, 2.2vw, 30px)/1.2 var(--serif);
+        transition:
+          padding 0.25s,
+          background 0.25s;
+      }
+      .close li a:hover {
+        padding-inline: 14px;
+        background: #e5ac4c2b;
+      }
+      .close li .ic {
+        width: 22px;
+        height: 22px;
+        margin: 0;
+      } /* drawers and galleries */
+      .drawer {
+        border-top: 1px solid var(--e-brown);
+        margin-top: clamp(36px, 4.4vw, 64px);
+      }
+      .drawer + .drawer {
+        margin-top: 0;
+      }
+      .drawer:last-child {
+        border-bottom: 1px solid var(--e-brown);
+      }
+      .drawer summary {
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 20px 0;
+        cursor: pointer;
+        font: 500 16px/1.4 var(--sans);
+      }
+      .drawer summary::-webkit-details-marker {
+        display: none;
+      }
+      .drawer summary::after {
+        content: "";
+        flex: none;
+        width: 16px;
+        height: 16px;
+        background:
+          linear-gradient(currentColor, currentColor) center/100% 1.5px no-repeat,
+          linear-gradient(currentColor, currentColor) center/1.5px 100% no-repeat;
+      }
+      .drawer[open] summary::after {
+        background: linear-gradient(currentColor, currentColor) center/100% 1.5px no-repeat;
+      }
+      .drawer > .body {
+        padding: 6px 0 30px;
+      }
+      .export-gallery {
+        padding-top: 8px;
+      }
+      .gallery-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+      .g-lab {
+        font: 500 12px/1.4 var(--sans);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--e-bronze);
+      }
+      .gallery-heading h3 {
+        font: 400 clamp(24px, 2.2vw, 30px)/1.2 var(--serif);
+        margin-top: 4px;
+        overflow-wrap: anywhere;
+      }
+      .gallery-controls {
+        display: flex;
+        gap: 12px;
+        align-items: end;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .gallery-controls label {
+        font: 500 12px/1.4 var(--sans);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        display: grid;
+        gap: 6px;
+        flex: 1 1 155px;
+        min-width: 0;
+        color: var(--e-bronze);
+      }
+      .gallery-controls select {
+        border: 1px solid var(--e-brown);
+        background: var(--e-cream);
+        color: var(--e-brown);
+        font: 400 16px var(--sans);
+        min-height: 44px;
+        padding: 9px 10px;
+        max-width: 100%;
+        width: 100%;
+        min-width: 0;
+        border-radius: 0;
+        text-overflow: ellipsis;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+      .gallery-open {
+        border: 0;
+        background: var(--e-brown);
+        color: var(--e-cream);
+        font: 500 15px var(--sans);
+        min-height: 44px;
+        padding: 0 18px;
+      }
+      .gallery-open:hover {
+        background: var(--e-bronze);
+      }
+      .gallery-preview {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        border: 0;
+        padding: clamp(8px, 1.4vw, 16px);
+        background: var(--e-pale);
+        cursor: zoom-in;
+        min-height: 100px;
+      }
+      .gallery-preview img {
+        width: auto;
+        max-width: 100%;
+        height: auto;
+        max-height: 480px;
+        object-fit: contain;
+      }
+      .gallery-meta {
+        font: 400 13px/1.45 var(--sans);
+        color: var(--e-muted);
+        margin-top: 8px;
+      }
+      .gallery-note {
+        font: 400 15px/1.55 var(--sans);
+        color: #4a3626;
+        margin-top: 10px;
+        max-width: 60em;
+      }
+      .rv {
+        transition:
+          opacity 0.9s cubic-bezier(0.2, 0.6, 0.2, 1),
+          transform 0.9s cubic-bezier(0.2, 0.6, 0.2, 1);
+      }
+      .js .rv:not(.in) {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      @media (max-width: 1179px) {
+        .thread {
+          position: sticky;
+          top: 0;
+          left: auto;
+          transform: none;
+          opacity: 1;
+          pointer-events: auto;
+          background: var(--e-cream);
+          border-bottom: 1px solid var(--e-line);
+          z-index: 30;
+        }
+        .thread ol {
+          display: flex;
+          gap: 0;
+        }
+        .thread ol::before {
+          display: none;
+        }
+        .thread {
+          overflow: hidden;
+        }
+        .thread li {
+          flex: 1 1 0;
+          min-width: 0;
+          transition: flex-grow 0.3s;
+        }
+        .thread li:has(a.is-current) {
+          flex-grow: 2.6;
+        }
+        .thread a {
+          height: 48px;
+          justify-content: center;
+          padding: 0 4px;
+          gap: 6px;
+        }
+        .thread a::before {
+          width: 100%;
+          height: 3px;
+          border: 0;
+          border-radius: 0;
+          background: var(--e-line);
+          position: absolute;
+          top: 0;
+          left: 0;
+        }
+        .thread a.is-current::before {
+          background: var(--e-gold);
+          transform: none;
+        }
+        .thread a.done::before {
+          background: var(--e-bronze);
+        }
+        .thread .t {
+          position: static;
+          opacity: 1;
+          transform: none;
+          background: none;
+          color: inherit;
+          padding: 0;
+          margin: 0;
+          display: none;
+          pointer-events: none;
+        }
+        .thread a.is-current .t {
+          display: inline;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        .thread a:not(.is-current) i {
+          font-style: normal;
+        }
+        .thread.pre {
+          display: none;
+        }
+      }
+      @media (max-width: 980px) {
+        body {
+          font-size: 19px;
+        }
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+        .facts {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          row-gap: 6px;
+        }
+        .direction {
+          grid-template-columns: 1fr;
+        }
+        .offset {
+          margin-left: 0;
+        }
+        .trio {
+          grid-template-columns: 1fr;
+        }
+        .fb {
+          grid-template-columns: 1fr;
+          grid-template-areas: "a" "b" "c";
+        }
+        .settle {
+          grid-template-columns: 1fr;
+        }
+        .palette {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        .sitemap {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 640px) {
+        .facts {
+          grid-template-columns: 1fr;
+        }
+        .palette {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .swatch {
+          min-height: 110px;
+        }
+        .sitemap {
+          grid-template-columns: 1fr;
+        }
+        .path {
+          grid-template-columns: 1fr;
+        }
+        .path li {
+          padding: 0 0 30px 34px;
+        }
+        .path li::before {
+          top: 6px;
+        }
+        .path li::after {
+          left: 6px;
+          right: auto;
+          top: 22px;
+          bottom: 0;
+          width: 1px;
+          height: auto;
+        }
+        .pair {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        .pair figure:nth-child(2) {
+          max-width: 56%;
+        }
+        .gallery-open {
+          width: 100%;
+        }
+        .gallery-controls label {
+          flex-basis: 100%;
+        }
+        .thread .t {
+          font-size: 11px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .rv,
+        .thread,
+        .thread a::before,
+        .thread .t {
+          transition: none !important;
+        }
+        .js .rv:not(.in) {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @media print {
+        .thread {
+          display: none;
+        }
+        .js .rv:not(.in) {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body class="case-page eva-page">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="frame">
+        <a aria-label="Home" class="site-tag" href="index.html"
+          ><img alt="Koodins" src="assets/1255b9132312.png" /></a
+        ><span class="edition">A personal exhibition / 2026</span>
+        <nav aria-label="Portfolio navigation">
+          <a aria-current="page" href="work.html">work</a><a href="archive.html">archive</a
+          ><a href="research.html">research</a><a href="about.html">about</a
+          ><a href="contact.html">contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero">
+        <div class="frame">
+          <p class="crumb lab">
+            <a href="work.html"><span class="ic back" aria-hidden="true"></span>Work index</a> / 02
+            / Digital design
+          </p>
+          <div class="hero-grid">
+            <div>
+              <h1>
+                <span class="name lab">Eva Stikane</span
+                ><span class="tagline">Making the first step a little easier.</span>
+              </h1>
+              <p class="lede">
+                A website I designed and built for a psychology practice. Much of the work was about
+                understanding the client, the people who would use the website, and how to make the
+                two meet.
+              </p>
+              <div class="links">
+                <a class="tl" href="https://evastikane.lv" rel="noopener" target="_blank"
+                  >Visit live website<span class="ic ext" aria-hidden="true"></span></a
+                ><a
+                  class="tl"
+                  href="https://www.figma.com/design/BQEuQnTW59ttHDjEd1OByo/evastikane.lv-prot-final?node-id=0-1"
+                  rel="noopener"
+                  target="_blank"
+                  >Original Figma design<span class="ic ext" aria-hidden="true"></span
+                ></a>
+              </div>
+            </div>
+            <figure class="shot">
+              <img
+                alt="Final desktop homepage"
+                src="assets/1aa896f4e908.webp"
+                width="1440"
+                height="994"
+              />
+              <figcaption>Final desktop homepage · original export, opening section.</figcaption>
+            </figure>
+          </div>
+          <dl class="facts">
+            <div>
+              <dt>Role</dt>
+              <dd>UI/UX · website implementation · digital marketing</dd>
+            </div>
+            <div>
+              <dt>Context</dt>
+              <dd>Psychology practice / Latvian and Russian-speaking audiences</dd>
+            </div>
+            <div>
+              <dt>Tools</dt>
+              <dd>Figma · WordPress · Cloudflare · Google Ads</dd>
+            </div>
+            <div>
+              <dt>Outcome</dt>
+              <dd>Live website / responsive design</dd>
+            </div>
+          </dl>
+          <aside aria-label="Artistic direction" class="direction">
+            <span class="lab">Artistic direction</span>
+            <div>
+              <strong>Humanistic editorial design</strong>
+              <p>Human-centred hierarchy, accessible information and warm visual identity.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <nav aria-label="Case study chapters" class="thread pre" id="thread">
+        <ol>
+          <li>
+            <a href="#brief"><i>01</i><span class="t">Brief</span></a>
+          </li>
+          <li>
+            <a href="#iteration"><i>02</i><span class="t">Iteration</span></a>
+          </li>
+          <li>
+            <a href="#structure"><i>03</i><span class="t">Design</span></a>
+          </li>
+          <li>
+            <a href="#responsive"><i>04</i><span class="t">Final design</span></a>
+          </li>
+          <li>
+            <a href="#development"><i>05</i><span class="t">Delivery</span></a>
+          </li>
+        </ol>
+      </nav>
+
+      <section class="step" id="brief">
+        <div class="frame">
+          <div class="step-head rv">
+            <span class="lab">01 / Brief</span>
+            <h2>Designing for trust.</h2>
+          </div>
+          <div class="prose offset rv">
+            <p>
+              I wanted someone who opened the website to feel at ease, while still being able to
+              find the information they needed. The client had a particular idea of how the practice
+              should feel, and my task was to understand that feeling and translate it into the
+              structure, colours, wording and functionality of the website.
+            </p>
+          </div>
+          <div
+            class="trio rv"
+            role="group"
+            aria-label="Client needs, designer response and audience"
+          >
+            <div class="art">
+              <svg aria-hidden="true" viewbox="0 0 360 270" xmlns="http://www.w3.org/2000/svg">
+                <g fill="none" opacity=".75" stroke="#e5ac4c">
+                  <circle cx="180" cy="130" r="102"></circle>
+                  <circle cx="180" cy="130" r="68"></circle>
+                  <path d="M24 130H336M180 18V252" stroke-dasharray="3 5"></path>
+                </g>
+                <path d="M42 204L118 50L180 204Z" fill="#E5AC4C"></path>
+                <path d="M180 204V49A78 78 0 0 1 258 127V204Z" fill="#F3EADB"></path>
+                <circle cx="260" cy="164" fill="#FEFAF1" r="46"></circle>
+                <path d="M42 226H306" stroke="#e5ac4c" stroke-width="2"></path>
+                <g
+                  fill="#FEFAF1"
+                  font-family="Jost,sans-serif"
+                  font-size="10"
+                  letter-spacing="1.6"
+                  font-weight="500"
+                >
+                  <text x="42" y="244">IDENTITY</text>
+                  <text x="151" y="244">CLARITY</text>
+                  <text x="250" y="244">ACCESS</text>
+                </g>
+              </svg>
+            </div>
+            <ol>
+              <li>
+                <span class="lab">01 / Client</span>
+                <h3>Warmth and trust</h3>
+                <p>Understanding the client and what she wanted to express.</p>
+              </li>
+              <li>
+                <span class="lab">02 / My role</span>
+                <h3>Clarity through design</h3>
+                <p>Giving that feeling a clear visual and functional structure.</p>
+              </li>
+              <li>
+                <span class="lab">03 / Audience</span>
+                <h3>A shared direction</h3>
+                <p>Working through what did and did not feel right.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="step" id="iteration">
+        <div class="frame">
+          <div class="step-head rv">
+            <span class="lab">02 / Iteration</span>
+            <h2>Learning through dialogue.</h2>
+          </div>
+          <div class="prose offset rv">
+            <p>
+              Over roughly a year, I went through many iterations with the client. It was not always
+              easy to understand exactly what felt wrong to her, so much of my work was learning to
+              ask the right questions and turn her feedback into something tangible. These are some
+              of the earlier annotated designs.
+            </p>
+          </div>
+          <h3 class="sub mt rv">Early design feedback</h3>
+          <div class="fb rv">
+            <figure>
+              <img
+                alt="Early homepage with green annotation beside the introduction"
+                src="assets/571b7295154e.webp"
+                width="1640"
+                height="795"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption class="cap">
+                01 / Early homepage, marked introduction and call to action
+              </figcaption>
+            </figure>
+            <figure>
+              <img
+                alt="Early service page with green annotation around a heading"
+                src="assets/61271d0c3108.webp"
+                width="1935"
+                height="927"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption class="cap">
+                02 / Service page, annotated content and hierarchy
+              </figcaption>
+            </figure>
+            <figure>
+              <img
+                alt="Early mobile menu with green annotation"
+                src="assets/ae30b83dcad1.webp"
+                width="754"
+                height="1470"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption class="cap">03 / Mobile navigation, annotated menu</figcaption>
+            </figure>
+          </div>
+          <div class="settle rv">
+            <figure>
+              <button
+                class="stage-btn"
+                type="button"
+                data-src="assets/f8621a7a00f3.webp"
+                data-w="1440"
+                data-h="965"
+                data-label="Home / low-fidelity desktop layout"
+                aria-label="Open larger: Home / low-fidelity desktop layout"
+              >
+                <img
+                  alt="Home / low-fidelity desktop layout"
+                  src="assets/f8621a7a00f3.webp"
+                  width="1440"
+                  height="965"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+              <figcaption class="cap">
+                Home / low-fidelity desktop layout · original export, opening section.
+              </figcaption>
+            </figure>
+            <figure>
+              <button
+                class="stage-btn"
+                type="button"
+                data-src="assets/81dba9cb305a.webp"
+                data-w="1440"
+                data-h="965"
+                data-label="Home / high-fidelity desktop layout"
+                aria-label="Open larger: Home / high-fidelity desktop layout"
+              >
+                <img
+                  alt="Home / high-fidelity desktop layout"
+                  src="assets/81dba9cb305a.webp"
+                  width="1440"
+                  height="965"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+              <figcaption class="cap">
+                Home / high-fidelity desktop layout · original export, opening section.
+              </figcaption>
+            </figure>
+            <figure>
+              <button
+                class="stage-btn"
+                type="button"
+                data-src="assets/1aa896f4e908.webp"
+                data-w="1440"
+                data-h="994"
+                data-label="Final desktop homepage"
+                aria-label="Open larger: Final desktop homepage"
+              >
+                <img
+                  alt="Final desktop homepage"
+                  src="assets/1aa896f4e908.webp"
+                  width="1440"
+                  height="994"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+              <figcaption class="cap">
+                Final desktop homepage · original export, opening section.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="step" id="structure">
+        <div class="frame">
+          <div class="step-head rv">
+            <span class="lab">03 / Design</span>
+            <h2>From idea to interface.</h2>
+          </div>
+          <div class="prose offset rv">
+            <p>
+              There was quite a lot of information to organise, from consultation options and
+              therapies to assessments and contact. I structured it into nine pages and worked on
+              both desktop and mobile layouts. I used cream, brown and gold with Cormorant Garamond
+              and Inter to create the warmth and clarity the client was looking for.
+            </p>
+          </div>
+          <div class="palette rv" role="list" aria-label="Colour palette">
+            <div role="listitem" class="swatch" style="background: #fefaf1; color: #3b2214">
+              <b>Cream</b><span>#FEFAF1</span>
+            </div>
+            <div role="listitem" class="swatch" style="background: #3b2214; color: #fefaf1">
+              <b>Dark brown</b><span>#3B2214</span>
+            </div>
+            <div role="listitem" class="swatch" style="background: #523623; color: #fefaf1">
+              <b>Bronze</b><span>#523623</span>
+            </div>
+            <div role="listitem" class="swatch" style="background: #e5ac4c; color: #3b2214">
+              <b>Gold</b><span>#E5AC4C</span>
+            </div>
+            <div role="listitem" class="swatch" style="background: #f3eadb; color: #3b2214">
+              <b>Pale secondary</b><span>#F3EADB</span>
+            </div>
+            <div role="listitem" class="swatch" style="background: #705848; color: #fefaf1">
+              <b>Muted</b><span>#705848</span>
+            </div>
+            <div role="listitem" class="swatch" style="background: #e1d6c6; color: #3b2214">
+              <b>Border</b><span>#E1D6C6</span>
+            </div>
+            <div role="listitem" class="swatch" style="background: #ffffff; color: #3b2214">
+              <b>White</b><span>#FFFFFF</span>
+            </div>
+          </div>
+          <h3 class="sub mt rv">Information architecture</h3>
+          <ul class="sitemap rv">
+            <li><b>Home</b><span lang="lv">Sākums</span></li>
+            <li><b>About</b><span lang="lv">Par mani</span></li>
+            <li><b>Consultations</b><span lang="lv">Konsultācijas</span></li>
+            <li><b>Family therapy</b><span lang="lv">Ģimenes terapija</span></li>
+            <li><b>Sandplay</b><span lang="lv">Smilšu spēle</span></li>
+            <li><b>ADOS-2</b><span lang="lv">ADOS-2</span></li>
+            <li><b>EFT therapy</b><span lang="lv">EFT terapija</span></li>
+            <li><b>Psychological assessments</b><span lang="lv">Psiholoģiskās izpētes</span></li>
+            <li><b>Contact</b><span lang="lv">Kontakti</span></li>
+          </ul>
+          <details class="drawer rv">
+            <summary>Original wireframes</summary>
+            <div class="body">
+              <div class="export-gallery">
+                <div class="gallery-heading">
+                  <div>
+                    <span class="g-lab">Original project documentation</span>
+                    <h3>Low-fidelity layouts</h3>
+                  </div>
+                  <span class="g-lab">18 exports</span>
+                </div>
+                <div class="gallery-controls">
+                  <label
+                    >Design stage<select class="gallery-group">
+                      <option value="Desktop wireframes">Desktop wireframes</option>
+                      <option value="Mobile wireframes">Mobile wireframes</option>
+                    </select></label
+                  ><label>Screen<select class="gallery-screen"></select></label
+                  ><button class="gallery-open" type="button">
+                    Inspect full screen<span class="ic ext" aria-hidden="true"></span>
+                  </button>
+                </div>
+                <figure>
+                  <button
+                    aria-label="Inspect full source image"
+                    class="gallery-preview"
+                    type="button"
+                  >
+                    <img
+                      alt="Home / Desktop wireframes"
+                      src="assets/6d5ba33c2041.webp"
+                      loading="lazy"
+                      decoding="async"
+                      width="1440"
+                      height="922"
+                    />
+                  </button>
+                  <figcaption class="gallery-meta"></figcaption>
+                </figure>
+                <p class="gallery-note">
+                  The original eighteen wireframes, nine for desktop and nine for mobile. Select a
+                  screen to explore the full structure.
+                </p>
+                <script class="gallery-data" type="application/json">
+                  [
+                    {
+                      "group": "Desktop wireframes",
+                      "label": "Home",
+                      "w": 1440,
+                      "h": 2920,
+                      "src": "assets/afc43fc8cb8d.webp",
+                      "thumb": "assets/6d5ba33c2041.webp"
+                    },
+                    {
+                      "group": "Desktop wireframes",
+                      "label": "About",
+                      "w": 1440,
+                      "h": 2185,
+                      "src": "assets/5150f0cc97f9.webp",
+                      "thumb": "assets/dd0fb83455f5.webp"
+                    },
+                    {
+                      "group": "Desktop wireframes",
+                      "label": "Consultations",
+                      "w": 1440,
+                      "h": 1985,
+                      "src": "assets/5a43e9acc4c9.webp",
+                      "thumb": "assets/846961b4a2bf.webp"
+                    },
+                    {
+                      "group": "Desktop wireframes",
+                      "label": "Family therapy",
+                      "w": 1440,
+                      "h": 2051,
+                      "src": "assets/0d54d75a77ca.webp",
+                      "thumb": "assets/e36b1168e362.webp"
+                    },
+                    {
+                      "group": "Desktop wireframes",
+                      "label": "Sandplay",
+                      "w": 1440,
+                      "h": 1903,
+                      "src": "assets/39b9963baa3f.webp",
+                      "thumb": "assets/d768758ba46e.webp"
+                    },
+                    {
+                      "group": "Desktop wireframes",
+                      "label": "ADOS-2",
+                      "w": 1440,
+                      "h": 2185,
+                      "src": "assets/94fb4f33563a.webp",
+                      "thumb": "assets/b951f53f1a7d.webp"
+                    },
+                    {
+                      "group": "Desktop wireframes",
+                      "label": "EFT therapy",
+                      "w": 1440,
+                      "h": 1816,
+                      "src": "assets/ff631f64f128.webp",
+                      "thumb": "assets/247123bf523a.webp"
+                    },
+                    {
+                      "group": "Desktop wireframes",
+                      "label": "Psychological assessments",
+                      "w": 1440,
+                      "h": 1816,
+                      "src": "assets/71626292a460.webp",
+                      "thumb": "assets/4b4162377e31.webp"
+                    },
+                    {
+                      "group": "Desktop wireframes",
+                      "label": "Contact",
+                      "w": 1440,
+                      "h": 1964,
+                      "src": "assets/349983387fb6.webp",
+                      "thumb": "assets/392f0e496e2a.webp"
+                    },
+                    {
+                      "group": "Mobile wireframes",
+                      "label": "Home",
+                      "w": 390,
+                      "h": 4205,
+                      "src": "assets/5958d27c2dd1.webp",
+                      "thumb": "assets/873c663f159a.webp"
+                    },
+                    {
+                      "group": "Mobile wireframes",
+                      "label": "About",
+                      "w": 390,
+                      "h": 2869,
+                      "src": "assets/0cf5212301f8.webp",
+                      "thumb": "assets/f2033716f1fa.webp"
+                    },
+                    {
+                      "group": "Mobile wireframes",
+                      "label": "Consultations",
+                      "w": 390,
+                      "h": 2944,
+                      "src": "assets/91867bc710a0.webp",
+                      "thumb": "assets/7f1addcc31f4.webp"
+                    },
+                    {
+                      "group": "Mobile wireframes",
+                      "label": "Family therapy",
+                      "w": 390,
+                      "h": 2308,
+                      "src": "assets/ddee2c61a0d4.webp",
+                      "thumb": "assets/e6332d775c2a.webp"
+                    },
+                    {
+                      "group": "Mobile wireframes",
+                      "label": "Sandplay",
+                      "w": 390,
+                      "h": 2171,
+                      "src": "assets/cd332d8d8fe5.webp",
+                      "thumb": "assets/4b87bcbe0aa1.webp"
+                    },
+                    {
+                      "group": "Mobile wireframes",
+                      "label": "ADOS-2",
+                      "w": 390,
+                      "h": 2759,
+                      "src": "assets/1f1004359cda.webp",
+                      "thumb": "assets/d974990ac602.webp"
+                    },
+                    {
+                      "group": "Mobile wireframes",
+                      "label": "EFT therapy",
+                      "w": 390,
+                      "h": 2113,
+                      "src": "assets/253c08ee753b.webp",
+                      "thumb": "assets/ebeca2886c38.webp"
+                    },
+                    {
+                      "group": "Mobile wireframes",
+                      "label": "Psychological assessments",
+                      "w": 390,
+                      "h": 2160,
+                      "src": "assets/d0493e004809.webp",
+                      "thumb": "assets/e016ea0978cd.webp"
+                    },
+                    {
+                      "group": "Mobile wireframes",
+                      "label": "Contact",
+                      "w": 390,
+                      "h": 2554,
+                      "src": "assets/c5d23871e2ec.webp",
+                      "thumb": "assets/b3ce0f0cd7f7.webp"
+                    }
+                  ]
+                </script>
+              </div>
+            </div>
+          </details>
+          <details class="drawer rv">
+            <summary>Typography, components and visual system</summary>
+            <div class="body">
+              <div class="export-gallery">
+                <div class="gallery-heading">
+                  <div>
+                    <span class="g-lab">Original project documentation</span>
+                    <h3>Visual system and interactions</h3>
+                  </div>
+                  <span class="g-lab">05 exports</span>
+                </div>
+                <div class="gallery-controls">
+                  <label
+                    >Design stage<select class="gallery-group">
+                      <option value="Design-system boards">Design-system boards</option>
+                    </select></label
+                  ><label>Screen<select class="gallery-screen"></select></label
+                  ><button class="gallery-open" type="button">
+                    Inspect full screen<span class="ic ext" aria-hidden="true"></span>
+                  </button>
+                </div>
+                <figure>
+                  <button
+                    aria-label="Inspect full source image"
+                    class="gallery-preview"
+                    type="button"
+                  >
+                    <img
+                      alt="Typography / Design-system boards"
+                      src="assets/49a34d7c47a7.webp"
+                      loading="lazy"
+                      decoding="async"
+                      width="1440"
+                      height="922"
+                    />
+                  </button>
+                  <figcaption class="gallery-meta"></figcaption>
+                </figure>
+                <p class="gallery-note">
+                  The original typography, colours, layouts, components and interaction states that
+                  give the pages a common visual language.
+                </p>
+                <script class="gallery-data" type="application/json">
+                  [
+                    {
+                      "group": "Design-system boards",
+                      "label": "Typography",
+                      "w": 1440,
+                      "h": 1518,
+                      "src": "assets/3f061bb9d971.webp",
+                      "thumb": "assets/49a34d7c47a7.webp"
+                    },
+                    {
+                      "group": "Design-system boards",
+                      "label": "Styles and spacing",
+                      "w": 1440,
+                      "h": 1594,
+                      "src": "assets/2d22c813df04.webp",
+                      "thumb": "assets/4fb3f5a77bf7.webp"
+                    },
+                    {
+                      "group": "Design-system boards",
+                      "label": "Image direction",
+                      "w": 1440,
+                      "h": 2330,
+                      "src": "assets/f227c4dc6694.webp",
+                      "thumb": "assets/6aa1133c05c7.webp"
+                    },
+                    {
+                      "group": "Design-system boards",
+                      "label": "Components",
+                      "w": 1440,
+                      "h": 4063,
+                      "src": "assets/d7279cc7303d.webp",
+                      "thumb": "assets/f51051af34ff.webp"
+                    },
+                    {
+                      "group": "Design-system boards",
+                      "label": "Interaction states",
+                      "w": 1440,
+                      "h": 2433,
+                      "src": "assets/e4b418cbe091.webp",
+                      "thumb": "assets/9c9d1b706fb4.webp"
+                    }
+                  ]
+                </script>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="step" id="responsive">
+        <div class="frame">
+          <div class="step-head rv">
+            <span class="lab">04 / Final experience</span>
+            <h2>The final experience.</h2>
+          </div>
+          <div class="prose offset rv">
+            <p>
+              I wanted the website to feel equally calm and easy to understand on a phone. The final
+              nine desktop and nine mobile designs use the same hierarchy, with the information
+              rearranged where necessary for the smaller screen.
+            </p>
+          </div>
+          <div class="pair rv">
+            <figure>
+              <img
+                alt="Desktop homepage / 1440 px"
+                src="assets/d587a8f3cda3.webp"
+                width="1440"
+                height="1080"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption class="cap">
+                Desktop homepage / 1440 px · original export, opening section.
+              </figcaption>
+            </figure>
+            <figure>
+              <img
+                alt="Mobile homepage / 390 px"
+                src="assets/81929faadf6c.webp"
+                width="390"
+                height="1014"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption class="cap">
+                Mobile homepage / 390 px · original export, opening section.
+              </figcaption>
+            </figure>
+          </div>
+          <details class="drawer rv">
+            <summary>Explore every desktop and mobile design</summary>
+            <div class="body">
+              <div class="export-gallery">
+                <div class="gallery-heading">
+                  <div>
+                    <span class="g-lab">Original project documentation</span>
+                    <h3>High-fidelity layouts</h3>
+                  </div>
+                  <span class="g-lab">18 exports</span>
+                </div>
+                <div class="gallery-controls">
+                  <label
+                    >Design stage<select class="gallery-group">
+                      <option value="Desktop final">Desktop final</option>
+                      <option value="Mobile final">Mobile final</option>
+                    </select></label
+                  ><label>Screen<select class="gallery-screen"></select></label
+                  ><button class="gallery-open" type="button">
+                    Inspect full screen<span class="ic ext" aria-hidden="true"></span>
+                  </button>
+                </div>
+                <figure>
+                  <button
+                    aria-label="Inspect full source image"
+                    class="gallery-preview"
+                    type="button"
+                  >
+                    <img
+                      alt="Home / Desktop final"
+                      src="assets/db135fe5f0a0.webp"
+                      loading="lazy"
+                      decoding="async"
+                      width="1440"
+                      height="922"
+                    />
+                  </button>
+                  <figcaption class="gallery-meta"></figcaption>
+                </figure>
+                <p class="gallery-note">
+                  Explore the eighteen original final designs for desktop and mobile.
+                </p>
+                <script class="gallery-data" type="application/json">
+                  [
+                    {
+                      "group": "Desktop final",
+                      "label": "Home",
+                      "w": 1440,
+                      "h": 4517,
+                      "src": "assets/6d10ccf8cade.webp",
+                      "thumb": "assets/db135fe5f0a0.webp"
+                    },
+                    {
+                      "group": "Desktop final",
+                      "label": "About",
+                      "w": 1440,
+                      "h": 3343,
+                      "src": "assets/62cc604ca863.webp",
+                      "thumb": "assets/7729e811e62d.webp"
+                    },
+                    {
+                      "group": "Desktop final",
+                      "label": "Consultations",
+                      "w": 1440,
+                      "h": 2553,
+                      "src": "assets/c48461c46b86.webp",
+                      "thumb": "assets/2199d984986c.webp"
+                    },
+                    {
+                      "group": "Desktop final",
+                      "label": "Family therapy",
+                      "w": 1440,
+                      "h": 2542,
+                      "src": "assets/ac3de2391c09.webp",
+                      "thumb": "assets/d70d00fae214.webp"
+                    },
+                    {
+                      "group": "Desktop final",
+                      "label": "Sandplay",
+                      "w": 1440,
+                      "h": 2430,
+                      "src": "assets/c7f80c240fde.webp",
+                      "thumb": "assets/0b5cf4d796fa.webp"
+                    },
+                    {
+                      "group": "Desktop final",
+                      "label": "ADOS-2",
+                      "w": 1440,
+                      "h": 2518,
+                      "src": "assets/34e458240dd1.webp",
+                      "thumb": "assets/087047f6b786.webp"
+                    },
+                    {
+                      "group": "Desktop final",
+                      "label": "EFT therapy",
+                      "w": 1440,
+                      "h": 2263,
+                      "src": "assets/18dc75a3be01.webp",
+                      "thumb": "assets/ede4bd948d96.webp"
+                    },
+                    {
+                      "group": "Desktop final",
+                      "label": "Psychological assessments",
+                      "w": 1440,
+                      "h": 2275,
+                      "src": "assets/595225920062.webp",
+                      "thumb": "assets/d2003fa20539.webp"
+                    },
+                    {
+                      "group": "Desktop final",
+                      "label": "Contact",
+                      "w": 1440,
+                      "h": 2457,
+                      "src": "assets/6f378357b696.webp",
+                      "thumb": "assets/1756eb09e7f6.webp"
+                    },
+                    {
+                      "group": "Mobile final",
+                      "label": "Home",
+                      "w": 390,
+                      "h": 7292,
+                      "src": "assets/51dd5be39002.webp",
+                      "thumb": "assets/636135b577e5.webp"
+                    },
+                    {
+                      "group": "Mobile final",
+                      "label": "About",
+                      "w": 390,
+                      "h": 4940,
+                      "src": "assets/be82d7daf92c.webp",
+                      "thumb": "assets/e599dd04f5dc.webp"
+                    },
+                    {
+                      "group": "Mobile final",
+                      "label": "Consultations",
+                      "w": 390,
+                      "h": 4149,
+                      "src": "assets/bdefee049d4c.webp",
+                      "thumb": "assets/d7b1df866d2c.webp"
+                    },
+                    {
+                      "group": "Mobile final",
+                      "label": "Family therapy",
+                      "w": 390,
+                      "h": 3356,
+                      "src": "assets/ee0b0d25c569.webp",
+                      "thumb": "assets/2c0732809c0c.webp"
+                    },
+                    {
+                      "group": "Mobile final",
+                      "label": "Sandplay",
+                      "w": 390,
+                      "h": 3250,
+                      "src": "assets/a8486ff11709.webp",
+                      "thumb": "assets/238b33b9bc0c.webp"
+                    },
+                    {
+                      "group": "Mobile final",
+                      "label": "ADOS-2",
+                      "w": 390,
+                      "h": 3796,
+                      "src": "assets/282ebc016ad0.webp",
+                      "thumb": "assets/e26e57eedf3d.webp"
+                    },
+                    {
+                      "group": "Mobile final",
+                      "label": "EFT therapy",
+                      "w": 390,
+                      "h": 3049,
+                      "src": "assets/cf80d6ad74b9.webp",
+                      "thumb": "assets/e5f875450e2a.webp"
+                    },
+                    {
+                      "group": "Mobile final",
+                      "label": "Psychological assessments",
+                      "w": 390,
+                      "h": 3043,
+                      "src": "assets/e40370af058d.webp",
+                      "thumb": "assets/6dd64a9b6603.webp"
+                    },
+                    {
+                      "group": "Mobile final",
+                      "label": "Contact",
+                      "w": 390,
+                      "h": 3029,
+                      "src": "assets/c261125c57bd.webp",
+                      "thumb": "assets/0f3c7ce43575.webp"
+                    }
+                  ]
+                </script>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="step" id="development">
+        <div class="frame">
+          <div class="step-head rv">
+            <span class="lab">05 / Delivery</span>
+            <h2>Beyond the screen.</h2>
+          </div>
+          <div class="prose offset rv">
+            <p>
+              I first had to learn WordPress to build the earlier versions. Later I moved to
+              Cloudflare and worked through domains, deployment, responsiveness, forms and SEO.
+              Making a website was only part of the task: I also had to adapt the website and
+              marketing for Latvian- and Russian-speaking audiences, work with Google Ads and build
+              the Google Business Profile.
+            </p>
+          </div>
+          <ol class="path rv">
+            <li>
+              <b>Early iterations</b><span>WordPress / learning the publishing workflow</span>
+            </li>
+            <li>
+              <b>Design &amp; development</b
+              ><span>Figma / responsive layouts / AI-assisted implementation</span>
+            </li>
+            <li><b>Delivery</b><span>Cloudflare Workers / domain / SEO metadata</span></li>
+          </ol>
+          <div class="learn offset rv">
+            <h3 class="sub">What I learned</h3>
+            <p>
+              I learnt that a website does not stop at the point where the design looks good. It has
+              to work, people have to be able to find it, and the client has to feel that it
+              represents them. This project taught me a great deal about patience, listening and how
+              much thought goes into making something feel simple.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="close" id="project-links">
+        <div class="frame">
+          <span class="lab">Original documentation</span>
+          <h2>Explore the finished project.</h2>
+          <p>The original design files and the website they became.</p>
+          <ul>
+            <li>
+              <a
+                href="https://www.figma.com/design/BQEuQnTW59ttHDjEd1OByo/evastikane.lv-prot-final?node-id=0-1"
+                rel="noopener"
+                target="_blank"
+                >Original Figma project<span class="ic ext" aria-hidden="true"></span
+              ></a>
+            </li>
+            <li>
+              <a href="https://evastikane.lv" rel="noopener" target="_blank"
+                >Live website<span class="ic ext" aria-hidden="true"></span
+              ></a>
+            </li>
+            <li>
+              <a href="work.html">All work<span class="ic go" aria-hidden="true"></span></a>
+            </li>
+            <li>
+              <a href="marta.html"
+                >Marta Productions<span class="ic go" aria-hidden="true"></span
+              ></a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="frame">
+        <span>Koodins / The Nature of Things</span><span>Independent creative practice</span
+        ><a href="index.html">Back to the exhibition ↑</a>
+      </div>
+    </footer>
+    <script>
+      (() => {
+        const dialog = document.createElement("dialog");
+        dialog.className = "export-dialog";
+        dialog.innerHTML =
+          '<div class="dialog-bar"><strong id="dialog-title"></strong><div class="dialog-actions"><button type="button" id="zoom-mode">Actual size</button><button type="button" id="close-export">Close ×</button></div></div><div class="dialog-scroll"><img alt=""></div>';
+        dialog.setAttribute("aria-labelledby", "dialog-title");
+        document.body.append(dialog);
+        const panel = dialog.querySelector(".dialog-scroll"),
+          large = panel.querySelector("img"),
+          zoom = dialog.querySelector("#zoom-mode");
+        let last = null;
+        function show(item, trigger) {
+          last = trigger;
+          dialog.querySelector("#dialog-title").textContent =
+            item.label + " / " + item.group + " / " + item.w + " × " + item.h;
+          large.src = item.src;
+          large.alt = item.label + " / " + item.group;
+          large.style.width = item.w + "px";
+          panel.classList.remove("native");
+          zoom.textContent = "Actual size";
+          dialog.showModal();
+          panel.scrollTop = 0;
+          panel.scrollLeft = 0;
+          dialog.querySelector("#close-export").focus();
+        }
+        window.openExport = show;
+        zoom.addEventListener("click", () => {
+          const n = panel.classList.toggle("native");
+          zoom.textContent = n ? "Fit to window" : "Actual size";
+        });
+        dialog.querySelector("#close-export").addEventListener("click", () => dialog.close());
+        dialog.addEventListener("close", () => {
+          large.removeAttribute("src");
+          last?.focus();
+        });
+        for (const g of document.querySelectorAll(".export-gallery")) {
+          const items = JSON.parse(g.querySelector(".gallery-data").textContent),
+            group = g.querySelector(".gallery-group"),
+            screen = g.querySelector(".gallery-screen"),
+            preview = g.querySelector(".gallery-preview"),
+            img = preview.querySelector("img"),
+            meta = g.querySelector(".gallery-meta");
+          let item;
+          function sync() {
+            item = items[Number(screen.value)];
+            img.src = item.thumb;
+            img.alt = item.label + " / " + item.group;
+            meta.textContent =
+              item.group +
+              " / " +
+              item.label +
+              " / " +
+              item.w +
+              " × " +
+              item.h +
+              " px · opening section preview";
+          }
+          function choices() {
+            screen.replaceChildren(
+              ...items
+                .map((v, i) => ({ v, i }))
+                .filter((x) => x.v.group === group.value)
+                .map((x) => new Option(x.v.label, x.i)),
+            );
+            sync();
+          }
+          group.addEventListener("change", choices);
+          screen.addEventListener("change", sync);
+          for (const b of [preview, g.querySelector(".gallery-open")])
+            b.addEventListener("click", () => show(item, b));
+          choices();
+        }
+      })();
+    </script>
+    <script>
+      (() => {
+        const $ = (s, r = document) => r.querySelector(s),
+          $$ = (s, r = document) => [...r.querySelectorAll(s)];
+        const track = document;
+        for (const b of $$(".stage-btn", track))
+          b.addEventListener("click", () =>
+            window.openExport(
+              {
+                label: b.dataset.label,
+                group: "Original export",
+                w: +b.dataset.w,
+                h: +b.dataset.h,
+                src: b.dataset.src,
+              },
+              b,
+            ),
+          );
+        // thread
+        const thread = $("#thread"),
+          links = $$("a", thread),
+          secs = links.map((a) => $(a.hash)),
+          hero = $(".hero"),
+          end = $("#project-links");
+        thread.classList.remove("pre");
+        let tick = false;
+        function sync() {
+          tick = false;
+          let cur = -1;
+          secs.forEach((s, i) => {
+            if (s.getBoundingClientRect().top <= window.innerHeight * 0.45) cur = i;
+          });
+          links.forEach((a, i) => {
+            a.classList.toggle("is-current", i === cur);
+            a.classList.toggle("done", i < cur);
+            if (i === cur) a.setAttribute("aria-current", "location");
+            else a.removeAttribute("aria-current");
+          });
+          const wide = matchMedia("(min-width:1180px)").matches;
+          const show =
+            hero.getBoundingClientRect().bottom < window.innerHeight * 0.6 &&
+            end.getBoundingClientRect().top > window.innerHeight * 0.5;
+          thread.classList.toggle("on", show);
+          if (!wide) thread.style.visibility = cur < 0 ? "hidden" : "visible";
+          else thread.style.visibility = "visible";
+        }
+        addEventListener(
+          "scroll",
+          () => {
+            if (!tick) {
+              tick = true;
+              requestAnimationFrame(sync);
+            }
+          },
+          { passive: true },
+        );
+        addEventListener("resize", sync);
+        sync();
+        // gentle reveal
+        if ("IntersectionObserver" in window) {
+          const io = new IntersectionObserver(
+            (es) => {
+              for (const e of es)
+                if (e.isIntersecting) {
+                  e.target.classList.add("in");
+                  io.unobserve(e.target);
+                }
+            },
+            { rootMargin: "0px 0px -8% 0px", threshold: 0.06 },
+          );
+          $$(".rv").forEach((el) => io.observe(el));
+        } else $$(".rv").forEach((el) => el.classList.add("in"));
+      })();
+    </script>
+  </body>
+</html>

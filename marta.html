@@ -1,0 +1,2342 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Marta Productions / Case Study | Koodins</title>
+    <meta
+      name="description"
+      content="Case study: a portfolio website for an independent audiovisual creator, from an early concept to the live site."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Koodins" />
+    <meta property="og:title" content="Marta Productions / Case Study | Koodins" />
+    <meta
+      property="og:description"
+      content="Case study: a portfolio website for an independent audiovisual creator, from an early concept to the live site."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="stylesheet" href="assets/site-chrome.css" />
+    <style>
+      @font-face {
+        font-family: "Jost";
+        src: url(fonts/jost-var.woff) format("woff");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Newsreader";
+        src: url(fonts/newsreader-var.woff) format("woff");
+        font-weight: 200 800;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        src: url(fonts/jetbrains-mono-var.woff) format("woff");
+        font-weight: 100 800;
+        font-style: normal;
+        font-display: swap;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      .skip {
+        position: absolute;
+        left: -9999px;
+      }
+      .skip:focus {
+        left: 10px;
+        top: 10px;
+        z-index: 99;
+        background: #fff;
+        color: #202523;
+        padding: 8px;
+      }
+      .frame {
+        max-width: 1440px;
+        padding-inline: clamp(20px, 4vw, 64px);
+        margin: auto;
+      }
+      .ic {
+        display: inline-block;
+        width: 0.78em;
+        height: 0.78em;
+        margin-left: 0.42em;
+        background: currentColor;
+        vertical-align: -0.02em;
+        -webkit-mask: var(--m) center/contain no-repeat;
+        mask: var(--m) center/contain no-repeat;
+      }
+      .ic.ext {
+        --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12L12 4M5.5 4H12v6.5'/%3E%3C/svg%3E");
+      }
+      .ic.go {
+        --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8h11M9 3.5L13.5 8 9 12.5'/%3E%3C/svg%3E");
+      }
+      .ic.back {
+        --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.5 8h-11M7 3.5L2.5 8 7 12.5'/%3E%3C/svg%3E");
+      }
+      .ic.back {
+        margin-left: 0;
+        margin-right: 0.42em;
+      }
+      .export-dialog {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: min(96vw, 1500px);
+        height: 94vh;
+        max-width: none;
+        max-height: none;
+        border: 1px solid var(--d-line);
+        background: var(--d-bg);
+        color: var(--d-ink);
+        padding: 0;
+        overflow: hidden;
+      }
+      .export-dialog::backdrop {
+        background: #080b13e6;
+      }
+      .dialog-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--d-line);
+        background: var(--d-bg);
+        min-height: 55px;
+      }
+      .dialog-bar strong {
+        font: 500 14px/1.3 var(--sans);
+      }
+      .dialog-actions {
+        display: flex;
+        gap: 7px;
+        flex: none;
+      }
+      .dialog-actions button {
+        background: var(--d-btn);
+        color: var(--d-btn-ink);
+        border: 0;
+        padding: 8px 14px;
+        font: 500 13px var(--sans);
+      }
+      .dialog-scroll {
+        overflow: auto;
+        height: calc(100% - 58px);
+        padding: 16px;
+        background: var(--d-scroll);
+        overscroll-behavior: contain;
+      }
+      .dialog-scroll img {
+        max-width: 100%;
+        height: auto;
+        margin: 0 auto;
+        display: block;
+      }
+      .dialog-scroll.native img {
+        max-width: none;
+        margin: 0;
+      }
+      @media (max-width: 600px) {
+        .dialog-bar {
+          padding: 8px;
+          align-items: flex-start;
+        }
+        .dialog-bar strong {
+          font-size: 12px;
+        }
+        .dialog-actions button {
+          padding: 7px;
+          font-size: 11px;
+        }
+        .dialog-scroll {
+          padding: 8px;
+        }
+      }
+      :root {
+        --m-night: #060a12;
+        --m-deep: #0b111d;
+        --m-cream: #f1ebdd;
+        --m-grey: #c9d0d8;
+        --m-pink: #e3a0c5;
+        --m-cyan: #36e7f0;
+        --m-line: #1f2b3b;
+        --m-dim: #9eaeb9;
+        --sans: "Jost", "Century Gothic", "Gill Sans MT", "Trebuchet MS", Cabin, sans-serif;
+        --mono: "JetBrains Mono", "Courier New", monospace;
+        --d-bg: #0b111d;
+        --d-ink: #f1ebdd;
+        --d-line: #2a3a4f;
+        --d-scroll: #060a12;
+        --d-btn: #36e7f0;
+        --d-btn-ink: #060a12;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 20px;
+      }
+      body {
+        margin: 0;
+        background: var(--m-night);
+        color: var(--m-cream);
+        font: 400 19px/1.65 var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure,
+      dl,
+      dd,
+      ol,
+      ul {
+        margin: 0;
+        padding: 0;
+      }
+      ol,
+      ul {
+        list-style: none;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      main a:focus-visible,
+      main button:focus-visible,
+      main summary:focus-visible,
+      main select:focus-visible,
+      main input:focus-visible,
+      .scrub a:focus-visible {
+        outline: 3px solid var(--m-cyan);
+        outline-offset: 4px;
+      }
+      .mono {
+        font: 500 12px/1.5 var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-feature-settings:
+          "calt" 0,
+          "liga" 0;
+      }
+      .cy {
+        color: var(--m-cyan);
+      }
+      .tl {
+        font: 500 13px/1.4 var(--mono);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--m-cyan);
+        border-bottom: 1px solid #36e7f066;
+        padding-bottom: 4px;
+        display: inline-block;
+        font-feature-settings:
+          "calt" 0,
+          "liga" 0;
+      }
+      .tl:hover {
+        background: #36e7f01c;
+        border-color: var(--m-cyan);
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px 30px;
+      }
+      .ic {
+        margin-left: 0.5em;
+      } /* hero: a title card */
+      .hero {
+        position: relative;
+        padding-block: clamp(28px, 3.4vw, 48px) clamp(56px, 6vw, 96px);
+        overflow: hidden;
+        isolation: isolate;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: -20% -10% auto -10%;
+        height: 120%;
+        background:
+          radial-gradient(60% 50% at 18% 30%, #36e7f026, transparent 70%),
+          radial-gradient(40% 40% at 90% 10%, #e3a0c51f, transparent 70%);
+        z-index: -1;
+        pointer-events: none;
+      }
+      .crumb {
+        color: var(--m-cyan);
+        margin-bottom: clamp(30px, 5vw, 72px);
+      }
+      .crumb a {
+        border-bottom: 1px solid currentColor;
+      }
+      .hero h1,
+      .scene h2,
+      .finale h2,
+      .specimen strong {
+        font-feature-settings:
+          "liga" 0,
+          "clig" 0,
+          "calt" 0;
+      }
+      .hero h1 {
+        font: 700 min(12.6vw, 196px)/0.84 var(--sans);
+        letter-spacing: -0.05em;
+        color: var(--m-cream);
+      }
+      .hero h1 span {
+        display: block;
+      }
+      .hero h1 em {
+        font-style: normal;
+        color: var(--m-pink);
+      }
+      .hero-screen {
+        margin-top: clamp(36px, 5vw, 72px);
+      }
+      .hero-screen img {
+        width: 100%;
+        border: 1px solid #36e7f040;
+        box-shadow:
+          0 0 0 1px #060a12,
+          0 50px 140px -30px #36e7f033,
+          0 30px 80px -20px #000;
+      }
+      .hero-screen figcaption,
+      .cap {
+        font: 400 13px/1.5 var(--mono);
+        color: var(--m-dim);
+        margin-top: 12px;
+        letter-spacing: 0.02em;
+      }
+      .hero-row {
+        display: grid;
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        gap: clamp(28px, 5vw, 88px);
+        margin-top: clamp(40px, 5vw, 72px);
+        align-items: start;
+      }
+      .tagline {
+        font: 500 clamp(24px, 3vw, 44px)/1.15 var(--sans);
+        letter-spacing: -0.025em;
+        color: var(--m-pink);
+      }
+      .lede {
+        font-size: clamp(18px, 1.5vw, 21px);
+        color: var(--m-grey);
+        max-width: 32em;
+        margin-top: 20px;
+      }
+      .hero-row .links {
+        margin-top: 28px;
+      }
+      .slate {
+        border: 1px solid #3a4b61;
+        background: var(--m-deep);
+        align-self: start;
+      }
+      .slate::before {
+        content: "";
+        display: block;
+        height: 20px;
+        background: repeating-linear-gradient(
+          115deg,
+          var(--m-cream) 0 22px,
+          var(--m-night) 22px 44px
+        );
+        border-bottom: 1px solid #3a4b61;
+      }
+      .slate > div {
+        padding: 16px 18px 18px;
+      }
+      .slate .mono {
+        color: var(--m-cyan);
+      }
+      .slate strong {
+        display: block;
+        font: 600 clamp(20px, 1.7vw, 24px)/1.25 var(--sans);
+        margin: 6px 0 4px;
+        color: var(--m-pink);
+        letter-spacing: -0.01em;
+      }
+      .slate p {
+        font-size: 16px;
+        line-height: 1.5;
+        color: var(--m-grey);
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin-top: clamp(40px, 5vw, 72px);
+        border-top: 1px solid #3a4b61;
+      }
+      .facts > div {
+        padding: 18px 22px 0 0;
+      }
+      .facts dt {
+        color: var(--m-cyan);
+        font: 500 12px/1.5 var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+      .facts dd {
+        font-size: 17px;
+        line-height: 1.5;
+      } /* scrubber: the timeline at the foot of the screen */
+      .scrub {
+        position: fixed;
+        left: 50%;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        transform: translate(-50%, 24px);
+        width: min(760px, calc(100% - 24px));
+        z-index: 40;
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity 0.35s,
+          transform 0.35s;
+        background: #060a12e6;
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        border: 1px solid #2a3a4f;
+      }
+      .scrub.on {
+        opacity: 1;
+        transform: translate(-50%, 0);
+        pointer-events: auto;
+      }
+      .scrub ol {
+        display: flex;
+      }
+      .scrub li {
+        flex: 1 1 0;
+        min-width: 0;
+        border-right: 1px solid #2a3a4f;
+      }
+      .scrub li:last-child {
+        border-right: 0;
+      }
+      .scrub a {
+        position: relative;
+        display: flex;
+        gap: 10px;
+        align-items: baseline;
+        padding: 13px 14px 15px;
+        font: 500 12px/1 var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--m-dim);
+        white-space: nowrap;
+        overflow: hidden;
+      }
+      .scrub a i {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 3px;
+        width: 100%;
+        background: #1f2b3b;
+      }
+      .scrub a i::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--m-cyan);
+        transform-origin: 0 50%;
+        transform: scaleX(var(--f, 0));
+      }
+      .scrub a.is-current {
+        color: var(--m-cream);
+      }
+      .scrub a b {
+        font-weight: 500;
+        color: var(--m-cyan);
+      }
+      .scrub a:hover {
+        color: var(--m-cream);
+      } /* scenes */
+      .scene {
+        border-top: 1px solid var(--m-line);
+        padding-block: clamp(72px, 9vw, 140px);
+      }
+      .scene > .frame {
+        display: grid;
+        grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+        gap: clamp(28px, 5vw, 88px);
+        align-items: start;
+      }
+      .scene-head {
+        position: sticky;
+        top: 28px;
+      }
+      .scene-head .mono {
+        color: var(--m-cyan);
+        display: block;
+        margin-bottom: 16px;
+      }
+      .scene h2 {
+        font: 700 clamp(38px, 4.6vw, 72px)/0.98 var(--sans);
+        letter-spacing: -0.04em;
+      }
+      .scene-body {
+        min-width: 0;
+      }
+      .prose {
+        max-width: 36em;
+      }
+      .prose p {
+        font-size: clamp(19px, 1.45vw, 22px);
+        line-height: 1.68;
+        color: #e4e1d6;
+      }
+      .sub {
+        font: 600 clamp(22px, 1.9vw, 28px)/1.2 var(--sans);
+        letter-spacing: -0.02em;
+        margin: 0 0 6px;
+      } /* brief */
+      .duo {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        margin-top: clamp(36px, 4.4vw, 64px);
+        border: 1px solid #2a3a4f;
+        background: var(--m-deep);
+      }
+      .duo .art {
+        padding: clamp(14px, 2vw, 26px);
+        border-bottom: 1px solid #2a3a4f;
+        background: #0b111d;
+      }
+      .duo .art svg {
+        width: 100%;
+        height: auto;
+        max-height: 340px;
+        display: block;
+      }
+      .cues {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .cues li {
+        padding: 20px 22px 24px;
+        border-right: 1px solid #2a3a4f;
+      }
+      .cues li:last-child {
+        border-right: 0;
+      }
+      .cues .mono {
+        color: var(--m-cyan);
+      }
+      .cues h3 {
+        font: 600 clamp(20px, 1.7vw, 24px)/1.25 var(--sans);
+        margin: 8px 0 6px;
+        color: var(--m-pink);
+        letter-spacing: -0.01em;
+      }
+      .cues p {
+        font-size: 16px;
+        line-height: 1.55;
+        color: var(--m-grey);
+      } /* explore: drag between two voices */
+      .compare {
+        margin-top: clamp(36px, 4.4vw, 64px);
+      }
+      .stage {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid #36e7f040;
+        background: #000;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+        cursor: ew-resize;
+        --p: 50%;
+      }
+      .stage img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        pointer-events: none;
+      }
+      .stage .c-early {
+        position: absolute;
+        inset: 0;
+      }
+      .stage .c-final {
+        position: absolute;
+        inset: 0;
+        clip-path: inset(0 0 0 var(--p));
+      }
+      .stage .tag {
+        position: absolute;
+        top: 12px;
+        padding: 6px 10px;
+        background: #060a12d9;
+        color: var(--m-cream);
+        border: 1px solid #2a3a4f;
+        pointer-events: none;
+      }
+      .stage .tag.l {
+        left: 12px;
+        border-left: 3px solid var(--m-cyan);
+      }
+      .stage .tag.r {
+        right: 12px;
+        border-left: 3px solid var(--m-pink);
+      }
+      .stage .bar {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--p);
+        width: 2px;
+        margin-left: -1px;
+        background: var(--m-cyan);
+        box-shadow: 0 0 18px #36e7f0aa;
+        pointer-events: none;
+      }
+      .stage .bar::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 46px;
+        height: 46px;
+        margin: -23px 0 0 -23px;
+        border-radius: 50%;
+        background: var(--m-night)
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2336E7F0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E")
+          center/26px no-repeat;
+        border: 2px solid var(--m-cyan);
+      }
+      .stage input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .stage:has(input:focus-visible) {
+        outline: 3px solid var(--m-cyan);
+        outline-offset: 4px;
+      }
+      .cmp-caps {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(20px, 3vw, 44px);
+        margin-top: 20px;
+      }
+      .cmp-caps h3 {
+        font: 600 clamp(20px, 1.8vw, 26px)/1.25 var(--sans);
+        letter-spacing: -0.015em;
+        margin: 4px 0 4px;
+      }
+      .cmp-caps p {
+        font-size: 16px;
+        line-height: 1.55;
+        color: var(--m-grey);
+      }
+      .cmp-caps .tl {
+        margin-top: 12px;
+      } /* design */
+      .palette {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        margin-top: clamp(36px, 4.4vw, 64px);
+        border: 1px solid #2a3a4f;
+      }
+      .swatch {
+        min-height: clamp(200px, 22vw, 320px);
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: 2px;
+        font: 500 12px/1.4 var(--mono);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .swatch b {
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .specimen {
+        margin-top: clamp(36px, 4.4vw, 64px);
+        background: var(--m-deep);
+        border: 1px solid #2a3a4f;
+        padding: clamp(20px, 3vw, 44px);
+      }
+      .specimen .mono {
+        color: var(--m-cyan);
+      }
+      .specimen strong {
+        display: block;
+        margin: clamp(14px, 2vw, 28px) 0;
+        font: 900 clamp(40px, 8.6vw, 132px)/0.88 var(--sans);
+        letter-spacing: -0.045em;
+        color: var(--m-grey);
+      }
+      .specimen strong span {
+        color: var(--m-pink);
+      }
+      .specimen strong em {
+        font-style: normal;
+        color: var(--m-cream);
+      }
+      .specimen .cap {
+        max-width: 56em;
+        margin: 0;
+      }
+      .strip {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: clamp(36px, 4.4vw, 64px);
+      }
+      .strip li {
+        position: relative;
+        border: 1px solid #2a3a4f;
+        background: var(--m-deep);
+        padding: 30px 14px 30px;
+        min-height: 150px;
+      }
+      .strip li::before,
+      .strip li::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 12px;
+        background: repeating-linear-gradient(
+          90deg,
+          transparent 0 8px,
+          #060a12 8px 18px,
+          transparent 18px 26px
+        );
+        opacity: 0.9;
+      }
+      .strip li::before {
+        top: 6px;
+      }
+      .strip li::after {
+        bottom: 6px;
+      }
+      .strip b {
+        display: block;
+        font: 600 22px/1.2 var(--sans);
+        color: var(--m-pink);
+        margin: 4px 0 6px;
+      }
+      .strip span {
+        font-size: 15px;
+        line-height: 1.45;
+        color: var(--m-grey);
+        display: block;
+      }
+      .strip .mono {
+        color: var(--m-cyan);
+        font-size: 11px;
+      } /* final */
+      .pair {
+        display: grid;
+        grid-template-columns: minmax(0, 3.69fr) minmax(0, 1fr);
+        gap: clamp(14px, 2.2vw, 28px);
+        align-items: start;
+        margin-top: clamp(36px, 4.4vw, 64px);
+      }
+      .pair img {
+        width: 100%;
+        border: 1px solid #36e7f040;
+      }
+      .register {
+        margin-top: 26px;
+        border-top: 1px solid #3a4b61;
+      }
+      .register .row {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr 1fr;
+        gap: 12px;
+        align-items: center;
+        padding: 13px 0;
+        border-bottom: 1px solid var(--m-line);
+      }
+      .register .head {
+        color: var(--m-dim);
+      }
+      .register .row a {
+        color: var(--m-cyan);
+        border-bottom: 1px solid #36e7f055;
+        justify-self: start;
+        font: 500 13px var(--mono);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      .register .row a:hover {
+        background: #36e7f01c;
+      }
+      .register .row b {
+        font: 500 13px var(--mono);
+        color: var(--m-pink);
+        margin-right: 10px;
+        font-feature-settings: "calt" 0;
+      }
+      .register .row span {
+        font: 500 14px var(--sans);
+      } /* delivery */
+      .impl {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-top: clamp(32px, 4vw, 56px);
+        border: 1px solid #2a3a4f;
+      }
+      .impl li {
+        padding: 20px 22px;
+        border-right: 1px solid #2a3a4f;
+      }
+      .impl li:last-child {
+        border-right: 0;
+      }
+      .impl b {
+        display: block;
+        font: 600 22px/1.25 var(--sans);
+        color: var(--m-pink);
+        margin-bottom: 6px;
+      }
+      .impl span {
+        font-size: 16px;
+        line-height: 1.5;
+        color: var(--m-grey);
+      }
+      .learn {
+        margin-top: clamp(48px, 6vw, 96px);
+        border-top: 1px solid var(--m-cyan);
+        padding-top: 22px;
+        max-width: 36em;
+      }
+      .learn p {
+        font: 400 clamp(22px, 2vw, 28px)/1.5 var(--sans);
+        letter-spacing: -0.012em;
+        color: var(--m-cream);
+      } /* finale */
+      .finale {
+        position: relative;
+        border-top: 1px solid var(--m-line);
+        padding-block: clamp(80px, 10vw, 160px);
+        overflow: hidden;
+        isolation: isolate;
+      }
+      .finale::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(50% 70% at 85% 100%, #e3a0c524, transparent 70%),
+          radial-gradient(40% 60% at 10% 0%, #36e7f01c, transparent 70%);
+        z-index: -1;
+      }
+      .finale h2 {
+        font: 700 clamp(46px, 8.4vw, 136px)/0.9 var(--sans);
+        letter-spacing: -0.05em;
+        max-width: 11ch;
+        margin: 18px 0 22px;
+      }
+      .finale > .frame > p {
+        color: var(--m-grey);
+        max-width: 30em;
+      }
+      .finale ul {
+        margin-top: clamp(34px, 5vw, 64px);
+        border-top: 1px solid #3a4b61;
+        max-width: 900px;
+      }
+      .finale li a {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--m-line);
+        font: 600 clamp(22px, 2.4vw, 34px)/1.2 var(--sans);
+        letter-spacing: -0.02em;
+        transition:
+          padding 0.25s,
+          background 0.25s,
+          color 0.25s;
+      }
+      .finale li a:hover {
+        padding-inline: 14px;
+        background: #36e7f012;
+        color: var(--m-cyan);
+      }
+      .finale li .ic {
+        width: 24px;
+        height: 24px;
+        margin: 0;
+      } /* drawers and galleries */
+      .drawer {
+        border-top: 1px solid #3a4b61;
+        margin-top: clamp(32px, 4vw, 56px);
+      }
+      .drawer + .drawer {
+        margin-top: 0;
+      }
+      .drawer:last-child {
+        border-bottom: 1px solid #3a4b61;
+      }
+      .drawer summary {
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 20px 0;
+        cursor: pointer;
+        font: 500 13px/1.4 var(--mono);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .drawer summary::-webkit-details-marker {
+        display: none;
+      }
+      .drawer summary::after {
+        content: "";
+        flex: none;
+        width: 16px;
+        height: 16px;
+        color: var(--m-cyan);
+        background:
+          linear-gradient(currentColor, currentColor) center/100% 1.5px no-repeat,
+          linear-gradient(currentColor, currentColor) center/1.5px 100% no-repeat;
+      }
+      .drawer[open] summary::after {
+        background: linear-gradient(currentColor, currentColor) center/100% 1.5px no-repeat;
+      }
+      .drawer > .body {
+        padding: 6px 0 30px;
+      }
+      .gallery-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+      .g-lab {
+        font: 500 12px/1.4 var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--m-cyan);
+      }
+      .gallery-heading h3 {
+        font: 600 clamp(20px, 1.8vw, 26px)/1.25 var(--sans);
+        margin-top: 4px;
+        overflow-wrap: anywhere;
+      }
+      .gallery-controls {
+        display: flex;
+        gap: 12px;
+        align-items: end;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .gallery-controls label {
+        font: 500 12px/1.4 var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        display: grid;
+        gap: 6px;
+        flex: 1 1 155px;
+        min-width: 0;
+        color: var(--m-dim);
+      }
+      .gallery-controls select {
+        border: 1px solid #3a4b61;
+        background: var(--m-deep);
+        color: var(--m-cream);
+        font: 400 16px var(--sans);
+        min-height: 44px;
+        padding: 9px 10px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        border-radius: 0;
+        text-overflow: ellipsis;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+      .gallery-open {
+        border: 0;
+        background: var(--m-cyan);
+        color: var(--m-night);
+        font: 600 14px var(--sans);
+        min-height: 44px;
+        padding: 0 18px;
+      }
+      .gallery-open:hover {
+        background: var(--m-cream);
+      }
+      .gallery-preview {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        border: 1px solid #2a3a4f;
+        padding: clamp(8px, 1.4vw, 16px);
+        background: #000;
+        cursor: zoom-in;
+        min-height: 100px;
+      }
+      .gallery-preview img {
+        width: auto;
+        max-width: 100%;
+        height: auto;
+        max-height: 480px;
+        object-fit: contain;
+      }
+      .gallery-meta {
+        font: 400 13px/1.45 var(--mono);
+        color: var(--m-dim);
+        margin-top: 8px;
+      }
+      .gallery-note {
+        font: 400 16px/1.55 var(--sans);
+        color: var(--m-grey);
+        margin-top: 10px;
+        max-width: 60em;
+      }
+      .rv {
+        transition:
+          opacity 0.9s cubic-bezier(0.2, 0.6, 0.2, 1),
+          transform 0.9s cubic-bezier(0.2, 0.6, 0.2, 1);
+      }
+      .js .rv:not(.in) {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      @media (max-width: 1000px) {
+        .scene > .frame {
+          grid-template-columns: 1fr;
+        }
+        .scene-head {
+          position: static;
+        }
+        .hero-row {
+          grid-template-columns: 1fr;
+        }
+        .facts {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          row-gap: 6px;
+        }
+        .cues {
+          grid-template-columns: 1fr;
+        }
+        .cues li {
+          border-right: 0;
+          border-bottom: 1px solid #2a3a4f;
+        }
+        .cues li:last-child {
+          border-bottom: 0;
+        }
+        .palette {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+        .strip {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .impl {
+          grid-template-columns: 1fr;
+        }
+        .impl li {
+          border-right: 0;
+          border-bottom: 1px solid #2a3a4f;
+        }
+        .impl li:last-child {
+          border-bottom: 0;
+        }
+      }
+      @media (max-width: 640px) {
+        body {
+          font-size: 18px;
+        }
+        .facts {
+          grid-template-columns: 1fr;
+        }
+        .palette {
+          grid-template-columns: 1fr;
+        }
+        .swatch {
+          min-height: 64px;
+          padding: 0 16px;
+          flex-direction: row;
+          justify-content: space-between;
+          align-items: center;
+        }
+        .cmp-caps {
+          grid-template-columns: 1fr;
+        }
+        .stage .tag {
+          font-size: 11px;
+          padding: 5px 8px;
+          max-width: calc(100% - 16px);
+        }
+        .stage .tag.l {
+          left: 8px;
+          top: 8px;
+        }
+        .stage .tag.r {
+          right: 8px;
+          top: auto;
+          bottom: 8px;
+        }
+        .strip {
+          grid-template-columns: 1fr;
+        }
+        .pair {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        .pair figure:nth-child(2) {
+          max-width: 56%;
+        }
+        .register .row {
+          grid-template-columns: 1fr 1fr;
+          gap: 6px 12px;
+        }
+        .register .row.head {
+          display: none;
+        }
+        .register .row > span {
+          grid-column: 1/-1;
+        }
+        .gallery-open {
+          width: 100%;
+        }
+        .gallery-controls label {
+          flex-basis: 100%;
+        }
+        .scrub a {
+          padding: 12px 6px 14px;
+          justify-content: center;
+        }
+        .scrub a span {
+          display: none;
+        }
+        .scrub a.is-current span {
+          display: inline;
+        }
+        .scrub li {
+          flex: 1 1 0;
+        }
+        .scrub li:has(a.is-current) {
+          flex: 2.6 1 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .rv,
+        .scrub {
+          transition: none !important;
+        }
+        .js .rv:not(.in) {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @media print {
+        .scrub {
+          display: none;
+        }
+        .js .rv:not(.in) {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body class="case-page marta-page">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="frame">
+        <a aria-label="Home" class="site-tag" href="index.html"
+          ><img alt="Koodins" src="assets/1255b9132312.png" /></a
+        ><span class="edition">A personal exhibition / 2026</span>
+        <nav aria-label="Portfolio navigation">
+          <a aria-current="page" href="work.html">work</a><a href="archive.html">archive</a
+          ><a href="research.html">research</a><a href="about.html">about</a
+          ><a href="contact.html">contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="frame">
+          <p class="crumb mono">
+            <a href="work.html"><span class="ic back" aria-hidden="true"></span>Work index</a> / 01
+            / Digital design
+          </p>
+          <h1>
+            <span>Marta</span><span>Productions<em>.</em></span>
+          </h1>
+          <figure class="hero-screen">
+            <img
+              alt="Final desktop homepage"
+              src="assets/141f4a4e0d3e.webp"
+              width="1440"
+              height="994"
+            />
+            <figcaption>Final desktop homepage · original export, opening section.</figcaption>
+          </figure>
+          <div class="hero-row">
+            <div>
+              <p class="tagline">Finding a way to express a creative identity.</p>
+              <p class="lede">
+                A portfolio I designed and built for an independent audiovisual creator. It became a
+                place to experiment with how her work and personality could be experienced online.
+              </p>
+              <div class="links">
+                <a class="tl" href="https://martaproduction.com" rel="noopener" target="_blank"
+                  >Visit live website<span class="ic ext" aria-hidden="true"></span></a
+                ><a
+                  class="tl"
+                  href="https://www.figma.com/design/ZSmd708Ng1u59g9g6NIt7b/martaproduction.com-prot-final?node-id=2-2"
+                  rel="noopener"
+                  target="_blank"
+                  >Final Figma design<span class="ic ext" aria-hidden="true"></span
+                ></a>
+              </div>
+            </div>
+            <aside aria-label="Artistic direction" class="slate">
+              <div>
+                <span class="mono">Artistic direction</span
+                ><strong>Cinematic editorial design</strong>
+                <p>
+                  High contrast, expressive typography and collaborative visual experimentation.
+                </p>
+              </div>
+            </aside>
+          </div>
+          <dl class="facts">
+            <div>
+              <dt>Role</dt>
+              <dd>Collaborative creative direction · UI/UX · web implementation</dd>
+            </div>
+            <div>
+              <dt>Context</dt>
+              <dd>Independent creative portfolio</dd>
+            </div>
+            <div>
+              <dt>Tools</dt>
+              <dd>Figma · AI-assisted development · Cloudflare Workers</dd>
+            </div>
+            <div>
+              <dt>Outcome</dt>
+              <dd>Live website / responsive design</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="scene" id="brief">
+        <div class="frame">
+          <div class="scene-head">
+            <span class="mono">01 / Brief</span>
+            <h2>The challenge.</h2>
+          </div>
+          <div class="scene-body">
+            <div class="prose rv">
+              <p>
+                I was given quite a lot of creative freedom with this project. I wanted the website
+                to feel like an extension of Marta’s work rather than just a place to display it. We
+                discussed how she wanted to be perceived, and I worked on the structure, colours,
+                typography, wording and implementation around that.
+              </p>
+            </div>
+            <div
+              class="duo rv"
+              role="group"
+              aria-label="Creative collaboration: two perspectives and one shared direction"
+            >
+              <div class="art">
+                <svg aria-hidden="true" viewbox="0 0 360 270" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <lineargradient id="mp-glow-2">
+                      <stop stop-color="#36E7F0"></stop>
+                      <stop offset="1" stop-color="#274e9d"></stop>
+                    </lineargradient>
+                  </defs>
+                  <g fill="none" opacity=".18" stroke="#f1ebdd">
+                    <path d="M18 18H342V252H18ZM180 18V252M18 135H342"></path>
+                    <circle cx="180" cy="135" r="105"></circle>
+                    <circle cx="180" cy="135" r="80" stroke-dasharray="3 5"></circle>
+                  </g>
+                  <circle cx="111" cy="112" fill="url(#mp-glow-2)" opacity=".94" r="70"></circle>
+                  <path d="M170 45L307 112L235 188L165 146Z" fill="#E3A0C5"></path>
+                  <path d="M143 90L210 93L230 150L172 189L129 146Z" fill="#F1EBDD"></path>
+                  <path d="M180 190V220H310" fill="none" stroke="#36E7F0" stroke-width="2"></path>
+                  <g
+                    fill="#F1EBDD"
+                    font-family="JetBrains Mono,monospace"
+                    font-size="10"
+                    letter-spacing="1"
+                  >
+                    <text x="26" y="34">CLIENT / 01</text>
+                    <text x="246" y="34">DESIGN / 02</text>
+                    <text x="185" y="238">SHARED DIRECTION</text>
+                  </g>
+                </svg>
+              </div>
+              <ol class="cues">
+                <li>
+                  <span class="mono">01 / Marta</span>
+                  <h3>A creative identity</h3>
+                  <p>How Marta wanted her work to be experienced.</p>
+                </li>
+                <li>
+                  <span class="mono">02 / My role</span>
+                  <h3>Giving it form</h3>
+                  <p>How I could give those ideas a visual and functional form.</p>
+                </li>
+                <li>
+                  <span class="mono">03 / Together</span>
+                  <h3>A shared direction</h3>
+                  <p>Finding something that felt right to both of us.</p>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" id="exploration">
+        <div class="frame">
+          <div class="scene-head">
+            <span class="mono">02 / Exploration</span>
+            <h2>Finding a shared voice.</h2>
+          </div>
+          <div class="scene-body">
+            <div class="prose rv">
+              <p>
+                Initially I was drawn to the idea of cyan light and thin, almost futuristic
+                lettering. I liked the atmosphere, but as we experimented and talked through what
+                felt right, I realised the design needed more structure and a stronger presence. We
+                kept the cinematic feeling and gave it a more assertive visual language.
+              </p>
+            </div>
+            <figure class="compare rv">
+              <div class="stage" id="stage" style="aspect-ratio: 1440/893">
+                <img
+                  class="c-early"
+                  alt="Early cinematic homepage"
+                  src="assets/2f8df3bc0f4f.webp"
+                  width="1440"
+                  height="893"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <img
+                  class="c-final"
+                  alt="Final editorial homepage"
+                  src="assets/06f5591902ed.webp"
+                  width="1440"
+                  height="893"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="tag l mono">01 / Atmospheric exploration</span
+                ><span class="tag r mono">02 / Editorial structure</span>
+                <span class="bar" aria-hidden="true"></span>
+                <input
+                  id="cmp"
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="50"
+                  aria-label="Compare the early cinematic homepage on the left with the final editorial homepage on the right"
+                />
+              </div>
+              <div class="cmp-caps">
+                <div>
+                  <p class="cap" style="margin: 0">
+                    Early cinematic homepage · original export, opening section.
+                  </p>
+                  <h3>01 / Atmospheric exploration</h3>
+                  <p>
+                    An exploration of light, thin lettering and a more immersive cinematic
+                    atmosphere.
+                  </p>
+                  <a
+                    class="tl"
+                    href="https://www.figma.com/design/O4CyR3h6WOci5lQryEUKbm/Marta-Productions-Prot?node-id=2-15"
+                    rel="noopener"
+                    target="_blank"
+                    >Open original concept<span class="ic ext" aria-hidden="true"></span
+                  ></a>
+                </div>
+                <div>
+                  <p class="cap" style="margin: 0">
+                    Final editorial homepage · original export, opening section.
+                  </p>
+                  <h3>02 / Editorial structure</h3>
+                  <p>
+                    A more assertive use of typography and colour, with a clearer structure for the
+                    work itself.
+                  </p>
+                  <a
+                    class="tl"
+                    href="https://www.figma.com/design/ZSmd708Ng1u59g9g6NIt7b/martaproduction.com-prot-final?node-id=2-2"
+                    rel="noopener"
+                    target="_blank"
+                    >Open final design<span class="ic ext" aria-hidden="true"></span
+                  ></a>
+                </div>
+              </div>
+            </figure>
+            <details class="drawer rv">
+              <summary>Explore all 5 early concept screens</summary>
+              <div class="body">
+                <div class="export-gallery">
+                  <div class="gallery-heading">
+                    <div>
+                      <span class="g-lab">Original project documentation</span>
+                      <h3>Early concepts</h3>
+                    </div>
+                    <span class="g-lab">05 exports</span>
+                  </div>
+                  <div class="gallery-controls">
+                    <label
+                      >Design stage<select class="gallery-group">
+                        <option value="Early concept">Early concept</option>
+                      </select></label
+                    ><label>Screen<select class="gallery-screen"></select></label
+                    ><button class="gallery-open" type="button">
+                      Inspect full screen<span class="ic ext" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <figure>
+                    <button
+                      aria-label="Inspect full source image"
+                      class="gallery-preview"
+                      type="button"
+                    >
+                      <img
+                        alt="Homepage / Early concept"
+                        src="assets/1c6f87ce17d5.webp"
+                        loading="lazy"
+                        decoding="async"
+                        width="1440"
+                        height="922"
+                      />
+                    </button>
+                    <figcaption class="gallery-meta"></figcaption>
+                  </figure>
+                  <p class="gallery-note">
+                    These are the original concepts from the first design. Select a screen to
+                    inspect the full layout.
+                  </p>
+                  <script class="gallery-data" type="application/json">
+                    [
+                      {
+                        "group": "Early concept",
+                        "label": "Homepage",
+                        "w": 1440,
+                        "h": 5357,
+                        "src": "assets/d99bf2c1e268.webp",
+                        "thumb": "assets/1c6f87ce17d5.webp"
+                      },
+                      {
+                        "group": "Early concept",
+                        "label": "Work",
+                        "w": 1440,
+                        "h": 5357,
+                        "src": "assets/4fdbe4acb822.webp",
+                        "thumb": "assets/69b4d90fa3a6.webp"
+                      },
+                      {
+                        "group": "Early concept",
+                        "label": "Services",
+                        "w": 1440,
+                        "h": 3456,
+                        "src": "assets/7e3a676d5824.webp",
+                        "thumb": "assets/155479072371.webp"
+                      },
+                      {
+                        "group": "Early concept",
+                        "label": "About",
+                        "w": 1440,
+                        "h": 4527,
+                        "src": "assets/69cf0f7e07a3.webp",
+                        "thumb": "assets/9d5d5f8e4193.webp"
+                      },
+                      {
+                        "group": "Early concept",
+                        "label": "Contact",
+                        "w": 1440,
+                        "h": 2469,
+                        "src": "assets/fb440edde593.webp",
+                        "thumb": "assets/d05ba0c9730e.webp"
+                      }
+                    ]
+                  </script>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" id="structure">
+        <div class="frame">
+          <div class="scene-head">
+            <span class="mono">03 / Design</span>
+            <h2>From idea to interface.</h2>
+          </div>
+          <div class="scene-body">
+            <div class="prose rv">
+              <p>
+                I wanted there to be a clear path through the website, from understanding who Marta
+                is to exploring her work and getting in touch. I worked on five main pages, first
+                establishing the structure and then developing the dark background, pink and cream
+                lettering and cyan accents.
+              </p>
+            </div>
+            <div class="palette rv" role="list" aria-label="Colour palette">
+              <div role="listitem" class="swatch" style="background: #060a12; color: #fff">
+                <b>Midnight</b><span>#060A12</span>
+              </div>
+              <div role="listitem" class="swatch" style="background: #f1ebdd; color: #202523">
+                <b>Cream</b><span>#F1EBDD</span>
+              </div>
+              <div role="listitem" class="swatch" style="background: #c9d0d8; color: #202523">
+                <b>Cool grey</b><span>#C9D0D8</span>
+              </div>
+              <div role="listitem" class="swatch" style="background: #e3a0c5; color: #202523">
+                <b>Pink</b><span>#E3A0C5</span>
+              </div>
+              <div role="listitem" class="swatch" style="background: #36e7f0; color: #202523">
+                <b>Cyan</b><span>#36E7F0</span>
+              </div>
+            </div>
+            <div class="specimen rv">
+              <span class="mono">Jost Black / Display · JetBrains Mono / Labels</span
+              ><strong>CONCEPT.<br /><span>CAPTURE.</span><br /><em>CULTIVATE.</em></strong>
+              <p class="cap">
+                Original type system: Jost Black (900) for display, Jost Regular (400) for
+                descriptions, JetBrains Mono for navigation and technical labels.
+              </p>
+            </div>
+            <h3 class="sub rv" style="margin-top: clamp(36px, 4.4vw, 64px)">
+              Information architecture
+            </h3>
+            <ol class="strip rv">
+              <li>
+                <span class="mono">01</span><b>Index</b><span>Introduction &amp; positioning</span>
+              </li>
+              <li><span class="mono">02</span><b>Work</b><span>Selected audiovisual work</span></li>
+              <li>
+                <span class="mono">03</span><b>Services</b><span>Capabilities &amp; offering</span>
+              </li>
+              <li><span class="mono">04</span><b>About</b><span>Creator &amp; practice</span></li>
+              <li><span class="mono">05</span><b>Contact</b><span>Direct enquiry</span></li>
+            </ol>
+            <details class="drawer rv" style="margin-top: clamp(36px, 4.4vw, 64px)">
+              <summary>Original wireframes</summary>
+              <div class="body">
+                <div class="export-gallery">
+                  <div class="gallery-heading">
+                    <div>
+                      <span class="g-lab">Original project documentation</span>
+                      <h3>Low-fidelity layouts / later prototype</h3>
+                    </div>
+                    <span class="g-lab">10 exports</span>
+                  </div>
+                  <div class="gallery-controls">
+                    <label
+                      >Design stage<select class="gallery-group">
+                        <option value="Desktop wireframes">Desktop wireframes</option>
+                        <option value="Mobile wireframes">Mobile wireframes</option>
+                      </select></label
+                    ><label>Screen<select class="gallery-screen"></select></label
+                    ><button class="gallery-open" type="button">
+                      Inspect full screen<span class="ic ext" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <figure>
+                    <button
+                      aria-label="Inspect full source image"
+                      class="gallery-preview"
+                      type="button"
+                    >
+                      <img
+                        alt="Index / Desktop wireframes"
+                        src="assets/dab1502d590d.webp"
+                        loading="lazy"
+                        decoding="async"
+                        width="1440"
+                        height="922"
+                      />
+                    </button>
+                    <figcaption class="gallery-meta"></figcaption>
+                  </figure>
+                  <p class="gallery-note">
+                    The original wireframes for the later prototype, five pages for both desktop and
+                    mobile. I used these to work out the structure before bringing the visual
+                    identity into it. Select any screen to inspect it.
+                  </p>
+                  <script class="gallery-data" type="application/json">
+                    [
+                      {
+                        "group": "Desktop wireframes",
+                        "label": "Index",
+                        "w": 1440,
+                        "h": 3604,
+                        "src": "assets/bd93b54d0142.webp",
+                        "thumb": "assets/dab1502d590d.webp"
+                      },
+                      {
+                        "group": "Desktop wireframes",
+                        "label": "Work",
+                        "w": 1440,
+                        "h": 4686,
+                        "src": "assets/1c9217ecc16e.webp",
+                        "thumb": "assets/db37b24aa955.webp"
+                      },
+                      {
+                        "group": "Desktop wireframes",
+                        "label": "Services",
+                        "w": 1440,
+                        "h": 3630,
+                        "src": "assets/f96f4ffac952.webp",
+                        "thumb": "assets/d7c241843d6e.webp"
+                      },
+                      {
+                        "group": "Desktop wireframes",
+                        "label": "About",
+                        "w": 1440,
+                        "h": 3025,
+                        "src": "assets/8f7bf4571bc5.webp",
+                        "thumb": "assets/fdfae8d5d631.webp"
+                      },
+                      {
+                        "group": "Desktop wireframes",
+                        "label": "Contact",
+                        "w": 1440,
+                        "h": 2147,
+                        "src": "assets/1c89a8ad81a6.webp",
+                        "thumb": "assets/6c8be29f123a.webp"
+                      },
+                      {
+                        "group": "Mobile wireframes",
+                        "label": "Index",
+                        "w": 390,
+                        "h": 4691,
+                        "src": "assets/4fa16110635d.webp",
+                        "thumb": "assets/aceb58dd7997.webp"
+                      },
+                      {
+                        "group": "Mobile wireframes",
+                        "label": "Work",
+                        "w": 390,
+                        "h": 6961,
+                        "src": "assets/257dfe6f84d4.webp",
+                        "thumb": "assets/f51bc98c1b73.webp"
+                      },
+                      {
+                        "group": "Mobile wireframes",
+                        "label": "Services",
+                        "w": 390,
+                        "h": 4457,
+                        "src": "assets/affd07c0255f.webp",
+                        "thumb": "assets/3407593d7c5a.webp"
+                      },
+                      {
+                        "group": "Mobile wireframes",
+                        "label": "About",
+                        "w": 390,
+                        "h": 3418,
+                        "src": "assets/6065e49e6e24.webp",
+                        "thumb": "assets/9434f21fce32.webp"
+                      },
+                      {
+                        "group": "Mobile wireframes",
+                        "label": "Contact",
+                        "w": 390,
+                        "h": 2713,
+                        "src": "assets/769872a418c3.webp",
+                        "thumb": "assets/f7ebe7ca87da.webp"
+                      }
+                    ]
+                  </script>
+                </div>
+              </div>
+            </details>
+            <details class="drawer rv">
+              <summary>Typography, components and visual system</summary>
+              <div class="body">
+                <div class="export-gallery">
+                  <div class="gallery-heading">
+                    <div>
+                      <span class="g-lab">Original project documentation</span>
+                      <h3>Visual system and component inventory</h3>
+                    </div>
+                    <span class="g-lab">03 exports</span>
+                  </div>
+                  <div class="gallery-controls">
+                    <label
+                      >Design stage<select class="gallery-group">
+                        <option value="Design-system boards">Design-system boards</option>
+                      </select></label
+                    ><label>Screen<select class="gallery-screen"></select></label
+                    ><button class="gallery-open" type="button">
+                      Inspect full screen<span class="ic ext" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <figure>
+                    <button
+                      aria-label="Inspect full source image"
+                      class="gallery-preview"
+                      type="button"
+                    >
+                      <img
+                        alt="Visual system / Design-system boards"
+                        src="assets/2e835f93f228.webp"
+                        loading="lazy"
+                        decoding="async"
+                        width="1600"
+                        height="1024"
+                      />
+                    </button>
+                    <figcaption class="gallery-meta"></figcaption>
+                  </figure>
+                  <p class="gallery-note">
+                    The visual system changed as the project evolved. My early planning used Space
+                    Grotesk and Inter; the final design uses Jost and JetBrains Mono with pink,
+                    cream and cyan. The original boards show how the system came together.
+                  </p>
+                  <script class="gallery-data" type="application/json">
+                    [
+                      {
+                        "group": "Design-system boards",
+                        "label": "Visual system",
+                        "w": 1600,
+                        "h": 8068,
+                        "src": "assets/ea2b4f44b430.webp",
+                        "thumb": "assets/2e835f93f228.webp"
+                      },
+                      {
+                        "group": "Design-system boards",
+                        "label": "Component inventory",
+                        "w": 1728,
+                        "h": 7833,
+                        "src": "assets/bb491a585168.webp",
+                        "thumb": "assets/e956d3b0fcd5.webp"
+                      },
+                      {
+                        "group": "Design-system boards",
+                        "label": "Project overview and handoff",
+                        "w": 1440,
+                        "h": 1680,
+                        "src": "assets/04a3822da672.webp",
+                        "thumb": "assets/ab61db30faf8.webp"
+                      }
+                    ]
+                  </script>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" id="responsive">
+        <div class="frame">
+          <div class="scene-head">
+            <span class="mono">04 / Final experience</span>
+            <h2>The final experience.</h2>
+          </div>
+          <div class="scene-body">
+            <div class="prose rv">
+              <p>
+                I did not want the mobile website to simply be a smaller version of the desktop one.
+                I rearranged the information for a narrower screen while keeping the same visual
+                character. There are five designs for each device.
+              </p>
+            </div>
+            <div class="pair rv">
+              <figure>
+                <img
+                  alt="Desktop final / 1440 px"
+                  src="assets/b1a81cac1bcb.webp"
+                  width="1440"
+                  height="1037"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption class="cap">
+                  Desktop final / 1440 px · original export, opening section.
+                </figcaption>
+              </figure>
+              <figure>
+                <img
+                  alt="Mobile final / 390 px"
+                  src="assets/be6c9d36341f.webp"
+                  width="390"
+                  height="878"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption class="cap">
+                  Mobile final / 390 px · original export, opening section.
+                </figcaption>
+              </figure>
+            </div>
+            <details class="drawer rv">
+              <summary>Explore every desktop and mobile design</summary>
+              <div class="body">
+                <div class="export-gallery">
+                  <div class="gallery-heading">
+                    <div>
+                      <span class="g-lab">Original project documentation</span>
+                      <h3>High-fidelity layouts</h3>
+                    </div>
+                    <span class="g-lab">10 exports</span>
+                  </div>
+                  <div class="gallery-controls">
+                    <label
+                      >Design stage<select class="gallery-group">
+                        <option value="Desktop final">Desktop final</option>
+                        <option value="Mobile final">Mobile final</option>
+                      </select></label
+                    ><label>Screen<select class="gallery-screen"></select></label
+                    ><button class="gallery-open" type="button">
+                      Inspect full screen<span class="ic ext" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <figure>
+                    <button
+                      aria-label="Inspect full source image"
+                      class="gallery-preview"
+                      type="button"
+                    >
+                      <img
+                        alt="Index / Desktop final"
+                        src="assets/fcba5a2423a6.webp"
+                        loading="lazy"
+                        decoding="async"
+                        width="1440"
+                        height="922"
+                      />
+                    </button>
+                    <figcaption class="gallery-meta"></figcaption>
+                  </figure>
+                  <p class="gallery-note">
+                    Explore the original final desktop and mobile designs in full.
+                  </p>
+                  <script class="gallery-data" type="application/json">
+                    [
+                      {
+                        "group": "Desktop final",
+                        "label": "Index",
+                        "w": 1440,
+                        "h": 4419,
+                        "src": "assets/01ae19611be6.webp",
+                        "thumb": "assets/fcba5a2423a6.webp"
+                      },
+                      {
+                        "group": "Desktop final",
+                        "label": "Work",
+                        "w": 1440,
+                        "h": 4352,
+                        "src": "assets/f209c060fc4c.webp",
+                        "thumb": "assets/55a40e54b6ff.webp"
+                      },
+                      {
+                        "group": "Desktop final",
+                        "label": "Services",
+                        "w": 1440,
+                        "h": 3805,
+                        "src": "assets/d1ce52482f02.webp",
+                        "thumb": "assets/5d6fc794e7fd.webp"
+                      },
+                      {
+                        "group": "Desktop final",
+                        "label": "About",
+                        "w": 1440,
+                        "h": 3555,
+                        "src": "assets/0adf878b3f58.webp",
+                        "thumb": "assets/7584014ef1d5.webp"
+                      },
+                      {
+                        "group": "Desktop final",
+                        "label": "Contact",
+                        "w": 1440,
+                        "h": 2305,
+                        "src": "assets/e42befdaeaa3.webp",
+                        "thumb": "assets/f65f2dc1a4bc.webp"
+                      },
+                      {
+                        "group": "Mobile final",
+                        "label": "Index",
+                        "w": 390,
+                        "h": 4849,
+                        "src": "assets/214791f89511.webp",
+                        "thumb": "assets/66ff7cdbae7a.webp"
+                      },
+                      {
+                        "group": "Mobile final",
+                        "label": "Work",
+                        "w": 390,
+                        "h": 5942,
+                        "src": "assets/f531ca0b59d2.webp",
+                        "thumb": "assets/983bd0b86c7b.webp"
+                      },
+                      {
+                        "group": "Mobile final",
+                        "label": "Services",
+                        "w": 390,
+                        "h": 4420,
+                        "src": "assets/3ba2545d868d.webp",
+                        "thumb": "assets/ca7e6acf7eba.webp"
+                      },
+                      {
+                        "group": "Mobile final",
+                        "label": "About",
+                        "w": 390,
+                        "h": 4197,
+                        "src": "assets/c55b33a24d47.webp",
+                        "thumb": "assets/db45bd168f43.webp"
+                      },
+                      {
+                        "group": "Mobile final",
+                        "label": "Contact",
+                        "w": 390,
+                        "h": 2743,
+                        "src": "assets/529dd21425f4.webp",
+                        "thumb": "assets/485a6392047a.webp"
+                      }
+                    ]
+                  </script>
+                </div>
+                <div class="register">
+                  <div class="row head mono">
+                    <span>Original Figma frame register / 10 layouts</span>
+                  </div>
+                  <div class="row head mono">
+                    <span>Screen</span><span>Desktop / 1440 px</span><span>Mobile / 390 px</span>
+                  </div>
+                  <div class="row">
+                    <span><b>01</b>Index</span
+                    ><a
+                      href="https://www.figma.com/design/ZSmd708Ng1u59g9g6NIt7b/martaproduction.com-prot-final?node-id=1-3268"
+                      rel="noopener"
+                      target="_blank"
+                      >Open original<span class="ic ext" aria-hidden="true"></span></a
+                    ><a
+                      href="https://www.figma.com/design/ZSmd708Ng1u59g9g6NIt7b/martaproduction.com-prot-final?node-id=1-2494"
+                      rel="noopener"
+                      target="_blank"
+                      >Open original<span class="ic ext" aria-hidden="true"></span
+                    ></a>
+                  </div>
+                  <div class="row">
+                    <span><b>02</b>Work</span
+                    ><a
+                      href="https://www.figma.com/design/ZSmd708Ng1u59g9g6NIt7b/martaproduction.com-prot-final?node-id=1-3022"
+                      rel="noopener"
+                      target="_blank"
+                      >Open original<span class="ic ext" aria-hidden="true"></span></a
+                    ><a
+                      href="https://www.figma.com/design/ZSmd708Ng1u59g9g6NIt7b/martaproduction.com-prot-final?node-id=1-2283"
+                      rel="noopener"
+                      target="_blank"
+                      >Open original<span class="ic ext" aria-hidden="true"></span
+                    ></a>
+                  </div>
+                  <div class="row">
+                    <span><b>03</b>Services</span
+                    ><a
+                      href="https://www.figma.com/design/ZSmd708Ng1u59g9g6NIt7b/martaproduction.com-prot-final?node-id=1-2843"
+                      rel="noopener"
+                      target="_blank"
+                      >Open original<span class="ic ext" aria-hidden="true"></span></a
+                    ><a
+                      href="https://www.figma.com/design/ZSmd708Ng1u59g9g6NIt7b/martaproduction.com-prot-final?node-id=1-2121"
+                      rel="noopener"
+                      target="_blank"
+                      >Open original<span class="ic ext" aria-hidden="true"></span
+                    ></a>
+                  </div>
+                  <div class="row">
+                    <span><b>04</b>About</span
+                    ><a
+                      href="https://www.figma.com/design/ZSmd708Ng1u59g9g6NIt7b/martaproduction.com-prot-final?node-id=1-2732"
+                      rel="noopener"
+                      target="_blank"
+                      >Open original<span class="ic ext" aria-hidden="true"></span></a
+                    ><a
+                      href="https://www.figma.com/design/ZSmd708Ng1u59g9g6NIt7b/martaproduction.com-prot-final?node-id=1-2028"
+                      rel="noopener"
+                      target="_blank"
+                      >Open original<span class="ic ext" aria-hidden="true"></span
+                    ></a>
+                  </div>
+                  <div class="row">
+                    <span><b>05</b>Contact</span
+                    ><a
+                      href="https://www.figma.com/design/ZSmd708Ng1u59g9g6NIt7b/martaproduction.com-prot-final?node-id=1-2614"
+                      rel="noopener"
+                      target="_blank"
+                      >Open original<span class="ic ext" aria-hidden="true"></span></a
+                    ><a
+                      href="https://www.figma.com/design/ZSmd708Ng1u59g9g6NIt7b/martaproduction.com-prot-final?node-id=1-1923"
+                      rel="noopener"
+                      target="_blank"
+                      >Open original<span class="ic ext" aria-hidden="true"></span
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" id="development">
+        <div class="frame">
+          <div class="scene-head">
+            <span class="mono">05 / Delivery</span>
+            <h2>Bringing it online.</h2>
+          </div>
+          <div class="scene-body">
+            <div class="prose rv">
+              <p>
+                Making the website work was a different challenge from designing it. I used Figma,
+                AI-assisted development and GitHub, and deployed it through Cloudflare. Along the
+                way I had to figure out domains, responsive behaviour, forms and search visibility.
+              </p>
+            </div>
+            <ol class="impl rv">
+              <li>
+                <b>Design</b><span>Figma / visual hierarchy / desktop and mobile layouts</span>
+              </li>
+              <li>
+                <b>Implementation</b
+                ><span>AI-assisted code workflow / GitHub / responsive adjustment</span>
+              </li>
+              <li>
+                <b>Delivery</b><span>Cloudflare Workers / domain setup / SEO and metadata</span>
+              </li>
+            </ol>
+            <div class="learn rv">
+              <h3 class="sub">What I learned</h3>
+              <p>
+                What I enjoyed most was the freedom to experiment, yet still having someone else’s
+                perspective to challenge my own. I learnt that the visual character of a website and
+                the way it functions should not work against one another. The work felt complete
+                when both of us were satisfied with what it had become.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="finale" id="project-links">
+        <div class="frame">
+          <span class="mono cy">Original documentation</span>
+          <h2>Explore the finished project.</h2>
+          <p>The original design files and the website they became.</p>
+          <ul>
+            <li>
+              <a
+                href="https://www.figma.com/design/O4CyR3h6WOci5lQryEUKbm/Marta-Productions-Prot?node-id=2-15"
+                rel="noopener"
+                target="_blank"
+                >Early Figma concept<span class="ic ext" aria-hidden="true"></span
+              ></a>
+            </li>
+            <li>
+              <a
+                href="https://www.figma.com/design/ZSmd708Ng1u59g9g6NIt7b/martaproduction.com-prot-final?node-id=2-2"
+                rel="noopener"
+                target="_blank"
+                >Final Figma project<span class="ic ext" aria-hidden="true"></span
+              ></a>
+            </li>
+            <li>
+              <a href="https://martaproduction.com" rel="noopener" target="_blank"
+                >Live site<span class="ic ext" aria-hidden="true"></span
+              ></a>
+            </li>
+            <li>
+              <a href="work.html">All work<span class="ic go" aria-hidden="true"></span></a>
+            </li>
+            <li>
+              <a href="eva.html">Next: Eva Stikane<span class="ic go" aria-hidden="true"></span></a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <nav aria-label="Case study chapters" class="scrub" id="scrub">
+      <ol>
+        <li>
+          <a href="#brief"><b>01</b><span>Brief</span><i></i></a>
+        </li>
+        <li>
+          <a href="#exploration"><b>02</b><span>Explore</span><i></i></a>
+        </li>
+        <li>
+          <a href="#structure"><b>03</b><span>Design</span><i></i></a>
+        </li>
+        <li>
+          <a href="#responsive"><b>04</b><span>Final design</span><i></i></a>
+        </li>
+        <li>
+          <a href="#development"><b>05</b><span>Delivery</span><i></i></a>
+        </li>
+      </ol>
+    </nav>
+    <footer class="footer">
+      <div class="frame">
+        <span>Koodins / The Nature of Things</span><span>Independent creative practice</span
+        ><a href="index.html">Back to the exhibition ↑</a>
+      </div>
+    </footer>
+    <script>
+      (() => {
+        const dialog = document.createElement("dialog");
+        dialog.className = "export-dialog";
+        dialog.innerHTML =
+          '<div class="dialog-bar"><strong id="dialog-title"></strong><div class="dialog-actions"><button type="button" id="zoom-mode">Actual size</button><button type="button" id="close-export">Close ×</button></div></div><div class="dialog-scroll"><img alt=""></div>';
+        dialog.setAttribute("aria-labelledby", "dialog-title");
+        document.body.append(dialog);
+        const panel = dialog.querySelector(".dialog-scroll"),
+          large = panel.querySelector("img"),
+          zoom = dialog.querySelector("#zoom-mode");
+        let last = null;
+        function show(item, trigger) {
+          last = trigger;
+          dialog.querySelector("#dialog-title").textContent =
+            item.label + " / " + item.group + " / " + item.w + " × " + item.h;
+          large.src = item.src;
+          large.alt = item.label + " / " + item.group;
+          large.style.width = item.w + "px";
+          panel.classList.remove("native");
+          zoom.textContent = "Actual size";
+          dialog.showModal();
+          panel.scrollTop = 0;
+          panel.scrollLeft = 0;
+          dialog.querySelector("#close-export").focus();
+        }
+        window.openExport = show;
+        zoom.addEventListener("click", () => {
+          const n = panel.classList.toggle("native");
+          zoom.textContent = n ? "Fit to window" : "Actual size";
+        });
+        dialog.querySelector("#close-export").addEventListener("click", () => dialog.close());
+        dialog.addEventListener("close", () => {
+          large.removeAttribute("src");
+          last?.focus();
+        });
+        for (const g of document.querySelectorAll(".export-gallery")) {
+          const items = JSON.parse(g.querySelector(".gallery-data").textContent),
+            group = g.querySelector(".gallery-group"),
+            screen = g.querySelector(".gallery-screen"),
+            preview = g.querySelector(".gallery-preview"),
+            img = preview.querySelector("img"),
+            meta = g.querySelector(".gallery-meta");
+          let item;
+          function sync() {
+            item = items[Number(screen.value)];
+            img.src = item.thumb;
+            img.alt = item.label + " / " + item.group;
+            meta.textContent =
+              item.group +
+              " / " +
+              item.label +
+              " / " +
+              item.w +
+              " × " +
+              item.h +
+              " px · opening section preview";
+          }
+          function choices() {
+            screen.replaceChildren(
+              ...items
+                .map((v, i) => ({ v, i }))
+                .filter((x) => x.v.group === group.value)
+                .map((x) => new Option(x.v.label, x.i)),
+            );
+            sync();
+          }
+          group.addEventListener("change", choices);
+          screen.addEventListener("change", sync);
+          for (const b of [preview, g.querySelector(".gallery-open")])
+            b.addEventListener("click", () => show(item, b));
+          choices();
+        }
+      })();
+    </script>
+    <script>
+      (() => {
+        const $ = (s, r = document) => r.querySelector(s),
+          $$ = (s, r = document) => [...r.querySelectorAll(s)];
+        const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+        // compare slider
+        const stage = $("#stage"),
+          range = $("#cmp");
+        let touched = false,
+          anim = 0;
+        function setP(v) {
+          v = Math.max(0, Math.min(100, v));
+          range.value = v;
+          stage.style.setProperty("--p", v + "%");
+          range.setAttribute(
+            "aria-valuetext",
+            Math.round(v) +
+              " percent: " +
+              (v > 50
+                ? "more of the early concept"
+                : v < 50
+                  ? "more of the final design"
+                  : "half and half"),
+          );
+        }
+        function fromEvent(e) {
+          const r = stage.getBoundingClientRect();
+          setP(((e.clientX - r.left) / r.width) * 100);
+        }
+        let drag = false;
+        stage.addEventListener("pointerdown", (e) => {
+          if (e.button !== 0) return;
+          touched = true;
+          cancelAnimationFrame(anim);
+          drag = true;
+          stage.setPointerCapture(e.pointerId);
+          fromEvent(e);
+        });
+        stage.addEventListener("pointermove", (e) => {
+          if (drag) fromEvent(e);
+        });
+        for (const t of ["pointerup", "pointercancel"])
+          stage.addEventListener(t, () => {
+            drag = false;
+          });
+        range.addEventListener("input", () => {
+          touched = true;
+          setP(+range.value);
+        });
+        setP(50);
+        if (!reduce && "IntersectionObserver" in window) {
+          const io = new IntersectionObserver(
+            (es) => {
+              if (es[0].isIntersecting) {
+                io.disconnect();
+                if (touched) return;
+                const t0 = performance.now(),
+                  a = 94,
+                  b = 50,
+                  d = 1100;
+                (function f(t) {
+                  if (touched) return;
+                  const k = Math.min(1, (t - t0) / d),
+                    e = 1 - Math.pow(1 - k, 3);
+                  setP(a + (b - a) * e);
+                  if (k < 1) anim = requestAnimationFrame(f);
+                })(t0);
+              }
+            },
+            { threshold: 0.55 },
+          );
+          io.observe(stage);
+        }
+        // scrubber
+        const sc = $("#scrub"),
+          links = $$("a", sc),
+          secs = links.map((a) => $(a.hash)),
+          hero = $(".hero"),
+          end = $("#project-links");
+        let tick = false;
+        function sync() {
+          tick = false;
+          const vh = innerHeight;
+          let cur = -1;
+          secs.forEach((s, i) => {
+            if (s.getBoundingClientRect().top <= vh * 0.5) cur = i;
+          });
+          links.forEach((a, i) => {
+            const s = secs[i],
+              r = s.getBoundingClientRect();
+            const f = Math.max(0, Math.min(1, (vh * 0.5 - r.top) / r.height));
+            a.style.setProperty("--f", f.toFixed(3));
+            a.firstElementChild;
+            a.querySelector("i").style.setProperty("--f", f.toFixed(3));
+            a.classList.toggle("is-current", i === cur);
+            if (i === cur) a.setAttribute("aria-current", "location");
+            else a.removeAttribute("aria-current");
+          });
+          sc.classList.toggle(
+            "on",
+            hero.getBoundingClientRect().bottom < vh * 0.55 &&
+              end.getBoundingClientRect().top > vh * 0.6,
+          );
+        }
+        addEventListener(
+          "scroll",
+          () => {
+            if (!tick) {
+              tick = true;
+              requestAnimationFrame(sync);
+            }
+          },
+          { passive: true },
+        );
+        addEventListener("resize", sync);
+        sync();
+        // gallery stage links reuse nothing; reveal
+        if ("IntersectionObserver" in window) {
+          const io = new IntersectionObserver(
+            (es) => {
+              for (const e of es)
+                if (e.isIntersecting) {
+                  e.target.classList.add("in");
+                  io.unobserve(e.target);
+                }
+            },
+            { rootMargin: "0px 0px -8% 0px", threshold: 0.06 },
+          );
+          $$(".rv").forEach((el) => io.observe(el));
+        } else $$(".rv").forEach((el) => el.classList.add("in"));
+      })();
+    </script>
+  </body>
+</html>

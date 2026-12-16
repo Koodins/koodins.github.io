@@ -1,0 +1,6515 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>The Nature of Things / Koodins</title>
+    <meta
+      name="description"
+      content="Rihards Kudins (Koodins), a media, art and design student in the Netherlands, looking for an internship in creative technology and experience design."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Koodins" />
+    <meta property="og:title" content="The Nature of Things / Koodins" />
+    <meta
+      property="og:description"
+      content="Rihards Kudins (Koodins), a media, art and design student in the Netherlands, looking for an internship in creative technology and experience design."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="stylesheet" href="assets/site-chrome.css" />
+    <style>
+      :root {
+        --paper: #f5eedd;
+        --ink: #202523;
+        --blue: #274e9d;
+        --sky: #5eace1;
+        --jade: #a9d5c5;
+        --red: #c4323d;
+        --gold: #f4cb69;
+        --plum: #a55177;
+        --dark: #202928;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--f-text);
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+        text-underline-offset: 5px;
+      }
+      a:focus-visible {
+        outline: 3px solid var(--red);
+        outline-offset: 6px;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2,
+      .literary {
+        font-family: var(--f-serif);
+      }
+      small,
+      .mono {
+        font-family: var(--f-mono);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-size: 12px;
+        line-height: 1.45;
+      }
+      .wrap {
+        max-width: 1600px;
+        margin: auto;
+        padding: 0 clamp(24px, 4.5vw, 72px);
+      }
+      section {
+        position: relative;
+        overflow: hidden;
+      }
+      .hero {
+        min-height: calc(100svh - 96px);
+        display: flex;
+        align-items: stretch;
+        isolation: isolate;
+      }
+      .hero .wrap {
+        width: 100%;
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 1.05fr;
+        gap: 24px;
+        align-items: center;
+        padding-top: 40px;
+        padding-bottom: 80px;
+      }
+      .hero:before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 28px;
+        bottom: 0;
+        width: clamp(10px, 2.4vw, 34px);
+        background: linear-gradient(var(--jade) 0 68%, var(--red) 68%);
+        z-index: -1;
+      }
+      .hero h1 {
+        font-size: clamp(58px, 6.8vw, 108px);
+        line-height: 0.96;
+        letter-spacing: -0.065em;
+        font-weight: 700;
+        margin: 43px 0 0;
+      }
+      .hero h1 em {
+        display: block;
+        font-weight: 400;
+        font-size: 1.4em;
+        letter-spacing: -0.065em;
+      }
+      .line {
+        height: 9px;
+        width: 65%;
+        background: var(--sky);
+        margin: 16px 0 38px;
+        transform: rotate(-1deg);
+        transform-origin: left;
+      }
+      .literary {
+        font-size: clamp(23px, 2.5vw, 36px);
+        line-height: 1.26;
+        letter-spacing: -0.02em;
+      }
+      .entry {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: bold;
+        font-size: 18px;
+        border-top: 2px solid var(--red);
+        margin-top: 45px;
+        padding: 15px 0;
+        max-width: 330px;
+      }
+      .entry span {
+        font-size: 28px;
+      }
+      .art {
+        position: relative;
+        min-height: 540px;
+        aspect-ratio: 1/1.05;
+        display: grid;
+        place-items: center;
+      }
+      .art svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      .art img {
+        position: relative;
+        width: 58%;
+        max-height: 76%;
+        object-fit: contain;
+        transform: translate(13%, -1%) rotate(-3deg);
+        box-shadow: 8px 12px 0 #20252318;
+        z-index: 1;
+      }
+      .art .caption {
+        position: absolute;
+        bottom: 6%;
+        right: 3%;
+        z-index: 2;
+        background: var(--paper);
+        padding: 7px 10px;
+        color: var(--blue);
+      }
+      .hero-foot {
+        position: absolute;
+        bottom: 0;
+        left: clamp(24px, 4.5vw, 72px);
+        right: clamp(24px, 4.5vw, 72px);
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 17px 0;
+        border-top: 1px solid #b8ae9d;
+      }
+      .chapter {
+        padding: 65px 0 80px;
+        min-height: 85vh;
+      }
+      .dark {
+        background: var(--dark);
+        color: var(--paper);
+      }
+      .chapter .kicker {
+        color: var(--blue);
+        display: block;
+        margin-bottom: 38px;
+      }
+      .dark .kicker {
+        color: var(--gold);
+      }
+      .chapter h2 {
+        font-size: clamp(49px, 6vw, 90px);
+        line-height: 1.01;
+        letter-spacing: -0.055em;
+      }
+      .chapter h2 em {
+        font-weight: 400;
+      }
+      .origins .wrap,
+      .becoming .wrap {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: clamp(30px, 7vw, 120px);
+      }
+      .origins .assertive {
+        font-size: clamp(23px, 2.3vw, 34px);
+        font-weight: 800;
+        line-height: 1.2;
+        margin-top: 52px;
+        max-width: 530px;
+      }
+      .origin-art {
+        position: relative;
+        isolation: isolate;
+        min-height: 565px;
+        display: grid;
+        place-items: center;
+      }
+      .origin-art svg {
+        position: absolute;
+        width: 112%;
+        height: 100%;
+        inset: 0 -6%;
+        z-index: -1;
+      }
+      .origin-art img {
+        width: 60%;
+        transform: rotate(3deg);
+        box-shadow: 0 15px 55px #0004;
+      }
+      .origin-art small {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        color: var(--jade);
+      }
+      .fragments {
+        background: var(--paper);
+        isolation: isolate;
+      }
+      .fragments:before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        right: 0;
+        top: 0;
+        width: 26%;
+        height: 58%;
+        background: var(--jade);
+      }
+      .fragments h2 {
+        margin-bottom: 55px;
+      }
+      .collage {
+        display: grid;
+        grid-template-columns: 1.1fr 0.75fr;
+        gap: clamp(30px, 5vw, 80px);
+        align-items: start;
+      }
+      .graffiti {
+        position: relative;
+        background: #f3d4a0;
+        padding: 22px 0 0 20px;
+        transform: rotate(-2deg);
+      }
+      .graffiti img {
+        width: 100%;
+        box-shadow: 8px 9px 0 #c4323d;
+      }
+      .graffiti small {
+        display: block;
+        margin: 24px 0 12px;
+        transform: rotate(2deg);
+      }
+      .play {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+        align-items: center;
+      }
+      .play .literary {
+        font-size: clamp(22px, 2vw, 32px);
+      }
+      .play img {
+        transform: rotate(4deg);
+        box-shadow: 8px 9px 0 var(--blue);
+      }
+      .note {
+        grid-column: 2;
+        margin-top: 15px;
+      }
+      .note img {
+        margin: 12px 0 22px;
+        width: 100%;
+        box-shadow: 7px 7px 0 var(--red);
+      }
+      .becoming {
+        border-top: 12px solid var(--gold);
+      }
+      .mountain {
+        padding: 0 20px 20px 0;
+        position: relative;
+      }
+      .mountain:before {
+        content: "";
+        position: absolute;
+        inset: 22px 0 0 22px;
+        background: var(--blue);
+        z-index: 0;
+      }
+      .mountain img {
+        width: 100%;
+        position: relative;
+      }
+      .becoming .body {
+        font-size: 19px;
+        line-height: 1.6;
+        margin: 30px 0 40px;
+        max-width: 550px;
+      }
+      .becoming .note-image {
+        width: 100%;
+        transform: rotate(-2deg);
+        margin-bottom: 22px;
+      }
+      .becoming small {
+        color: var(--jade);
+      }
+      .work h2 {
+        margin-bottom: 22px;
+      }
+      .work .literary {
+        margin-bottom: 40px;
+      }
+      .project {
+        border-top: 1px solid #b8ae9d;
+        display: grid;
+        grid-template-columns: 70px minmax(200px, 1fr) minmax(200px, 0.7fr) 30px;
+        align-items: center;
+        gap: 20px;
+        padding: 28px 0;
+      }
+      .project:first-of-type {
+        border-top: 2px solid var(--ink);
+      }
+      .project strong {
+        font-size: clamp(21px, 2.7vw, 36px);
+        letter-spacing: -0.04em;
+      }
+      .project .mono {
+        color: var(--blue);
+      }
+      .project .arrow {
+        color: var(--red);
+        font-size: 25px;
+      }
+      .project:last-child {
+        border-bottom: 1px solid #b8ae9d;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+      html.js .reveal:not(.shown) {
+        opacity: 0.15;
+        transform: translateY(26px);
+      }
+      html.js .reveal {
+        transition:
+          opacity 0.75s ease,
+          transform 0.75s ease;
+      }
+      .float {
+        transform: translate(var(--dx, 0px), var(--dy, 0px));
+        transition: transform 0.22s ease-out;
+      }
+      @media (max-width: 900px) {
+        .hero .wrap,
+        .origins .wrap,
+        .becoming .wrap,
+        .collage {
+          grid-template-columns: 1fr;
+        }
+        .hero .wrap {
+          padding-top: 55px;
+          padding-bottom: 100px;
+        }
+        .hero h1 {
+          margin-top: 28px;
+        }
+        .hero .art {
+          min-height: 0;
+          aspect-ratio: 1.05;
+        }
+        .hero-foot {
+          font-size: 10px;
+        }
+        .chapter {
+          padding: 44px 0 60px;
+          min-height: 0;
+        }
+        .origin-art {
+          min-height: 0;
+          aspect-ratio: 1/1.1;
+        }
+        .note {
+          grid-column: auto;
+        }
+        .fragments h2 {
+          margin-bottom: 30px;
+        }
+        .becoming .mountain {
+          max-width: 540px;
+        }
+        .becoming .wrap {
+          gap: 50px;
+        }
+        .project {
+          grid-template-columns: 38px 1fr 24px;
+          gap: 8px;
+        }
+        .project .discipline {
+          grid-column: 2;
+          grid-row: 2;
+          font-size: 15px;
+        }
+        .project .arrow {
+          grid-column: 3;
+          grid-row: 1;
+        }
+        .project strong {
+          grid-column: 2;
+        }
+        .work .project {
+          padding: 18px 0;
+        }
+        .hero:before {
+          width: 9px;
+        }
+        .hero .entry {
+          margin-top: 30px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        html.js .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none;
+        }
+        .float {
+          transform: none !important;
+          transition: none;
+        }
+      } /* V3: actual paper margins, physical collage and purposeful geometric movement. */
+      .art img {
+        width: 59%;
+        max-height: 76%;
+        transform: translate(13%, -1%) rotate(-3deg);
+        box-shadow: 5px 7px 15px #20252324;
+        z-index: 1;
+      }
+      .hero-sun {
+        position: absolute;
+        left: 46%;
+        top: 2.5%;
+        width: 17%;
+        aspect-ratio: 1;
+        background: var(--gold);
+        border-radius: 50%;
+        z-index: 2;
+        transform: translate(-25%, 0);
+        pointer-events: none;
+        box-shadow: 0 0 0 1px #d8af5122;
+      }
+      .art .caption {
+        bottom: 3%;
+        right: 3%;
+        z-index: 3;
+      }
+      .origin-art {
+        min-height: 0;
+        display: block;
+        isolation: isolate;
+        overflow: visible;
+      }
+      .origin-stage {
+        position: relative;
+        aspect-ratio: 1/1.08;
+        width: 100%;
+        isolation: isolate;
+      }
+      .origin-art .mountain-morph {
+        position: absolute;
+        width: 115%;
+        height: 100%;
+        inset: 0 -7.5%;
+        z-index: 0;
+        overflow: visible;
+      }
+      .child-photo {
+        position: absolute;
+        left: 50%;
+        top: 18%;
+        width: 48%;
+        margin: 0;
+        z-index: 1;
+        background: #f4e9d7;
+        padding: 8px 8px 12px;
+        transform: rotate(2deg);
+        box-shadow: 8px 15px 30px #0005;
+      }
+      .origin-art .child-photo img {
+        width: 100%;
+        transform: none;
+        box-shadow: none;
+      }
+      .child-photo figcaption {
+        font-family: var(--f-mono);
+        font-size: clamp(10px, 1vw, 13px);
+        line-height: 1.45;
+        color: #202523;
+        padding: 8px 3px 0;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+      }
+      .child-photo figcaption span {
+        font-family: var(--f-serif);
+        font-weight: 400;
+        text-transform: none;
+        font-size: 1.15em;
+        font-style: italic;
+      }
+      .origin-art .origin-overlay {
+        position: absolute;
+        inset: 0 -7.5%;
+        width: 115%;
+        height: 100%;
+        z-index: 2;
+        pointer-events: none;
+      }
+      .morph-label {
+        position: absolute;
+        left: 1%;
+        bottom: 2%;
+        color: var(--jade);
+        z-index: 3;
+        padding: 4px 6px;
+        background: var(--dark);
+      }
+      .mountain-outline {
+        transition: opacity 0.2s;
+      }
+      .fragments {
+        background: var(--paper);
+      }
+      .fragment-drawing {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+      }
+      .fragments .wrap {
+        position: relative;
+      }
+      .collage {
+        grid-template-columns: 1.08fr 0.92fr;
+        column-gap: clamp(28px, 6vw, 90px);
+        row-gap: 50px;
+        align-items: start;
+      }
+      .graffiti {
+        background: #f3d4a0;
+        padding: 16px 16px 0;
+        transform: rotate(-2deg);
+        box-shadow: 4px 7px 0 #c4323d;
+      }
+      .graffiti img {
+        box-shadow: 0 2px 9px #20252320;
+        transform: none;
+      }
+      .graffiti small {
+        margin: 15px 0 10px;
+        transform: none;
+        color: var(--ink);
+      }
+      .paper-art {
+        margin: 0;
+        transform: rotate(4deg);
+        position: relative;
+      }
+      .play .paper-art img {
+        transform: none;
+        box-shadow: 5px 7px 0 var(--blue);
+      }
+      .paper-art figcaption {
+        font-family: var(--f-mono);
+        text-transform: uppercase;
+        font-size: 10px;
+        margin-top: 11px;
+        color: var(--ink);
+      }
+      .play {
+        grid-template-columns: 0.85fr 1fr;
+        gap: 18px;
+        padding-top: 22px;
+      }
+      .extra-art {
+        margin: 0 0 0 12%;
+        width: 47%;
+        transform: rotate(5deg);
+        align-self: start;
+      }
+      .extra-art img {
+        width: 100%;
+        box-shadow:
+          5px 7px 0 #274e9d,
+          0 2px 12px #20252324;
+      }
+      .extra-art figcaption {
+        margin-top: 12px;
+        color: var(--ink);
+        background: var(--paper);
+        padding: 3px 6px;
+        display: inline-block;
+      }
+      .note {
+        grid-column: 2;
+        margin-top: 15px;
+        position: relative;
+        align-self: center;
+      }
+      .pasted-note {
+        position: relative;
+        isolation: isolate;
+        transform: rotate(-3deg);
+        margin: 14px 0 35px;
+        filter: drop-shadow(2px 4px 3px #0002);
+      }
+      .pasted-note img {
+        width: 100%;
+        box-shadow: none;
+        margin: 0;
+        clip-path: polygon(
+          0.5% 5%,
+          14% 2%,
+          28% 4%,
+          46% 1%,
+          67% 4%,
+          84% 1%,
+          99% 3%,
+          100% 94%,
+          88% 98%,
+          68% 95%,
+          48% 99%,
+          31% 96%,
+          17% 100%,
+          0 96%
+        );
+      }
+      .pasted-note:before,
+      .pasted-note:after {
+        content: "";
+        position: absolute;
+        z-index: 3;
+        width: 18%;
+        height: 29px;
+        background: #e6c88d9c;
+        mix-blend-mode: multiply;
+        pointer-events: none;
+        clip-path: polygon(0 8%, 98% 0, 100% 96%, 2% 100%);
+      }
+      .pasted-note:before {
+        top: 11px;
+        left: -4%;
+        transform: rotate(-28deg);
+      }
+      .pasted-note:after {
+        bottom: -3px;
+        right: -3%;
+        transform: rotate(-24deg);
+      }
+      .pasted-note small {
+        display: block;
+        margin: 0 0 8px 7%;
+        color: var(--blue);
+        transform: rotate(3deg);
+        font-weight: bold;
+      }
+      .both-note {
+        margin-left: -3%;
+        margin-right: 3%;
+      }
+      .note .literary {
+        margin-left: 7%;
+      }
+      .note-mark {
+        position: absolute;
+        width: 35%;
+        height: auto;
+        right: -2%;
+        bottom: -20%;
+        z-index: 4;
+        pointer-events: none;
+        overflow: visible;
+      }
+      .life-note {
+        transform: rotate(-2deg);
+        margin: 0 0 28px;
+        filter: drop-shadow(3px 6px 4px #0004);
+      }
+      .life-note .note-image {
+        transform: none;
+        margin: 0;
+      }
+      .life-note:before,
+      .life-note:after {
+        mix-blend-mode: normal;
+        background: #f4d9a3a8;
+      }
+      .life-note:before {
+        top: -7px;
+        left: -2%;
+      }
+      .life-note .note-mark {
+        width: 52%;
+        right: 0;
+        bottom: -24%;
+      }
+      .becoming .life-caption {
+        color: var(--jade);
+        margin-left: 5%;
+        display: block;
+      }
+      .work,
+      .work h2,
+      .work .literary {
+        color: var(--ink);
+      }
+      .work .kicker,
+      .work .project .mono {
+        color: #274e9d;
+      }
+      .work .project .arrow {
+        color: #a52630;
+      }
+      .work .project .discipline {
+        color: #353b36;
+      }
+      .fragments .kicker {
+        color: #274e9d;
+      }
+      @media (max-width: 900px) {
+        .hero-sun {
+          top: 2.5%;
+        }
+        .origin-art {
+          aspect-ratio: auto;
+          min-height: 0;
+        }
+        .origin-stage {
+          aspect-ratio: 1/1.12;
+        }
+        .origin-art .child-photo img {
+          width: 100%;
+        }
+        .child-photo {
+          padding: 5px 5px 8px;
+        }
+        .child-photo figcaption {
+          font-size: 10px;
+        }
+        .collage {
+          grid-template-columns: 1fr;
+          row-gap: 34px;
+        }
+        .note {
+          grid-column: auto;
+          margin: 0 4% 0 8%;
+          max-width: 650px;
+        }
+        .extra-art {
+          width: 43%;
+          margin-left: 9%;
+        }
+        .play {
+          padding-top: 0;
+          grid-template-columns: 1fr 0.8fr;
+        }
+        .fragment-drawing {
+          opacity: 0.8;
+        }
+        .fragments:before {
+          width: 26%;
+          height: 53%;
+        }
+        .origin-art .origin-overlay {
+          width: 110%;
+          inset: 0 -5%;
+        }
+        .origin-art .mountain-morph {
+          width: 110%;
+          inset: 0 -5%;
+        }
+        .pasted-note:before,
+        .pasted-note:after {
+          height: 20px;
+        }
+      }
+      @media (max-width: 480px) {
+        .hero .wrap {
+          padding-top: 32px;
+        }
+        .hero h1 {
+          font-size: clamp(46px, 10vw, 58px);
+        }
+        .hero h1 em {
+          font-size: 1.4em;
+        }
+        .hero-foot {
+          font-size: 9px;
+        }
+        .child-photo figcaption {
+          font-size: 9px;
+        }
+        .morph-label {
+          font-size: 9px;
+        }
+        .extra-art {
+          width: 52%;
+        }
+        .pasted-note small {
+          font-size: 10px;
+        }
+        .note-mark {
+          bottom: -15%;
+        }
+      } /* V4 / irregular traces of the artist's hand. All pieces are crops of original work. */
+      .art .hero-painting {
+        width: 59%;
+        max-height: 76%;
+        box-shadow: 5px 7px 15px #20252324;
+        transform: translate(13%, -1%) rotate(-3deg);
+      }
+      .hero-sun {
+        left: 34%;
+        top: 9%;
+        width: 17%;
+        transform: translate(-50%, -8%);
+      }
+      .graffiti img,
+      .paper-art img,
+      .extra-art img {
+        filter: saturate(1.2) contrast(1.035);
+      }
+      .scrap {
+        position: absolute;
+        pointer-events: none;
+        z-index: 2;
+        margin: 0;
+        line-height: 0;
+        user-select: none;
+        transform: rotate(var(--r, 0deg));
+        filter: drop-shadow(2px 3px 2px #0002);
+      }
+      .scrap img {
+        display: block;
+        width: 100%;
+        height: auto;
+        clip-path: polygon(
+          0 4%,
+          18% 1%,
+          46% 3%,
+          76% 0,
+          99% 4%,
+          100% 92%,
+          84% 98%,
+          57% 96%,
+          31% 100%,
+          0 95%
+        );
+      }
+      .scrap:after {
+        content: "";
+        position: absolute;
+        top: -7px;
+        left: 18%;
+        width: 36%;
+        height: 15px;
+        background: #d5bd8c89;
+        transform: rotate(-16deg);
+        clip-path: polygon(0 5%, 100% 0, 97% 100%, 2% 95%);
+      }
+      .origins .origin-scrap {
+        width: clamp(78px, 13vw, 164px);
+        left: -8%;
+        bottom: 9%;
+        --r: -11deg;
+        z-index: 3;
+      }
+      .origin-art .origin-scrap img {
+        width: 100%;
+        transform: none;
+        box-shadow: none;
+      }
+      .fragments .wrap {
+        isolation: isolate;
+      }
+      .fragments .collage {
+        position: relative;
+      }
+      .fragments .tag-scrap {
+        width: clamp(120px, 18vw, 240px);
+        right: 8%;
+        top: 22px;
+        --r: 9deg;
+        z-index: 1;
+        opacity: 0.94;
+      }
+      .fragments .ink-scrap {
+        width: clamp(78px, 12vw, 170px);
+        left: 44%;
+        top: 48%;
+        --r: 21deg;
+        z-index: 2;
+        opacity: 0.94;
+      }
+      .fragments .hand-scrap {
+        width: clamp(65px, 9vw, 118px);
+        left: -1%;
+        bottom: 2%;
+        --r: -18deg;
+        z-index: 2;
+      }
+      .becoming .wrap {
+        position: relative;
+      }
+      @media (max-width: 900px) {
+        .hero-sun {
+          left: 35%;
+          top: 9%;
+        }
+        .origins .origin-scrap {
+          left: 0;
+          bottom: 7%;
+          width: 22%;
+        }
+        .fragments .tag-scrap {
+          right: 4%;
+          top: 4%;
+          width: 24%;
+          opacity: 0.8;
+        }
+        .fragments .ink-scrap {
+          left: auto;
+          right: 3%;
+          top: 68%;
+          width: 18%;
+          opacity: 0.8;
+        }
+        .fragments .hand-scrap {
+          left: 0;
+          bottom: 21%;
+          width: 13%;
+        }
+      }
+      @media (max-width: 480px) {
+        .fragments .tag-scrap {
+          top: 2%;
+          right: 1%;
+          width: 23%;
+          opacity: 0.66;
+        }
+        .fragments .ink-scrap {
+          right: 0;
+          top: 66%;
+          width: 17%;
+        }
+      } /* V5 / actual technical artifacts and a closing composition. */
+      .origins .origin-scrap.tech-circuit {
+        width: clamp(105px, 13vw, 178px);
+        left: -5%;
+        bottom: 10%;
+        --r: -11deg;
+        padding: 5px 5px 0;
+        background: #f5eedd;
+        z-index: 3;
+      }
+      .origin-art .tech-circuit img {
+        width: 100%;
+        height: auto;
+        transform: none;
+        box-shadow: none;
+        clip-path: none;
+      }
+      .tech-circuit figcaption,
+      .origin-prototype figcaption {
+        font: 600 9px/1.4 var(--f-mono);
+        text-transform: uppercase;
+        color: #202523;
+        padding: 5px 1px;
+        letter-spacing: 0.025em;
+      }
+      .origin-prototype {
+        display: flex;
+        align-items: flex-end;
+        gap: 12px;
+        margin: 36px 0 0 7px;
+        transform: rotate(-3deg);
+        max-width: 245px;
+        position: relative;
+      }
+      .origin-prototype img {
+        width: 105px;
+        height: 100px;
+        object-fit: cover;
+        border: 5px solid var(--paper);
+        box-shadow: 3px 5px 0 #274e9d;
+      }
+      .origin-prototype:before {
+        content: "";
+        position: absolute;
+        left: 26px;
+        top: -7px;
+        width: 42px;
+        height: 13px;
+        background: #e3c286a8;
+        transform: rotate(12deg);
+      }
+      .origin-prototype figcaption {
+        color: var(--jade);
+        padding-bottom: 8px;
+      }
+      .origin-prototype figcaption span {
+        color: var(--gold);
+        font-size: 16px;
+      }
+      .work .project:nth-last-child(2) {
+        border-bottom: 1px solid #b8ae9d;
+      }
+      .creation-coda {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(220px, 0.72fr) 1.28fr;
+        gap: 24px;
+        align-items: center;
+        margin: 70px 0 5px;
+        padding: 18px 0 0;
+        isolation: isolate;
+        min-height: 300px;
+      }
+      .creation-coda:before {
+        content: "";
+        position: absolute;
+        left: -10px;
+        top: 18px;
+        width: 9px;
+        height: 78%;
+        background: linear-gradient(var(--red) 0 30%, var(--sky) 30% 75%, var(--jade) 75%);
+        transform: rotate(-4deg);
+      }
+      .coda-words {
+        padding: 10px 20px 10px 30px;
+        z-index: 2;
+      }
+      .coda-words small {
+        color: var(--blue);
+        display: block;
+        margin-bottom: 16px;
+      }
+      .coda-words .literary {
+        font-size: clamp(25px, 3vw, 44px);
+        margin-bottom: 20px;
+        line-height: 1.1;
+      }
+      .coda-index {
+        color: var(--ink);
+        font-size: 10px;
+      }
+      .coda-collage {
+        position: relative;
+        aspect-ratio: 680/315;
+        min-height: 225px;
+        isolation: isolate;
+      }
+      .coda-geometry {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        z-index: -1;
+      }
+      .coda-piece {
+        position: absolute;
+        margin: 0;
+        background: #fff9ec;
+        padding: 5px 5px 0;
+        box-shadow: 3px 5px 9px #20252340;
+        transition: transform 0.3s ease;
+        z-index: 1;
+        line-height: 0;
+      }
+      .coda-piece img {
+        width: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .coda-piece figcaption {
+        color: #202523;
+        font: 600 9px/1.3 var(--f-mono);
+        text-transform: uppercase;
+        padding: 6px 2px;
+        letter-spacing: 0.035em;
+      }
+      .coda-piece:before {
+        content: "";
+        position: absolute;
+        width: 35%;
+        height: 12px;
+        top: -5px;
+        left: 29%;
+        background: #d5bd8ca0;
+        transform: rotate(-9deg);
+        z-index: 2;
+      }
+      .coda-build {
+        width: 26%;
+        left: 8%;
+        top: 16%;
+        transform: rotate(-13deg);
+      }
+      .coda-build img {
+        aspect-ratio: 1/1.05;
+      }
+      .coda-design {
+        width: 38%;
+        left: 35%;
+        top: 25%;
+        transform: rotate(5deg);
+      }
+      .coda-design img {
+        aspect-ratio: 1.7/1;
+      }
+      .coda-drawing {
+        width: 19%;
+        left: 76%;
+        top: 45%;
+        transform: rotate(-8deg);
+      }
+      .coda-drawing img {
+        aspect-ratio: 1/1;
+      }
+      .coda-tag {
+        position: absolute;
+        right: 7%;
+        top: 1%;
+        width: 19%;
+        transform: rotate(8deg);
+        opacity: 0.9;
+      }
+      .coda-piece:hover {
+        transform: rotate(0) translateY(-5px);
+      }
+      @media (max-width: 900px) {
+        .origins .origin-scrap.tech-circuit {
+          left: 0;
+          bottom: 10%;
+          width: 24%;
+        }
+        .origin-prototype {
+          margin: 25px 0 0;
+        }
+        .origin-prototype img {
+          width: 80px;
+          height: 75px;
+        }
+        .creation-coda {
+          grid-template-columns: 1fr;
+          margin-top: 45px;
+          gap: 10px;
+        }
+        .coda-words {
+          padding: 15px 12px 0 18px;
+        }
+        .coda-words .literary {
+          margin-bottom: 13px;
+        }
+        .coda-collage {
+          min-height: 0;
+          margin: 0 0 10px;
+        }
+        .creation-coda:before {
+          height: 38%;
+        }
+        .coda-piece figcaption {
+          font-size: 8px;
+        }
+      }
+      @media (max-width: 480px) {
+        .tech-circuit figcaption {
+          font-size: 7px;
+        }
+        .origin-prototype figcaption {
+          font-size: 8px;
+        }
+        .coda-piece {
+          padding: 3px 3px 0;
+        }
+        .coda-piece figcaption {
+          font-size: 6.5px;
+          padding: 4px 1px;
+        }
+        .coda-piece:before {
+          height: 8px;
+        }
+        .coda-collage {
+          aspect-ratio: 1.95/1;
+        }
+      } /* V6 / dark chapters as precise architectural plates, closing chapter as an expanded collage. */
+      .origins .wrap {
+        position: relative;
+        align-items: center;
+      }
+      .origins .wrap:before,
+      .origins .wrap:after {
+        content: "";
+        position: absolute;
+        pointer-events: none;
+        z-index: 0;
+        left: clamp(24px, 4.5vw, 72px);
+        right: clamp(24px, 4.5vw, 72px);
+        height: 1px;
+        background: #a9d5c540;
+      }
+      .origins .wrap:before {
+        top: -24px;
+      }
+      .origins .wrap:after {
+        bottom: -28px;
+      }
+      .origins .origin-art {
+        margin-top: 26px;
+      }
+      .engineering-index {
+        position: absolute;
+        top: -23px;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: space-between;
+        gap: 4px;
+        color: var(--jade);
+        font-size: 10px;
+        padding: 6px 0;
+        border-top: 1px solid #a9d5c566;
+        border-bottom: 1px solid #a9d5c533;
+        z-index: 4;
+      }
+      .origins .origin-scrap.tech-circuit {
+        left: 0;
+        bottom: 7%;
+        width: 32%;
+        --r: 0deg;
+        padding: 6px 6px 0;
+        filter: none;
+        box-shadow: 0 0 0 1px #a9d5c577;
+        z-index: 3;
+      }
+      .origin-art .child-photo {
+        transform: none;
+        left: 48%;
+        top: 22%;
+        width: 49%;
+        box-shadow: 8px 12px 0 #0003;
+      }
+      .origins .tech-circuit figcaption {
+        padding: 7px 2px;
+        font-size: 10px;
+      }
+      .origin-prototype {
+        transform: none;
+        margin: 36px 0 0;
+        max-width: 360px;
+        gap: 18px;
+        padding-top: 12px;
+        border-top: 1px solid #a9d5c566;
+        border-bottom: 1px solid #a9d5c533;
+        padding-bottom: 12px;
+      }
+      .origin-prototype img {
+        width: clamp(100px, 13vw, 170px);
+        height: 125px;
+        box-shadow: 4px 4px 0 #274e9d;
+      }
+      .origin-prototype:before {
+        display: none;
+      }
+      .origin-prototype figcaption {
+        font-size: 11px;
+        line-height: 1.55;
+      }
+      .origins .morph-label {
+        bottom: 0;
+        left: 0;
+      }
+      .origin-art .origin-overlay {
+        opacity: 0.55;
+      }
+      .becoming .wrap {
+        position: relative;
+        isolation: isolate;
+        padding-top: 30px;
+        padding-bottom: 35px;
+      }
+      .becoming .wrap > div:not(.becoming-grid) {
+        position: relative;
+        z-index: 1;
+      }
+      .becoming-grid {
+        position: absolute;
+        inset: 0 clamp(12px, 2vw, 32px);
+        z-index: 0;
+        pointer-events: none;
+      }
+      .becoming-grid svg {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        inset: 0;
+      }
+      .coord-a,
+      .coord-b {
+        position: absolute;
+        color: var(--jade);
+        font-size: 10px;
+        letter-spacing: 0.1em;
+      }
+      .coord-a {
+        top: 0;
+        left: 3%;
+      }
+      .coord-b {
+        bottom: 0;
+        right: 3%;
+      }
+      .becoming .mountain {
+        padding: 0 20px 20px 0;
+      }
+      .becoming .mountain:before {
+        transform: none;
+      }
+      .becoming .mountain img {
+        transform: none;
+      }
+      .becoming .life-caption {
+        border-top: 1px solid #a9d5c566;
+        padding-top: 10px;
+        margin-top: 4px;
+        max-width: 90%;
+      }
+      .work {
+        overflow: hidden;
+      }
+      .creation-coda {
+        display: block;
+        position: relative;
+        min-height: clamp(600px, 67vw, 940px);
+        margin: 100px -12px 0;
+        padding: 0;
+        isolation: isolate;
+      }
+      .creation-coda:before {
+        display: none;
+      }
+      .coda-collage {
+        position: absolute;
+        inset: 0;
+        aspect-ratio: auto;
+        min-height: 0;
+        margin: 0;
+        z-index: 0;
+      }
+      .coda-geometry {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        overflow: visible;
+        transform: scale(1.13) rotate(-8deg);
+      }
+      .creation-coda:after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 6% -20% 2%;
+        background: conic-gradient(
+          from 45deg at 53% 56%,
+          #f4cb69 0deg 55deg,
+          #a9d5c5 55deg 95deg,
+          transparent 95deg 180deg,
+          #5eace1 180deg 240deg,
+          transparent 240deg
+        );
+        clip-path: polygon(0 8%, 100% 0, 97% 85%, 63% 100%, 3% 84%);
+        opacity: 0.57;
+      }
+      .coda-words {
+        position: absolute;
+        z-index: 3;
+        left: 5%;
+        top: 27%;
+        max-width: 62%;
+        padding: 27px 30px 25px 24px;
+        background: #f5eedded;
+        box-shadow: 10px 9px 0 #c4323d;
+        transform: rotate(-5deg);
+      }
+      .coda-words .literary {
+        font-size: clamp(38px, 5.5vw, 82px);
+        line-height: 0.98;
+        letter-spacing: -0.045em;
+        margin-bottom: 22px;
+      }
+      .coda-words small {
+        margin-bottom: 22px;
+      }
+      .coda-index {
+        font-size: 12px;
+      }
+      .coda-piece {
+        padding: 8px 8px 0;
+        box-shadow: 5px 10px 14px #20252340;
+      }
+      .coda-build {
+        width: 29%;
+        left: 0;
+        top: 3%;
+        transform: rotate(-15deg);
+        z-index: 1;
+      }
+      .coda-build img {
+        aspect-ratio: 1.2/1;
+      }
+      .coda-design {
+        width: 45%;
+        left: 52%;
+        top: 12%;
+        transform: rotate(10deg);
+        z-index: 2;
+      }
+      .coda-design img {
+        aspect-ratio: auto;
+        object-fit: contain;
+      }
+      .marta-card {
+        background: linear-gradient(135deg, #101b31, #07101e);
+        color: #f5eedd;
+        padding: 15px 15px 20px;
+        min-height: 160px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 30px;
+      }
+      .marta-card .mono {
+        font-size: 10px;
+        color: #b9c5d7;
+      }
+      .marta-statement-type {
+        display: flex;
+        flex-direction: column;
+        line-height: 0.86;
+        font-family: var(--f-text);
+        font-size: clamp(16px, 3vw, 44px);
+        letter-spacing: -0.06em;
+      }
+      .marta-statement-type b:nth-child(1) {
+        color: #d8dce7;
+      }
+      .marta-statement-type b:nth-child(2) {
+        color: #ec9dc9;
+      }
+      .marta-statement-type b:nth-child(3) {
+        color: #f5eedd;
+      }
+      .coda-drawing {
+        width: 28%;
+        left: 69%;
+        top: 54%;
+        transform: rotate(-17deg);
+        z-index: 2;
+      }
+      .coda-arm {
+        width: 25%;
+        left: 19%;
+        top: 63%;
+        transform: rotate(12deg);
+        z-index: 2;
+      }
+      .coda-arm img {
+        aspect-ratio: 1.3/1;
+      }
+      .coda-colour {
+        width: 23%;
+        left: 1%;
+        top: 64%;
+        transform: rotate(-21deg);
+        z-index: 1;
+      }
+      .coda-colour img {
+        aspect-ratio: 1.5/1;
+      }
+      .coda-tag {
+        width: 24%;
+        right: 7%;
+        top: 86%;
+        transform: rotate(6deg);
+        z-index: 3;
+        opacity: 1;
+      }
+      .coda-axis {
+        position: absolute;
+        top: 2%;
+        right: 4%;
+        z-index: 2;
+        color: var(--blue);
+        font-size: 11px;
+        transform: rotate(6deg);
+      }
+      .coda-piece:hover {
+        transform: rotate(0) translateY(-5px);
+        z-index: 4;
+      }
+      @media (max-width: 900px) {
+        .origins .origin-art {
+          margin-top: 18px;
+        }
+        .origin-prototype img {
+          height: 90px;
+        }
+        .engineering-index {
+          font-size: 9px;
+        }
+        .origins .origin-scrap.tech-circuit {
+          width: 32%;
+          left: 1%;
+          bottom: 7%;
+        }
+        .becoming .wrap {
+          padding-top: 30px;
+          gap: 50px;
+        }
+        .becoming-grid svg {
+          opacity: 0.75;
+        }
+        .creation-coda {
+          min-height: clamp(570px, 112vw, 810px);
+          margin: 68px 0 0;
+        }
+        .coda-words {
+          top: 32%;
+          left: 3%;
+          max-width: 87%;
+          padding: 19px 20px;
+        }
+        .coda-words .literary {
+          font-size: clamp(35px, 7vw, 60px);
+        }
+        .coda-build {
+          width: 36%;
+          left: 0;
+          top: 3%;
+        }
+        .coda-design {
+          width: 57%;
+          left: 41%;
+          top: 9%;
+        }
+        .marta-card {
+          min-height: 110px;
+          gap: 15px;
+          padding: 10px;
+        }
+        .marta-statement-type {
+          font-size: clamp(17px, 4.5vw, 36px);
+        }
+        .coda-drawing {
+          width: 35%;
+          left: 61%;
+          top: 63%;
+        }
+        .coda-arm {
+          width: 35%;
+          left: 23%;
+          top: 65%;
+        }
+        .coda-colour {
+          width: 29%;
+          left: 0;
+          top: 72%;
+        }
+        .coda-tag {
+          right: 3%;
+          top: 90%;
+          width: 30%;
+        }
+        .coda-piece figcaption {
+          font-size: 8px;
+        }
+        .coda-geometry {
+          transform: scale(1.18) rotate(-9deg);
+        }
+      }
+      @media (max-width: 480px) {
+        .origins .tech-circuit figcaption {
+          font-size: 7px;
+          padding: 4px 1px;
+        }
+        .engineering-index {
+          font-size: 7px;
+        }
+        .origin-prototype figcaption {
+          font-size: 9px;
+        }
+        .origin-prototype img {
+          height: 85px;
+          width: 105px;
+        }
+        .coda-piece {
+          padding: 4px 4px 0;
+        }
+        .coda-piece figcaption {
+          font-size: 6.8px;
+          padding: 4px 1px;
+        }
+        .coda-words {
+          top: 30%;
+          padding: 16px 12px;
+        }
+        .coda-words small {
+          font-size: 9px;
+          margin-bottom: 12px;
+        }
+        .coda-index {
+          font-size: 8px;
+        }
+        .marta-card .mono {
+          font-size: 7px;
+        }
+        .coda-axis {
+          font-size: 8px;
+        }
+        .coda-drawing {
+          top: 62%;
+        }
+        .coda-arm {
+          top: 65%;
+        }
+        .coda-colour {
+          top: 73%;
+        }
+        .coda-tag {
+          top: 87%;
+        }
+        .coord-a,
+        .coord-b {
+          font-size: 8px;
+        }
+      } /* V7 / enrich the entrance, add structured origins previews, and weave creation into the project list. */
+      .hero .intro {
+        position: relative;
+        isolation: isolate;
+        padding-left: clamp(6px, 0.8vw, 16px);
+      }
+      .intro-ornament {
+        position: absolute;
+        left: -8%;
+        top: 8%;
+        width: 62%;
+        height: auto;
+        z-index: -1;
+        opacity: 0.82;
+        pointer-events: none;
+      }
+      .hero .intro:after {
+        content: "";
+        position: absolute;
+        left: -4%;
+        top: 16%;
+        width: 52%;
+        height: 56%;
+        background:
+          linear-gradient(90deg, #274e9d1a 0 1px, transparent 1px) 0 0/22px 22px,
+          linear-gradient(#274e9d14 0 1px, transparent 1px) 0 0/22px 22px;
+        clip-path: polygon(0 4%, 93% 0, 100% 93%, 8% 100%);
+        opacity: 0.42;
+        z-index: -2;
+      }
+      .hero .line {
+        position: relative;
+        z-index: 1;
+      }
+      .origins .origin-framework {
+        position: absolute;
+        inset: 0 -7.5%;
+        width: 115%;
+        height: 100%;
+        z-index: 1;
+        pointer-events: none;
+      }
+      .origins .origin-art .origin-overlay {
+        z-index: 2;
+        opacity: 0.68;
+      }
+      .origins .tech-circuit {
+        width: 34%;
+        left: 0;
+        bottom: 8%;
+      }
+      .origins .engineering-index {
+        background: linear-gradient(90deg, #0000, #a9d5c514 10%, #a9d5c514 90%, #0000);
+      }
+      .work .wrap {
+        position: relative;
+      }
+      .work-connector {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 190px;
+        height: calc(100% - 150px);
+        pointer-events: none;
+        z-index: 0;
+      }
+      .work-paths {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .work-snippet {
+        position: absolute;
+        margin: 0;
+        background: #fff9ec;
+        padding: 5px 5px 0;
+        box-shadow: 3px 5px 9px #20252322;
+        transform: rotate(var(--r, 0deg));
+        opacity: 0.96;
+      }
+      .work-snippet img {
+        display: block;
+        width: 100%;
+        height: auto;
+        clip-path: polygon(
+          0 4%,
+          18% 1%,
+          46% 3%,
+          76% 0,
+          99% 4%,
+          100% 92%,
+          84% 98%,
+          57% 96%,
+          31% 100%,
+          0 95%
+        );
+      }
+      .work-snippet:before {
+        content: "";
+        position: absolute;
+        width: 36%;
+        height: 12px;
+        top: -5px;
+        left: 28%;
+        background: #d5bd8ca0;
+        transform: rotate(-9deg);
+      }
+      .work .project,
+      .creation-coda,
+      .work h2,
+      .work .literary,
+      .work .kicker {
+        position: relative;
+        z-index: 1;
+      }
+      .work .project {
+        background: linear-gradient(90deg, transparent 0 75%, #f4cb6910 75% 100%);
+      }
+      .work .project:nth-child(odd) {
+        background: linear-gradient(90deg, #274e9d08 0 11%, transparent 11% 100%);
+      }
+      .work .project .discipline {
+        position: relative;
+      }
+      .creation-coda {
+        margin: 44px -18px 0;
+        min-height: clamp(720px, 74vw, 1030px);
+      }
+      .creation-coda:after {
+        inset: 2% -24% -2%;
+        opacity: 0.66;
+      }
+      .coda-collage {
+        inset: -4% 0 0;
+      }
+      .coda-words {
+        top: 18%;
+        left: 5%;
+        max-width: 65%;
+        box-shadow: 12px 10px 0 #c4323d;
+      }
+      .coda-build {
+        width: 30%;
+        left: 2%;
+        top: 2%;
+      }
+      .coda-design {
+        width: 47%;
+        left: 49%;
+        top: 8%;
+      }
+      .coda-drawing {
+        width: 29%;
+        left: 72%;
+        top: 50%;
+      }
+      .coda-arm {
+        width: 27%;
+        left: 23%;
+        top: 56%;
+      }
+      .coda-colour {
+        width: 25%;
+        left: 1%;
+        top: 67%;
+      }
+      .coda-circuit {
+        width: 19%;
+        left: 46%;
+        top: 66%;
+        transform: rotate(-7deg);
+        z-index: 3;
+      }
+      .coda-motor {
+        width: 18%;
+        left: 60%;
+        top: 74%;
+        transform: rotate(9deg);
+        z-index: 2;
+      }
+      .coda-tag {
+        width: 26%;
+        right: 5%;
+        top: 86%;
+      }
+      .coda-axis {
+        top: 3%;
+        right: 5%;
+      }
+      @media (max-width: 900px) {
+        .intro-ornament {
+          left: -2%;
+          top: 13%;
+          width: 48%;
+          opacity: 0.72;
+        }
+        .hero .intro:after {
+          left: -1%;
+          top: 14%;
+          width: 46%;
+          height: 44%;
+        }
+        .origins .tech-circuit {
+          width: 31%;
+          left: 1%;
+          bottom: 8%;
+        }
+        .work-connector {
+          top: 185px;
+          height: calc(100% - 160px);
+        }
+        .creation-coda {
+          margin: 34px 0 0;
+          min-height: clamp(650px, 126vw, 880px);
+        }
+        .coda-words {
+          top: 30%;
+          left: 4%;
+          max-width: 86%;
+        }
+        .coda-build {
+          width: 36%;
+          left: 0;
+          top: 2%;
+        }
+        .coda-design {
+          width: 58%;
+          left: 39%;
+          top: 9%;
+        }
+        .coda-drawing {
+          width: 34%;
+          left: 62%;
+          top: 59%;
+        }
+        .coda-arm {
+          width: 36%;
+          left: 21%;
+          top: 62%;
+        }
+        .coda-colour {
+          width: 28%;
+          left: 1%;
+          top: 74%;
+        }
+        .coda-circuit {
+          width: 24%;
+          left: 42%;
+          top: 73%;
+        }
+        .coda-motor {
+          width: 24%;
+          left: 63%;
+          top: 79%;
+        }
+        .coda-tag {
+          width: 29%;
+          right: 2%;
+          top: 92%;
+        }
+      } /* V8 / book-like navigation, fewer construction lines, one connected closing composition. */
+      .entry {
+        font-family: var(--f-serif);
+        font-size: 22px;
+        font-weight: 600;
+        font-style: italic;
+        letter-spacing: -0.025em;
+      }
+      .entry span {
+        font-style: normal;
+      }
+      .technical-pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 19px;
+        max-width: 410px;
+        margin-top: 38px;
+        border-top: 1px solid #a9d5c566;
+        border-bottom: 1px solid #a9d5c533;
+        padding: 12px 0;
+      }
+      .technical-pair .origin-prototype {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        border: 0;
+        padding: 0;
+        margin: 0;
+        max-width: none;
+      }
+      .technical-pair .origin-prototype img {
+        width: 100%;
+        height: 135px;
+        object-fit: cover;
+        box-shadow: 3px 3px 0 #274e9d;
+      }
+      .technical-pair figcaption {
+        padding: 4px 0 0;
+        font-size: 10px;
+      }
+      .origins .origin-framework {
+        opacity: 0.66;
+        z-index: 0;
+      }
+      .origins .origin-art .origin-overlay {
+        opacity: 0.38;
+      }
+      .origins .tech-circuit:after {
+        display: none;
+      }
+      .origins .child-photo {
+        z-index: 2;
+      }
+      .origins .engineering-index {
+        border-bottom: 0;
+        background: none;
+      }
+      .origins .mountain-morph > g:first-child {
+        opacity: 0.55;
+      }
+      .origins .morph-label {
+        font-size: 10px;
+      }
+      .work {
+        isolation: isolate;
+      }
+      .work .wrap {
+        position: relative;
+      }
+      .work-connector {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        height: auto;
+        left: calc((100% - 100vw) / 2);
+        right: calc((100% - 100vw) / 2);
+        z-index: 0;
+      }
+      .work-paths {
+        overflow: visible;
+      }
+      .work .kicker,
+      .work h2,
+      .work > .wrap > .literary {
+        position: relative;
+        z-index: 2;
+      }
+      .work > .wrap > .literary {
+        margin-bottom: 52px;
+      }
+      .work .project {
+        border: 0 !important;
+        position: relative;
+        z-index: 2;
+        background: none !important;
+        isolation: isolate;
+      }
+      .work .project:before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: calc((100% - 100vw) / 2);
+        width: 100vw;
+        height: 1px;
+        background: #9b9c90;
+        z-index: -1;
+      }
+      .work a.project:first-of-type:before {
+        height: 2px;
+        background: var(--ink);
+      }
+      .work .project:nth-last-of-type(2):after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: calc((100% - 100vw) / 2);
+        width: 100vw;
+        height: 1px;
+        background: #9b9c90;
+        z-index: -1;
+      }
+      .work .project strong,
+      .work .project .discipline,
+      .work .project .mono {
+        width: fit-content;
+        position: relative;
+        background: #f5eedded;
+        box-shadow: 0 0 0 5px #f5eedded;
+      }
+      .work .project .arrow {
+        background: var(--paper);
+        width: fit-content;
+      }
+      .creation-coda {
+        margin-top: 36px;
+      }
+      .creation-coda:before {
+        display: block;
+        left: -4.5vw;
+        top: 4%;
+        height: 75%;
+        width: clamp(12px, 2.1vw, 31px);
+        transform: rotate(-5deg);
+        background: linear-gradient(
+          var(--red) 0 21%,
+          var(--sky) 21% 48%,
+          var(--jade) 48% 72%,
+          var(--plum) 72% 90%,
+          var(--gold) 90%
+        );
+        z-index: -1;
+      }
+      .coda-colour-tag {
+        position: absolute;
+        right: 4%;
+        top: 88%;
+        width: 30%;
+        z-index: 4;
+        margin: 0;
+        background: #fff9ec;
+        padding: 5px;
+        transform: rotate(-5deg);
+        box-shadow: 3px 5px 8px #20252335;
+      }
+      .coda-colour-tag img {
+        width: 100%;
+        height: auto;
+      }
+      .coda-motor img {
+        aspect-ratio: 1/1.05;
+        object-fit: cover;
+        object-position: 50% 42%;
+      }
+      .coda-arm img {
+        aspect-ratio: 1.3/1;
+        object-fit: cover;
+      }
+      .coda-circuit img {
+        aspect-ratio: 1.45/1;
+        object-fit: cover;
+      }
+      .coda-colour img {
+        aspect-ratio: 1.25/1;
+        object-fit: cover;
+      }
+      .coda-build img {
+        aspect-ratio: 1.2/1;
+        object-fit: cover;
+      }
+      .coda-colour-tag:before {
+        content: "";
+        position: absolute;
+        left: 27%;
+        top: -5px;
+        width: 35%;
+        height: 12px;
+        background: #d5bd8ca0;
+        transform: rotate(10deg);
+      }
+      @media (max-width: 900px) {
+        .entry {
+          font-size: 20px;
+        }
+        .technical-pair {
+          margin-top: 28px;
+          gap: 13px;
+          max-width: 340px;
+        }
+        .technical-pair .origin-prototype img {
+          height: 100px;
+        }
+        .origins .tech-circuit figcaption {
+          font-size: 8px;
+        }
+        .work-paths {
+          opacity: 0.67;
+        }
+        .work .project .discipline {
+          box-shadow: 0 0 0 3px #f5eedded;
+        }
+        .coda-colour-tag {
+          right: 2%;
+          top: 91%;
+          width: 38%;
+        }
+        .creation-coda {
+          margin-top: 30px;
+        }
+        .coda-motor {
+          top: 77%;
+        }
+      }
+      @media (max-width: 480px) {
+        .work h2 {
+          max-width: 84%;
+        }
+        .work .project strong {
+          font-size: 21px;
+        }
+        .work .project .discipline {
+          font-size: 14px;
+        }
+        .work .project .mono {
+          font-size: 10px;
+        }
+        .coda-colour-tag {
+          top: 90%;
+          width: 38%;
+        }
+        .technical-pair .origin-prototype img {
+          height: 95px;
+        }
+      } /* V9 / typography refinement, freer origins, and a denser creation bridge. */
+      .entry {
+        font-family: var(--f-mono);
+        font-size: 14px;
+        font-weight: 700;
+        font-style: normal;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        border-top: 1px solid var(--red);
+        max-width: 360px;
+      }
+      .entry span {
+        font-size: 24px;
+      }
+      .hero .intro {
+        overflow: visible;
+      }
+      .hero .intro:before {
+        content: "";
+        position: absolute;
+        left: -7%;
+        top: 2%;
+        width: 26%;
+        height: 10px;
+        background: linear-gradient(90deg, var(--red), var(--gold), transparent);
+        transform: rotate(-7deg);
+        opacity: 0.8;
+      }
+      .hero .intro:after {
+        opacity: 0.28;
+      }
+      .intro-ornament {
+        left: -10%;
+        top: 4%;
+        width: 70%;
+        opacity: 0.95;
+      }
+      .origin-head-accent {
+        position: absolute;
+        right: 6%;
+        top: 2%;
+        width: 160px;
+        height: 88px;
+        pointer-events: none;
+      }
+      .origin-head-accent span {
+        position: absolute;
+        display: block;
+      }
+      .origin-head-accent span:nth-child(1) {
+        right: 0;
+        top: 0;
+        width: 112px;
+        height: 10px;
+        background: var(--red);
+        transform: rotate(-10deg);
+      }
+      .origin-head-accent span:nth-child(2) {
+        left: 25px;
+        top: 36px;
+        width: 130px;
+        height: 2px;
+        background: var(--jade);
+        transform: rotate(8deg);
+        box-shadow: 0 18px 0 0 #5eace1;
+      }
+      .origin-head-accent span:nth-child(3) {
+        left: 0;
+        top: 10px;
+        width: 52px;
+        height: 52px;
+        border: 2px solid var(--gold);
+        border-radius: 50%;
+        opacity: 0.8;
+      }
+      .origins .wrap > div:first-child {
+        position: relative;
+      }
+      .origin-art svg {
+        width: 108%;
+        inset: 0 -4%;
+      }
+      .origins .origin-framework {
+        opacity: 0.55;
+      }
+      .origins .origin-overlay {
+        opacity: 0.42;
+      }
+      .child-photo img {
+        transform: rotate(-5.8deg);
+        box-shadow: 0 15px 55px #0004;
+      }
+      .origins .child-photo {
+        z-index: 4;
+      }
+      .origins .tech-circuit {
+        width: 28%;
+        left: 1%;
+        bottom: 11%;
+        --r: -7deg;
+        z-index: 3;
+      }
+      .origins .engineering-index {
+        background: linear-gradient(90deg, #0000, #a9d5c50d 12%, #a9d5c50d 88%, #0000);
+      }
+      .origins .origin-prototype:first-child {
+        transform: rotate(-3deg);
+      }
+      .origins .origin-prototype:last-child {
+        transform: rotate(4deg);
+      }
+      .work .project strong,
+      .work .project .discipline,
+      .work .project .mono {
+        box-shadow: 0 0 0 6px #f5eedded;
+      }
+      .work .project .arrow {
+        box-shadow: 0 0 0 5px #f5eedd;
+      }
+      .work-paths {
+        opacity: 0.95;
+      }
+      .creation-coda {
+        margin-top: 30px;
+        min-height: clamp(760px, 76vw, 1080px);
+      }
+      .creation-coda:before {
+        left: -5.3vw;
+        top: 4%;
+        height: 82%;
+        width: clamp(14px, 2.3vw, 34px);
+        background: linear-gradient(
+          var(--red) 0 18%,
+          var(--sky) 18% 40%,
+          var(--jade) 40% 65%,
+          var(--plum) 65% 82%,
+          var(--gold) 82%
+        );
+      }
+      .creation-coda:after {
+        inset: 1% -20% -1%;
+        background: conic-gradient(
+          from 55deg at 51% 58%,
+          #f4cb69 0deg 48deg,
+          #a9d5c5 48deg 88deg,
+          #5eace1 88deg 128deg,
+          transparent 128deg 180deg,
+          #c4323d 180deg 232deg,
+          transparent 232deg
+        );
+        opacity: 0.52;
+      }
+      .coda-collage {
+        inset: -1% -1% 0;
+      }
+      .coda-geometry {
+        transform: scale(1.18) rotate(-9deg);
+      }
+      .coda-words {
+        top: 16%;
+        left: 4%;
+        max-width: 60%;
+        box-shadow: 14px 12px 0 #c4323d;
+        transform: rotate(-4deg);
+      }
+      .coda-build {
+        width: 28%;
+        left: 2%;
+        top: 8%;
+        transform: rotate(-13deg);
+      }
+      .coda-design {
+        width: 47%;
+        left: 50%;
+        top: 6%;
+        transform: rotate(9deg);
+      }
+      .coda-drawing {
+        width: 31%;
+        left: 69%;
+        top: 49%;
+        transform: rotate(-18deg);
+      }
+      .coda-arm {
+        width: 27%;
+        left: 21%;
+        top: 60%;
+        transform: rotate(10deg);
+      }
+      .coda-colour {
+        width: 22%;
+        left: 2%;
+        top: 70%;
+        transform: rotate(-22deg);
+      }
+      .coda-circuit {
+        width: 24%;
+        left: 42%;
+        top: 72%;
+        transform: rotate(-8deg);
+        z-index: 3;
+      }
+      .coda-motor {
+        width: 20%;
+        left: 64%;
+        top: 76%;
+        transform: rotate(10deg);
+        z-index: 2;
+      }
+      .coda-colour-tag {
+        right: 3%;
+        top: 84%;
+        width: 34%;
+        transform: rotate(-8deg);
+        background: #fff8ef;
+      }
+      .coda-colour-tag img {
+        clip-path: polygon(0 6%, 98% 0, 100% 92%, 4% 100%);
+      }
+      @media (max-width: 900px) {
+        .entry {
+          font-size: 12px;
+          letter-spacing: 0.1em;
+        }
+        .intro-ornament {
+          left: -4%;
+          top: 12%;
+          width: 54%;
+        }
+        .origin-head-accent {
+          right: 0;
+          top: 0;
+          width: 110px;
+          height: 70px;
+        }
+        .origins .tech-circuit {
+          width: 28%;
+          left: 1%;
+          bottom: 8%;
+        }
+        .creation-coda {
+          min-height: clamp(670px, 126vw, 930px);
+        }
+        .coda-words {
+          top: 28%;
+          left: 3%;
+          max-width: 87%;
+        }
+        .coda-build {
+          width: 37%;
+          left: 0;
+          top: 8%;
+        }
+        .coda-design {
+          width: 59%;
+          left: 38%;
+          top: 7%;
+        }
+        .coda-drawing {
+          width: 37%;
+          left: 60%;
+          top: 58%;
+        }
+        .coda-arm {
+          width: 37%;
+          left: 20%;
+          top: 66%;
+        }
+        .coda-colour {
+          width: 28%;
+          left: 0;
+          top: 76%;
+        }
+        .coda-circuit {
+          width: 28%;
+          left: 38%;
+          top: 77%;
+        }
+        .coda-motor {
+          width: 24%;
+          left: 66%;
+          top: 80%;
+        }
+        .coda-colour-tag {
+          width: 38%;
+          right: 0;
+          top: 91%;
+        }
+      }
+      @media (max-width: 480px) {
+        .entry {
+          font-size: 11px;
+          max-width: 310px;
+        }
+        .origin-head-accent {
+          display: none;
+        }
+        .origins .tech-circuit {
+          width: 31%;
+        }
+        .coda-colour-tag {
+          width: 42%;
+          top: 91%;
+        }
+      } /* V10: Italian Futurist-inspired header; compact opposing constructivist figures. */
+      .origins .technical-pair {
+        grid-template-columns: 1fr 1fr;
+        max-width: 440px;
+        gap: 18px;
+        align-items: start;
+      }
+      .technical-pair .controller-study {
+        grid-column: 1 / -1;
+        width: 55%;
+        margin-left: 22%;
+        transform: rotate(-5deg);
+        padding-top: 3px;
+      }
+      .technical-pair .controller-study img {
+        height: 104px;
+        object-position: center;
+      }
+      .origins .technical-pair .origin-prototype:nth-child(2) {
+        transform: rotate(4deg);
+      }
+      .origins .technical-pair .origin-prototype:nth-child(3) {
+        transform: rotate(-5deg);
+      }
+      .origins .origin-art .child-photo {
+        left: 60%;
+        top: 20%;
+        width: 39%;
+        transform: rotate(5deg);
+        z-index: 4;
+      }
+      .origins .origin-art .child-photo img {
+        transform: none;
+      }
+      .origins .origin-art .mountain-morph {
+        width: 89%;
+        inset: 2% auto auto -8%;
+        height: 89%;
+      }
+      .origins .origin-scrap.tech-circuit {
+        bottom: 0;
+        left: 4%;
+        width: 32%;
+        transform: rotate(-7deg);
+      }
+      .origins .origin-overlay {
+        opacity: 0.3;
+      }
+      .origins .origin-framework {
+        opacity: 0.35;
+      }
+      .work {
+        overflow: visible;
+        z-index: 2;
+        isolation: isolate;
+        padding-top: 90px;
+      }
+      .work .wrap {
+        isolation: isolate;
+      }
+      .work-connector {
+        top: -40px;
+        left: 0;
+        right: 0;
+        height: clamp(520px, 48vw, 760px);
+        bottom: auto;
+        z-index: 3;
+        pointer-events: none;
+      }
+      .work-paths {
+        opacity: 1;
+        overflow: visible;
+      }
+      .work .project {
+        isolation: auto;
+        z-index: auto;
+      }
+      .work .project:before,
+      .work .project:nth-last-of-type(2):after {
+        z-index: 1;
+      }
+      .work .project strong,
+      .work .project .discipline,
+      .work .project .mono,
+      .work .project .arrow {
+        z-index: 4;
+        background: #f5eedd;
+        box-shadow: 0 0 0 5px #f5eedd;
+        position: relative;
+      }
+      .work .project .arrow {
+        grid-column: 4;
+      }
+      .work .kicker,
+      .work h2,
+      .work > .wrap > .literary {
+        z-index: 4;
+        width: fit-content;
+        background: #f5eedd;
+        box-shadow: 0 0 0 6px #f5eedd;
+      }
+      .work h2 {
+        max-width: 74%;
+      }
+      .work .project:hover strong {
+        color: var(--blue);
+      }
+      .work .creation-coda {
+        z-index: 2;
+        margin-top: 0;
+        min-height: clamp(710px, 70vw, 950px);
+      }
+      .coda-collage {
+        inset: -4% 0 0;
+      }
+      .coda-words {
+        top: 19%;
+      }
+      .coda-build {
+        top: 3%;
+        left: 6%;
+        width: 28%;
+      }
+      .coda-design {
+        top: 7%;
+        left: 51%;
+        width: 43%;
+      }
+      .coda-drawing {
+        top: 48%;
+        left: 70%;
+        width: 26%;
+      }
+      .coda-arm {
+        top: 58%;
+        left: 20%;
+        width: 25%;
+      }
+      .coda-colour {
+        top: 66%;
+        left: 0;
+        width: 22%;
+      }
+      .coda-circuit {
+        top: 72%;
+        left: 44%;
+        width: 20%;
+      }
+      .coda-motor {
+        top: 71%;
+        left: 65%;
+        width: 18%;
+      }
+      .coda-colour-tag {
+        top: 90%;
+        right: 2%;
+        width: 26%;
+      }
+      .canvas {
+        position: absolute;
+        margin: 0;
+        padding: 0;
+        box-shadow: 4px 7px 0 #20252330;
+        z-index: 5;
+        pointer-events: none;
+      }
+      .canvas img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .canvas-scatter {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 5;
+      }
+      .canvas-forest {
+        top: -140px;
+        right: 8%;
+        width: clamp(112px, 14vw, 200px);
+        transform: rotate(8deg);
+        border: 4px solid #f5eedd;
+      }
+      .canvas-path {
+        top: 390px;
+        right: 2.5%;
+        width: clamp(100px, 11vw, 165px);
+        transform: rotate(-12deg);
+        border: 4px solid #f5eedd;
+      }
+      .canvas-water {
+        top: 45%;
+        left: 2%;
+        width: 19%;
+        transform: rotate(14deg);
+        border: 4px solid #f5eedd;
+      }
+      .work .project:nth-last-of-type(2):after {
+        display: block;
+      }
+      .work .creation-coda:before {
+        height: 85%;
+        top: 1%;
+      }
+      body {
+        overflow-x: clip;
+      }
+      @media (min-width: 1800px) {
+        .work-connector {
+          height: 760px;
+        }
+        .canvas-forest {
+          right: 8%;
+        }
+        .work .creation-coda {
+          min-height: 990px;
+        }
+      }
+      @media (max-width: 900px) {
+        .technical-pair .controller-study img {
+          height: 90px;
+        }
+        .origins .origin-art .child-photo {
+          width: 40%;
+          left: 59%;
+          top: 23%;
+        }
+        .origins .origin-art .mountain-morph {
+          width: 91%;
+          height: 91%;
+          left: -6%;
+        }
+        .origins .origin-scrap.tech-circuit {
+          bottom: 0;
+          left: 5%;
+          width: 29%;
+        }
+        .work {
+          padding-top: 75px;
+        }
+        .work-connector {
+          top: 5px;
+          height: 520px;
+          left: -14%;
+          right: -14%;
+        }
+        .work .project .arrow {
+          grid-column: 3;
+        }
+        .work .project strong,
+        .work .project .discipline,
+        .work .project .mono,
+        .work .project .arrow {
+          box-shadow: 0 0 0 3px #f5eedd;
+        }
+        .canvas-forest {
+          top: -120px;
+          right: 5%;
+          width: 110px;
+        }
+        .canvas-path {
+          top: 475px;
+          right: 3%;
+          width: 100px;
+        }
+        .work .creation-coda {
+          margin-top: 55px;
+          min-height: clamp(710px, 125vw, 930px);
+        }
+        .coda-build {
+          width: 34%;
+          left: 1%;
+          top: 5%;
+        }
+        .coda-design {
+          width: 56%;
+          left: 41%;
+          top: 6%;
+        }
+        .coda-words {
+          top: 29%;
+        }
+        .coda-drawing {
+          width: 33%;
+          left: 64%;
+          top: 56%;
+        }
+        .coda-arm {
+          width: 33%;
+          left: 21%;
+          top: 63%;
+        }
+        .coda-colour {
+          width: 26%;
+          left: 0;
+          top: 76%;
+        }
+        .coda-circuit {
+          width: 24%;
+          left: 38%;
+          top: 77%;
+        }
+        .coda-motor {
+          width: 24%;
+          left: 68%;
+          top: 77%;
+        }
+        .coda-colour-tag {
+          width: 36%;
+          right: 1%;
+          top: 92%;
+        }
+        .canvas-water {
+          width: 25%;
+          top: 51%;
+          left: 0;
+        }
+      }
+      @media (max-width: 480px) {
+        .work-connector {
+          height: 470px;
+          left: -30%;
+          right: -30%;
+          top: 30px;
+        }
+        .work h2 {
+          font-size: 48px;
+        }
+        .work .project .discipline {
+          font-size: 14px;
+        }
+        .canvas-forest {
+          width: 86px;
+          top: -100px;
+          right: 3%;
+        }
+        .canvas-path {
+          width: 83px;
+          top: 485px;
+          right: 2%;
+        }
+        .work .creation-coda {
+          min-height: 770px;
+          margin-top: 65px;
+        }
+        .coda-words {
+          top: 28%;
+        }
+        .canvas-water {
+          top: 48%;
+          width: 25%;
+          left: 1%;
+        }
+        .coda-colour-tag {
+          top: 90%;
+        }
+        .origins .technical-pair {
+          max-width: 100%;
+        }
+        .origins .origin-art {
+          margin-top: 28px;
+        }
+        .origins .origin-art .child-photo {
+          left: 58%;
+          width: 41%;
+          top: 20%;
+        }
+      }
+      html {
+        overflow-x: clip;
+      }
+      .work {
+        overflow-x: clip;
+        overflow-y: visible;
+      }
+      .origins .morph-label {
+        left: auto;
+        right: 1%;
+        bottom: 1%;
+      }
+      .canvas-water {
+        top: 44%;
+        left: 1%;
+      }
+      .canvas-path {
+        top: 410px;
+      }
+      .canvas-forest {
+        top: -126px;
+      }
+      @media (max-width: 900px) {
+        .canvas-path {
+          top: 620px;
+          right: 5%;
+          width: 106px;
+        }
+        .work .creation-coda {
+          margin-top: 105px;
+        }
+        .canvas-water {
+          top: 49%;
+        }
+      }
+      @media (max-width: 480px) {
+        .canvas-path {
+          top: 610px;
+          right: 8%;
+          width: 80px;
+        }
+        .work .creation-coda {
+          margin-top: 105px;
+        }
+        .origins .morph-label {
+          right: 0;
+          bottom: -4%;
+        }
+        .canvas-water {
+          top: 48%;
+        }
+      } /* === V11 refinements === */
+      body {
+        font-family: var(--f-text);
+      }
+      h1,
+      h2,
+      .literary,
+      .hero h1 em,
+      .child-photo figcaption span {
+        font-family: var(--f-serif);
+      }
+      .coda-words .literary {
+        font-family: var(--f-serif);
+        font-style: italic;
+        letter-spacing: -0.03em;
+      }
+      .origins .technical-pair .controller-study {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: 38%;
+        margin: 4px 0 0;
+        transform: rotate(-4deg);
+      }
+      .origins .technical-pair .controller-study img {
+        height: 96px;
+        object-position: center;
+      }
+      .work .project strong,
+      .work .project .discipline,
+      .work .project .mono,
+      .work .project .arrow {
+        background: none !important;
+        box-shadow: none !important;
+        text-shadow:
+          0 0 11px #f5eedd,
+          0 0 22px #f5eedd;
+        position: relative;
+        z-index: 5;
+      }
+      .work .project,
+      .work .project:first-of-type {
+        position: relative;
+        z-index: 2;
+      }
+      .work .kicker,
+      .work h2,
+      .work > .wrap > .literary {
+        background: none;
+        box-shadow: none;
+        text-shadow: 0 0 6px #f5eedd99;
+      }
+      .work-connector {
+        top: -20px;
+        left: -7%;
+        right: -7%;
+        height: clamp(620px, 54vw, 860px);
+        z-index: 4;
+        pointer-events: none;
+      }
+      .work-paths {
+        opacity: 1;
+      }
+      .work-connector::before,
+      .work-connector::after {
+        content: "";
+        position: absolute;
+        top: 62px;
+        bottom: 120px;
+        width: 27%;
+        pointer-events: none;
+        opacity: 0.72;
+        filter: drop-shadow(0 8px 14px rgba(32, 37, 35, 0.14));
+      }
+      .work-connector::before {
+        left: -1%;
+        background:
+          linear-gradient(
+            138deg,
+            rgba(244, 203, 105, 0.98) 0 18%,
+            rgba(169, 213, 197, 0.92) 18% 42%,
+            rgba(255, 255, 255, 0) 42%
+          ),
+          linear-gradient(28deg, rgba(39, 78, 157, 0.9) 0 22%, rgba(0, 0, 0, 0) 22%),
+          linear-gradient(165deg, rgba(196, 50, 61, 0.82) 0 16%, rgba(0, 0, 0, 0) 16%);
+        clip-path: polygon(
+          0 18%,
+          28% 9%,
+          52% 18%,
+          70% 10%,
+          100% 30%,
+          76% 58%,
+          44% 55%,
+          17% 74%,
+          0 60%
+        );
+        transform: rotate(-6deg);
+      }
+      .work-connector::after {
+        right: -1%;
+        background:
+          linear-gradient(
+            214deg,
+            rgba(39, 78, 157, 0.94) 0 18%,
+            rgba(165, 81, 119, 0.9) 18% 39%,
+            rgba(0, 0, 0, 0) 39%
+          ),
+          linear-gradient(320deg, rgba(244, 203, 105, 0.94) 0 18%, rgba(0, 0, 0, 0) 18%),
+          linear-gradient(200deg, rgba(196, 50, 61, 0.78) 0 15%, rgba(0, 0, 0, 0) 15%);
+        clip-path: polygon(
+          100% 24%,
+          74% 11%,
+          49% 20%,
+          31% 12%,
+          0 33%,
+          24% 58%,
+          59% 54%,
+          83% 70%,
+          100% 63%
+        );
+        transform: rotate(5deg);
+      }
+      .work .wrap {
+        position: relative;
+        isolation: isolate;
+      }
+      .work .wrap::before,
+      .work .wrap::after {
+        content: "";
+        position: absolute;
+        pointer-events: none;
+        z-index: 4;
+        opacity: 0.82;
+      }
+      .work .wrap::before {
+        left: 0;
+        top: 242px;
+        width: 22%;
+        height: 220px;
+        border-top: 3px solid rgba(32, 37, 35, 0.72);
+        border-left: 3px solid rgba(32, 37, 35, 0.72);
+        border-radius: 70% 0 0 0/100% 0 0 0;
+        transform: rotate(-16deg);
+      }
+      .work .wrap::after {
+        right: 0;
+        top: 190px;
+        width: 23%;
+        height: 248px;
+        border-top: 3px solid rgba(32, 37, 35, 0.72);
+        border-right: 3px solid rgba(32, 37, 35, 0.72);
+        border-radius: 0 70% 0 0/0 100% 0 0;
+        transform: rotate(14deg);
+      }
+      .work .creation-coda {
+        min-height: clamp(780px, 74vw, 1020px);
+        margin-top: 16px;
+      }
+      .coda-collage {
+        inset: -2% 0 0;
+      }
+      .coda-build {
+        top: 5%;
+        left: 6%;
+        width: 30%;
+      }
+      .coda-design {
+        top: 8%;
+        left: 52%;
+        width: 42%;
+      }
+      .coda-drawing {
+        top: 48%;
+        left: 71%;
+        width: 27%;
+      }
+      .coda-arm {
+        top: 59%;
+        left: 18%;
+        width: 27%;
+      }
+      .coda-colour {
+        top: 67%;
+        left: 0;
+        width: 24%;
+      }
+      .coda-circuit {
+        top: 71%;
+        left: 39%;
+        width: 22%;
+      }
+      .coda-motor {
+        top: 70%;
+        left: 64%;
+        width: 19%;
+      }
+      .coda-colour-tag {
+        top: 88%;
+        right: 1%;
+        width: 28%;
+      }
+      .canvas-forest {
+        top: -155px;
+        right: 8%;
+        width: clamp(128px, 15vw, 214px);
+      }
+      .canvas-path {
+        top: 404px;
+        right: 1.2%;
+        width: clamp(118px, 12vw, 178px);
+      }
+      .canvas-water {
+        top: 41%;
+        left: 0;
+        width: 20%;
+      }
+      @media (max-width: 900px) {
+        .origins .technical-pair .controller-study {
+          width: 42%;
+          margin-top: 6px;
+        }
+        .origins .technical-pair .controller-study img {
+          height: 82px;
+        }
+        .work-connector {
+          top: 6px;
+          left: -14%;
+          right: -14%;
+          height: 560px;
+        }
+        .work-connector::before,
+        .work-connector::after {
+          top: 90px;
+          bottom: 180px;
+          width: 31%;
+          opacity: 0.64;
+        }
+        .work .wrap::before {
+          top: 285px;
+          width: 25%;
+          height: 170px;
+        }
+        .work .wrap::after {
+          top: 255px;
+          width: 27%;
+          height: 190px;
+        }
+        .work .creation-coda {
+          min-height: clamp(760px, 128vw, 980px);
+          margin-top: 78px;
+        }
+        .canvas-forest {
+          top: -126px;
+          right: 4%;
+          width: 112px;
+        }
+        .canvas-path {
+          top: 612px;
+          right: 4%;
+          width: 102px;
+        }
+        .canvas-water {
+          top: 48%;
+          left: 0;
+          width: 24%;
+        }
+      }
+      @media (max-width: 480px) {
+        .origins .technical-pair .controller-study {
+          width: 48%;
+        }
+        .origins .technical-pair .controller-study img {
+          height: 72px;
+        }
+        .work-connector {
+          left: -30%;
+          right: -30%;
+          top: 18px;
+          height: 495px;
+        }
+        .work-connector::before,
+        .work-connector::after {
+          display: none;
+        }
+        .work .wrap::before,
+        .work .wrap::after {
+          display: none;
+        }
+        .work .creation-coda {
+          min-height: 805px;
+          margin-top: 86px;
+        }
+        .canvas-forest {
+          top: -108px;
+          right: 2%;
+          width: 90px;
+        }
+        .canvas-path {
+          top: 605px;
+          right: 7%;
+          width: 80px;
+        }
+        .canvas-water {
+          top: 47%;
+          left: 0;
+          width: 26%;
+        }
+      } /* === V12 targeted refinements === */
+      .work-connector {
+        left: -10%;
+        right: -10%;
+        top: -10px;
+        height: clamp(650px, 56vw, 900px);
+        z-index: 1;
+      }
+      .work .project,
+      .work .project:first-of-type {
+        position: relative;
+        z-index: 6;
+      }
+      .work .project strong,
+      .work .project .discipline,
+      .work .project .mono,
+      .work .project .arrow {
+        z-index: 8;
+      }
+      .work .kicker,
+      .work h2,
+      .work > .wrap > .literary {
+        position: relative;
+        z-index: 8;
+      }
+      .work .creation-coda {
+        position: relative;
+        z-index: 2;
+      }
+      .work-connector::before,
+      .work-connector::after {
+        width: 31%;
+        top: 46px;
+        bottom: 92px;
+        opacity: 0.82;
+      }
+      .work-connector::before {
+        left: -4%;
+        clip-path: polygon(
+          0 22%,
+          24% 10%,
+          50% 19%,
+          71% 11%,
+          100% 31%,
+          81% 55%,
+          48% 57%,
+          18% 75%,
+          0 63%
+        );
+      }
+      .work-connector::after {
+        right: -4%;
+        clip-path: polygon(
+          100% 23%,
+          76% 10%,
+          50% 20%,
+          31% 12%,
+          0 34%,
+          18% 58%,
+          56% 56%,
+          84% 74%,
+          100% 65%
+        );
+      }
+      .work .wrap::before {
+        left: -2%;
+        top: 236px;
+        width: 24%;
+        height: 226px;
+      }
+      .work .wrap::after {
+        right: -2%;
+        top: 182px;
+        width: 25%;
+        height: 254px;
+      }
+      .coda-piece {
+        transform-origin: center center;
+        will-change: transform, z-index;
+      }
+      .coda-build:hover {
+        transform: rotate(-13deg) scale(1.11) translateY(-8px);
+        z-index: 14;
+      }
+      .coda-design:hover {
+        transform: rotate(5deg) scale(1.11) translateY(-8px);
+        z-index: 14;
+      }
+      .coda-drawing:hover {
+        transform: rotate(-17deg) scale(1.11) translateY(-8px);
+        z-index: 14;
+      }
+      .coda-arm:hover {
+        transform: rotate(12deg) scale(1.11) translateY(-8px);
+        z-index: 14;
+      }
+      .coda-colour:hover {
+        transform: rotate(-21deg) scale(1.11) translateY(-8px);
+        z-index: 14;
+      }
+      .coda-circuit:hover {
+        transform: rotate(-7deg) scale(1.11) translateY(-8px);
+        z-index: 14;
+      }
+      .coda-motor:hover {
+        transform: rotate(9deg) scale(1.11) translateY(-8px);
+        z-index: 14;
+      }
+      .coda-colour-tag:hover {
+        transform: rotate(-5deg) scale(1.08) translateY(-8px);
+        z-index: 15;
+      }
+      .canvas {
+        transition:
+          transform 0.28s ease,
+          z-index 0.28s ease;
+        transform-origin: center center;
+      }
+      .canvas:hover {
+        z-index: 16;
+      }
+      .canvas-forest:hover {
+        transform: rotate(8deg) scale(1.08) translateY(-8px);
+      }
+      .canvas-path:hover {
+        transform: rotate(-12deg) scale(1.08) translateY(-8px);
+      }
+      .canvas-water:hover {
+        transform: rotate(14deg) scale(1.08) translateY(-8px);
+      }
+      .canvas-path {
+        top: 442px;
+        right: -1.5%;
+        width: clamp(116px, 12vw, 182px);
+      }
+      .canvas-forest {
+        top: -150px;
+        right: 6.5%;
+      }
+      .canvas-water {
+        top: 43%;
+        left: -1%;
+      }
+      @media (max-width: 900px) {
+        .work-connector {
+          left: -16%;
+          right: -16%;
+          top: 0;
+          height: 560px;
+        }
+        .work-connector::before,
+        .work-connector::after {
+          width: 32%;
+          top: 76px;
+          bottom: 140px;
+          opacity: 0.66;
+        }
+        .canvas-path {
+          top: 628px;
+          right: 3%;
+          width: 96px;
+        }
+        .canvas-forest {
+          top: -124px;
+          right: 4%;
+        }
+        .canvas-water {
+          top: 48%;
+          left: 0;
+          width: 24%;
+        }
+      }
+      @media (max-width: 480px) {
+        .work-connector {
+          left: -30%;
+          right: -30%;
+          top: 18px;
+          height: 495px;
+        }
+        .canvas-path {
+          top: 608px;
+          right: 7%;
+          width: 78px;
+        }
+        .canvas-forest {
+          top: -106px;
+          right: 2%;
+          width: 88px;
+        }
+      } /* V13 / transparent lettering, no project rules, and responsive full-bleed extension of Creation. */
+      .work .project,
+      .work .project:first-of-type,
+      .work .project:last-child {
+        border: none !important;
+      }
+      .work .project::before,
+      .work .project::after {
+        content: none !important;
+        display: none !important;
+      }
+      .work .project strong,
+      .work .project .discipline,
+      .work .project .mono,
+      .work .project .arrow {
+        color: #202523;
+        background: transparent !important;
+        box-shadow: none !important;
+        text-shadow: 0 1px 2px #f5eedd;
+        paint-order: stroke fill;
+        -webkit-text-stroke: 1.2px #f5eedd;
+        z-index: 9;
+      }
+      .work .project strong {
+        -webkit-text-stroke: 2px #f5eedd;
+        text-shadow: 0 1px 2px #f5eedd;
+      }
+      .work .project .mono {
+        font-weight: 600;
+        -webkit-text-stroke: 1.1px #f5eedd;
+      }
+      .work .project .arrow {
+        color: #a52630;
+        -webkit-text-stroke: 1.8px #f5eedd;
+      }
+      .work .project:hover strong {
+        color: #274e9d;
+      }
+      .creation-extensions {
+        display: none;
+        position: absolute;
+        inset: 0 auto 0 50%;
+        width: 100vw;
+        transform: translateX(-50%);
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+      .creation-extensions svg {
+        position: absolute;
+        top: 0;
+        height: 100%;
+        width: calc((100vw - 1600px) / 2 + 260px);
+        opacity: 0.95;
+      }
+      .creation-extensions .extension-left {
+        left: 0;
+      }
+      .creation-extensions .extension-right {
+        right: 0;
+      }
+      @media (min-width: 1601px) {
+        .creation-extensions {
+          display: block;
+        }
+      }
+      @media (max-width: 900px) {
+        .work .project strong {
+          -webkit-text-stroke: 1.7px #f5eedd;
+        }
+        .work .project .discipline {
+          -webkit-text-stroke: 1px #f5eedd;
+        }
+      } /* V14 / quiet header, stronger unobstructed type, integrated ultrawide join. */
+      .work .project strong,
+      .work .project .discipline,
+      .work .project .mono,
+      .work .project .arrow {
+        color: #161d1b;
+        paint-order: stroke fill;
+        -webkit-text-stroke: 2.8px #f5eedd;
+        text-shadow:
+          0 0 2px #f5eedd,
+          0 1px 3px #f5eedd;
+      }
+      .work .project strong {
+        font-weight: 800;
+        -webkit-text-stroke: 3.4px #f5eedd;
+      }
+      .work .project .discipline {
+        font-weight: 600;
+        -webkit-text-stroke: 2.8px #f5eedd;
+      }
+      .work .project .mono {
+        font-weight: 700;
+        -webkit-text-stroke: 2.3px #f5eedd;
+      }
+      .work .project .arrow {
+        color: #8c202a;
+        -webkit-text-stroke: 2.6px #f5eedd;
+      }
+      .work .project:hover strong {
+        color: #274e9d;
+      }
+      .adam-join {
+        display: none;
+      }
+      @media (min-width: 1601px) {
+        .adam-join {
+          display: block;
+        }
+        .left-assembly > path:nth-child(1),
+        .left-assembly > path:nth-child(2),
+        .left-assembly > path:last-child {
+          display: none;
+        }
+      }
+      @media (max-width: 900px) {
+        .work .project strong {
+          -webkit-text-stroke: 2.8px #f5eedd;
+        }
+        .work .project .discipline {
+          -webkit-text-stroke: 2.2px #f5eedd;
+        }
+        .work .project .mono {
+          -webkit-text-stroke: 1.8px #f5eedd;
+        }
+      } /* V15 / paired miniature paintings, two new text voices, quieter lowercase navigation. */
+      .origins .assertive {
+        font-family: var(--f-serif);
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1.23;
+      }
+      .becoming .body {
+        font-family: "Baskerville", var(--f-serif);
+        font-size: clamp(20px, 1.65vw, 25px);
+        line-height: 1.48;
+        letter-spacing: 0.002em;
+      }
+      .work .canvas-scatter {
+        --purple-width: clamp(142px, 16vw, 235px);
+        --pair-right: 3.5%;
+        --pair-overlap: 19px;
+      }
+      .work .canvas-forest {
+        right: calc(var(--pair-right) + var(--purple-width) - var(--pair-overlap));
+        top: -150px;
+      }
+      .work .canvas-path {
+        right: var(--pair-right);
+        top: -82px;
+        width: var(--purple-width);
+        transform: rotate(-8deg);
+      }
+      .work .canvas-path:hover {
+        transform: rotate(-8deg) scale(1.08) translateY(-8px);
+      }
+      @media (max-width: 900px) {
+        .work .canvas-scatter {
+          --purple-width: clamp(105px, 17vw, 145px);
+          --pair-right: 4%;
+          --pair-overlap: 12px;
+        }
+        .work .canvas-forest {
+          top: -124px;
+        }
+        .work .canvas-path {
+          top: -76px;
+        }
+      }
+      @media (max-width: 480px) {
+        .work .canvas-scatter {
+          --purple-width: 100px;
+          --pair-right: 3%;
+          --pair-overlap: 11px;
+        }
+        .work .canvas-forest {
+          top: -106px;
+        }
+        .work .canvas-path {
+          top: -64px;
+        }
+        .becoming .body {
+          font-size: 20px;
+        }
+      } /* V16 / technical laboratory and professional positioning. All earlier artwork retained. */
+      .hero-position {
+        position: relative;
+        margin-top: 24px;
+        max-width: 500px;
+        font-size: 14px;
+        line-height: 1.45;
+        color: var(--ink);
+      }
+      .hero-position .position-name {
+        font-family: var(--f-mono);
+        text-transform: uppercase;
+        font-size: 11px;
+        letter-spacing: 0.075em;
+        color: var(--blue);
+        margin-bottom: 5px;
+      }
+      .position-name span {
+        color: var(--red);
+      }
+      .hero-position .position-role {
+        font-family: var(--f-serif);
+        font-size: clamp(16px, 1.35vw, 21px);
+        font-weight: 600;
+        line-height: 1.25;
+      }
+      .position-availability {
+        margin-top: 6px;
+        font-size: 12px;
+        color: #4e5b55;
+      }
+      .hero .entry {
+        margin-top: 22px;
+      }
+      .understanding {
+        background: #1c292b;
+        color: var(--paper);
+        padding: clamp(55px, 6vw, 110px) 0 76px;
+        isolation: isolate;
+        min-height: 0;
+        border-top: 8px solid #274e9d;
+        border-bottom: 1px solid #698078;
+      }
+      .understanding:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        opacity: 0.11;
+        background-image:
+          linear-gradient(#a9d5c5 1px, transparent 1px),
+          linear-gradient(90deg, #a9d5c5 1px, transparent 1px);
+        background-size: 80px 80px;
+        mask-image: linear-gradient(90deg, black, transparent 65%, black);
+      }
+      .lab-edge {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: clamp(7px, 1.4vw, 20px);
+        background: linear-gradient(
+          var(--sky) 0 18%,
+          var(--jade) 18% 52%,
+          var(--gold) 52% 72%,
+          var(--red) 72%
+        );
+        z-index: -1;
+      }
+      .lab-wrap {
+        max-width: 1440px;
+        position: relative;
+      }
+      .lab-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 230px;
+        gap: 45px;
+        align-items: end;
+      }
+      .lab-head .kicker {
+        margin-bottom: 25px;
+      }
+      .lab-head h2 {
+        font-size: clamp(48px, 6vw, 91px);
+      }
+      .lab-intro {
+        font-family: var(--f-serif);
+        font-size: clamp(19px, 2vw, 27px);
+        line-height: 1.4;
+        max-width: 760px;
+        margin-top: 20px;
+        color: #e8e2d0;
+      }
+      .lab-index {
+        display: grid;
+        gap: 9px;
+        border-left: 1px solid #668278;
+        padding-left: 20px;
+        color: var(--jade);
+      }
+      .lab-index span:first-child {
+        color: var(--gold);
+        margin-bottom: 10px;
+      }
+      .lab-index .lab-index-accent {
+        color: var(--sky);
+        margin-top: 8px;
+      }
+      .lab-flow {
+        display: flex;
+        align-items: center;
+        margin: 43px 0 25px;
+        border-top: 1px solid #59716a;
+        border-bottom: 1px solid #59716a;
+        padding: 17px 0;
+        gap: 12px;
+      }
+      .lab-flow > span {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        flex: 1;
+        flex-wrap: wrap;
+      }
+      .lab-flow b {
+        font: 12px var(--f-mono);
+        color: var(--gold);
+      }
+      .lab-flow > span > span {
+        font-family: var(--f-serif);
+        font-size: clamp(19px, 2vw, 28px);
+      }
+      .lab-flow small {
+        font-size: 10px;
+        color: var(--jade);
+      }
+      .lab-flow i {
+        width: 9%;
+        height: 1px;
+        background: var(--jade);
+        position: relative;
+        opacity: 0.7;
+      }
+      .lab-flow i:after {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: -3px;
+        border: solid var(--jade);
+        border-width: 1px 1px 0 0;
+        width: 6px;
+        height: 6px;
+        transform: rotate(45deg);
+      }
+      .lab-layout {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        align-items: stretch;
+      }
+      .lab-panel {
+        position: relative;
+        min-width: 0;
+        background: #263735;
+        border: 1px solid #60776c;
+        padding: clamp(17px, 2.3vw, 30px);
+        box-shadow: 4px 4px 0 #111b1b;
+      }
+      .lab-panel:before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 58px;
+        height: 3px;
+        background: var(--sky);
+      }
+      .lab-panel:nth-child(2):before {
+        background: var(--gold);
+      }
+      .lab-panel:nth-child(3):before {
+        background: var(--jade);
+      }
+      .lab-panel:nth-child(4):before {
+        background: var(--red);
+      }
+      .lab-panel-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        color: #a9d5c5;
+        margin-bottom: 22px;
+      }
+      .lab-panel-bar .mono {
+        font-size: 10px;
+      }
+      .lab-status {
+        font: 10px var(--f-mono);
+        color: #c2e4bc;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .lab-status i {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        background: #9bdb9d;
+        border-radius: 50%;
+        margin-right: 4px;
+      }
+      .lab-panel h3 {
+        font: 600 clamp(25px, 2.5vw, 35px)/1.13 var(--f-serif);
+        letter-spacing: -0.035em;
+        margin: 0 0 12px;
+      }
+      .lab-description,
+      .lab-code-note,
+      .lab-wireless p {
+        font-size: 14px;
+        line-height: 1.6;
+        color: #e0e7db;
+        margin-bottom: 18px;
+      }
+      .lab-tabs {
+        display: flex;
+        gap: 1px;
+        flex-wrap: wrap;
+        margin: 20px 0 0;
+        background: #5a7267;
+        border: 1px solid #5a7267;
+      }
+      .lab-tabs button {
+        flex: 1;
+        min-width: 130px;
+        background: #1b2829;
+        color: #c4d6cb;
+        border: 0;
+        padding: 11px;
+        font: 12px var(--f-mono);
+        cursor: pointer;
+      }
+      .lab-tabs button[aria-pressed="true"] {
+        background: var(--jade);
+        color: #182724;
+        font-weight: 700;
+      }
+      .lab-machine {
+        background: #141f20;
+        border: 1px solid #5a7267;
+        padding: 18px;
+        margin-top: 0;
+      }
+      .lab-machine-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 5px;
+        color: #a9d5c5;
+        font-size: 9px;
+        margin-bottom: 14px;
+      }
+      .lab-lcd {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 116px;
+        background: #afc88b;
+        color: #213923;
+        border: 5px solid #394b37;
+        box-shadow: inset 0 0 18px #58723c66;
+        font: 13px var(--f-mono);
+        gap: 6px;
+        padding: 10px;
+        text-align: center;
+      }
+      .lab-lcd strong {
+        font-size: clamp(25px, 3vw, 38px);
+        line-height: 1.15;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        min-height: 1.15em;
+      }
+      .lab-leds {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        margin: 18px 0;
+      }
+      .lab-leds i {
+        display: block;
+        width: 17px;
+        height: 17px;
+        background: #36413d;
+        border: 1px solid #7e8b82;
+        border-radius: 50%;
+      }
+      .lab-leds i.lit[data-led="red"],
+      .lab-leds i.lit[data-sensor-led="red"] {
+        background: #f15b60;
+        box-shadow: 0 0 14px #f15b6090;
+      }
+      .lab-leds i.lit[data-led^="amber"],
+      .lab-leds i.lit[data-sensor-led="amber"] {
+        background: #f4cb69;
+        box-shadow: 0 0 14px #f4cb6990;
+      }
+      .lab-leds i.lit[data-led="green"],
+      .lab-leds i.lit[data-sensor-led="green"] {
+        background: #9ee9a0;
+        box-shadow: 0 0 14px #9ee9a090;
+      }
+      .lab-controls {
+        display: flex;
+        gap: 13px;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .lab-controls label {
+        font: 11px var(--f-mono);
+        color: #c1d4c7;
+      }
+      .lab-controls select {
+        padding: 7px;
+        border: 1px solid #729080;
+        background: #263735;
+        color: #fff;
+        font: inherit;
+      }
+      .lab-push {
+        background: #b8343f;
+        color: white;
+        border: 1px solid #ed777a;
+        border-bottom: 4px solid #70202a;
+        padding: 13px 24px;
+        min-width: 134px;
+        min-height: 48px;
+        font: 700 13px var(--f-mono);
+        letter-spacing: 0.08em;
+        cursor: pointer;
+      }
+      .lab-push:active {
+        transform: translateY(2px);
+        border-bottom-width: 2px;
+      }
+      .lab-reset {
+        background: transparent;
+        color: var(--jade);
+        border: 1px solid #789185;
+        padding: 10px 13px;
+        cursor: pointer;
+        font: 11px var(--f-mono);
+      }
+      .lab-instructions {
+        font-size: 12px;
+        line-height: 1.5;
+        margin-top: 17px;
+        text-align: center;
+        color: #c6d4ca;
+        min-height: 35px;
+      }
+      .lab-caption {
+        font-size: 10px;
+        color: #abc1b4;
+        margin-top: 13px;
+      }
+      .lab-photo {
+        margin: 0 0 16px;
+      }
+      .lab-photo img {
+        width: 100%;
+        height: clamp(150px, 17vw, 250px);
+        object-fit: cover;
+        object-position: center;
+        border: 1px solid #789185;
+      }
+      .lab-photo figcaption,
+      .lab-specimens figcaption {
+        font: 10px/1.5 var(--f-mono);
+        color: var(--jade);
+        padding-top: 7px;
+      }
+      .lab-code-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+        color: var(--gold);
+        border-bottom: 1px solid #567266;
+        padding: 5px 0;
+      }
+      .lab-code-head span {
+        font-size: 10px;
+        overflow-wrap: anywhere;
+      }
+      .lab-code {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font: 12px/1.55 var(--f-mono);
+        color: #c9e5b9;
+        background: #172323;
+        margin: 0;
+        padding: 12px;
+        min-height: 150px;
+      }
+      .lab-code-note {
+        font-size: 12px;
+        margin: 12px 0 0;
+      }
+      .lab-sensor-graphic {
+        display: block;
+        width: 100%;
+        height: auto;
+        background: #192827;
+        margin: 18px 0;
+      }
+      .sensor-control {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        align-items: center;
+        font: 12px var(--f-mono);
+        color: #c6d9cf;
+      }
+      .sensor-control output {
+        color: var(--gold);
+        font-weight: bold;
+      }
+      .sensor-control input {
+        grid-column: 1/-1;
+        width: 100%;
+        accent-color: var(--gold);
+        cursor: pointer;
+      }
+      .sensor-result {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #e0e7db;
+        font: 12px var(--f-mono);
+      }
+      .sensor-leds {
+        gap: 10px;
+        margin: 14px 0;
+      }
+      .lab-specimens {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin: 20px 0;
+      }
+      .lab-specimens figure {
+        margin: 0;
+        min-width: 0;
+      }
+      .lab-specimens img {
+        width: 100%;
+        aspect-ratio: 1.45;
+        object-fit: cover;
+        border: 1px solid #7d9588;
+      }
+      .lab-specimens figcaption b,
+      .lab-specimens figcaption span {
+        display: block;
+      }
+      .lab-specimens figcaption span {
+        color: #d6e1d8;
+        font: 12px/1.5 var(--f-text);
+        padding-top: 5px;
+      }
+      .lab-wireless {
+        border-top: 1px solid #657c6f;
+        padding-top: 12px;
+      }
+      .lab-wireless .mono {
+        color: var(--gold);
+        font-size: 10px;
+      }
+      .lab-wireless svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .lab-wireless p {
+        font-size: 12px;
+        margin: 0;
+      }
+      .lab-bottom {
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        gap: clamp(24px, 4vw, 60px);
+        align-items: center;
+        margin: 36px 0 0;
+        padding-top: 25px;
+        border-top: 1px solid #668278;
+      }
+      .lab-bottom figure {
+        margin: 0;
+        position: relative;
+      }
+      .lab-bottom img {
+        width: 100%;
+        max-height: 210px;
+        object-fit: cover;
+        object-position: center;
+        border: 1px solid #81978b;
+      }
+      .lab-bottom figcaption {
+        color: var(--jade);
+        font-size: 10px;
+        margin-top: 8px;
+      }
+      .lab-outro {
+        font: italic clamp(24px, 3vw, 38px)/1.2 var(--f-serif);
+        margin: 0 0 22px;
+      }
+      .lab-link {
+        display: inline-flex;
+        gap: 25px;
+        align-items: center;
+        border-top: 2px solid var(--gold);
+        padding: 13px 0;
+        color: var(--gold);
+      }
+      .lab-link span {
+        font-size: 20px;
+      }
+      .lab-panel button:focus-visible,
+      .lab-panel select:focus-visible,
+      .lab-panel input:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 3px;
+      }
+      .lab-panel button:hover {
+        filter: brightness(1.12);
+      }
+      .understanding [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 900px) {
+        .lab-head {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        .lab-index {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px 18px;
+          border-left: 0;
+          border-top: 1px solid #668278;
+          padding: 12px 0 0;
+          font-size: 10px;
+        }
+        .lab-index span:first-child,
+        .lab-index .lab-index-accent {
+          margin: 0;
+        }
+        .lab-flow {
+          margin-top: 25px;
+        }
+        .lab-flow > span {
+          gap: 5px;
+        }
+        .lab-flow small {
+          display: none;
+        }
+        .lab-layout {
+          grid-template-columns: 1fr;
+        }
+        .lab-photo img {
+          height: clamp(180px, 42vw, 330px);
+        }
+        .lab-bottom {
+          grid-template-columns: 1fr;
+        }
+        .lab-bottom img {
+          max-height: 220px;
+        }
+        .hero-position {
+          margin-top: 18px;
+        }
+      }
+      @media (max-width: 480px) {
+        .lab-panel {
+          padding: 15px;
+        }
+        .lab-machine {
+          padding: 12px;
+        }
+        .lab-flow i {
+          width: 5%;
+        }
+        .lab-flow > span > span {
+          font-size: 17px;
+        }
+        .lab-tabs button {
+          font-size: 11px;
+          min-width: 0;
+        }
+        .lab-panel-bar .mono {
+          font-size: 9px;
+        }
+        .lab-lcd {
+          min-height: 108px;
+        }
+        .hero-position .position-availability {
+          font-size: 11px;
+        }
+        .hero-position .position-role {
+          font-size: 16px;
+        }
+      } /* V22: quieter, more legible site navigation */ /* V23: geometric, regular-weight portfolio navigation only. */ /* V27: only primary portfolio navigation. */
+      .design-annotation {
+        position: relative;
+        isolation: isolate;
+        width: min(100%, 340px);
+        margin: 24px 0 3px auto;
+        padding: 12px 15px 13px;
+        background: var(--annotation-paper);
+        color: var(--annotation-ink);
+        border: 1px solid var(--annotation-line);
+        box-shadow: 3px 4px 0 #252c2418;
+        transform: rotate(-1deg);
+        text-align: left;
+        line-height: 1.35;
+        z-index: 3;
+      }
+      .design-annotation > span {
+        font: 10px/1.3 var(--f-mono);
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 5px;
+      }
+      .design-annotation strong {
+        display: block;
+        font: 600 14px/1.3 var(--f-serif);
+        letter-spacing: 0;
+        text-transform: none;
+        color: var(--annotation-ink);
+      }
+      .design-annotation p {
+        font: 13px/1.4 var(--f-serif) !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+        margin: 5px 0 0 !important;
+        color: var(--annotation-ink) !important;
+      }
+      .design-annotation .annotation-arrow {
+        position: absolute;
+        right: 100%;
+        top: 7px;
+        width: 52px;
+        height: 36px;
+        color: var(--annotation-line);
+        overflow: visible;
+        pointer-events: none;
+      }
+      .hero .intro .design-annotation {
+        margin: 16px auto 5px 0;
+        width: min(100%, 310px);
+        transform: rotate(-1.4deg);
+      }
+      .hero .intro .annotation-arrow {
+        right: auto;
+        left: 100%;
+        transform: scaleX(-1);
+      }
+      @media (max-width: 600px) {
+        .design-annotation,
+        .hero .intro .design-annotation {
+          margin: 18px 0 5px auto;
+          transform: none;
+          max-width: 100%;
+        }
+        .design-annotation .annotation-arrow {
+          display: none;
+        }
+      } /*koodins-img-ratio*/
+      :where(img[width][height]) {
+        height: auto;
+      }
+      @font-face {
+        font-family: "Jost";
+        src: url(fonts/jost-var.woff) format("woff");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Newsreader";
+        src: url(fonts/newsreader-var.woff) format("woff");
+        font-weight: 200 800;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Newsreader";
+        src: url(fonts/newsreader-italic.woff) format("woff");
+        font-weight: 300 700;
+        font-style: italic;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        src: url(fonts/jetbrains-mono-var.woff) format("woff");
+        font-weight: 100 800;
+        font-style: normal;
+        font-display: swap;
+      }
+      :root {
+        --f-serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+        --f-text: "Trebuchet MS", "Avenir Next", "Segoe UI", sans-serif;
+        --f-mono: "Courier New", monospace;
+      }
+      main {
+        --f-serif: "Newsreader", "Palatino Linotype", Georgia, serif;
+        --f-text: "Jost", "Trebuchet MS", sans-serif;
+        --f-mono: "JetBrains Mono", "Courier New", monospace;
+      } /* V52 type: display weight and tracking retuned for Newsreader (Palatino bold needed tight tracking, Newsreader does not) */
+      main h1,
+      main h2 {
+        font-weight: 500;
+        letter-spacing: -0.022em;
+        font-optical-sizing: auto;
+      }
+      main h1 em,
+      main h2 em {
+        font-weight: 400;
+      }
+      main .literary {
+        letter-spacing: -0.01em;
+        font-weight: 400;
+      }
+      .origin-head-accent {
+        right: calc(6% - 34px);
+      }
+      @media (max-width: 900px) {
+        .origin-head-accent {
+          right: 0;
+        }
+      } /* ===== V52 seams: chapter edges become angular and get more broken as the page goes down ===== */
+      .seam {
+        position: absolute;
+        left: 0;
+        top: -1px;
+        width: 100%;
+        height: var(--sh, 0px);
+        display: block;
+        overflow: visible;
+        pointer-events: none;
+        z-index: 1;
+      }
+      .seam-gap {
+        height: calc(var(--sh, 0px) * 0.5);
+        flex: none;
+      }
+      .origins {
+        --sh: 34px;
+        --k: 0.3;
+      }
+      .fragments {
+        --sh: 46px;
+        --k: 0.5;
+      }
+      .understanding {
+        --sh: 56px;
+        --k: 0.5;
+        border-top: 0;
+      }
+      .becoming {
+        --sh: 64px;
+        --k: 0.8;
+        border-top: 0;
+      }
+      .work {
+        --sh: 104px;
+        --k: 1.1;
+      }
+      .work > .wrap {
+        z-index: 2;
+      }
+      .hero {
+        --k: 0;
+      }
+      .rise {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: clamp(180px, 20vw, 300px);
+        display: block;
+        pointer-events: none;
+        z-index: 0;
+      }
+      @media (max-width: 900px) {
+        .rise {
+          height: 200px;
+        }
+      }
+      @media (max-width: 900px) {
+        .origins {
+          --sh: 22px;
+        }
+        .fragments {
+          --sh: 30px;
+        }
+        .understanding {
+          --sh: 34px;
+        }
+        .becoming {
+          --sh: 40px;
+        }
+        .work {
+          --sh: 66px;
+        }
+      } /* ===== V52 last section: the project index sits in the clear channel between the two reaching bodies ===== */
+      .work {
+        --cH: clamp(650px, 56vw, 900px);
+        --gut: clamp(24px, 4.5vw, 72px);
+      }
+      .work .work-index {
+        position: relative;
+        z-index: 6;
+        width: min(590px, 46vw);
+        margin: calc(var(--cH) * 0.205) auto 0;
+        padding: 0;
+        background: #f8f2e4f0;
+        -webkit-backdrop-filter: blur(5px);
+        backdrop-filter: blur(5px);
+        border: 1px solid #2025232b;
+        border-top: 2px solid var(--ink);
+        box-shadow: 0 26px 46px -28px #20252366;
+      }
+      .work .work-index .project {
+        --tone: #5eace1;
+        --tone-soft: #5eace130;
+        display: grid;
+        grid-template-columns: 2.7rem minmax(0, 1fr) auto 1.5rem;
+        align-items: center;
+        column-gap: 0.55rem;
+        padding: 21px 22px 21px 20px;
+        margin: 0;
+        border: 0 !important;
+        background: none !important;
+        position: relative;
+        z-index: auto;
+        isolation: auto;
+        color: var(--ink);
+        transition:
+          background-color 0.3s,
+          box-shadow 0.3s;
+      }
+      .work .work-index .project[data-tone="eva"] {
+        --tone: #f4cb69;
+        --tone-soft: #f4cb6942;
+      }
+      .work .work-index .project[data-tone="studies"] {
+        --tone: #c4323d;
+        --tone-soft: #c4323d1c;
+      }
+      .work .work-index .project[data-tone="painted"] {
+        --tone: #a55177;
+        --tone-soft: #a5517722;
+      }
+      .work .work-index .project + .project {
+        border-top: 1px solid #20252320 !important;
+      }
+      .work .work-index .project:before,
+      .work .work-index .project:after {
+        content: none !important;
+        display: none !important;
+      }
+      .work .work-index .project,
+      .work .work-index .project:hover,
+      .work .work-index .project:focus-visible,
+      .work .work-index .project * {
+        text-decoration: none !important;
+      }
+      .work .work-index .project > * {
+        grid-column: auto !important;
+        grid-row: auto !important;
+        box-shadow: none !important;
+        background: none !important;
+        z-index: auto !important;
+        width: auto;
+        position: static;
+      }
+      .work .work-index .project .mono {
+        font: 500 11px/1 var(--f-mono);
+        letter-spacing: 0.08em;
+        color: var(--blue);
+        align-self: start;
+        padding-top: 0.62em;
+      }
+      .work .work-index .pname {
+        display: block;
+        min-width: 0;
+      }
+      .work .work-index .project strong {
+        display: block;
+        font: 500 clamp(25px, 2.15vw, 32px)/1.08 var(--f-serif);
+        letter-spacing: -0.012em;
+        color: var(--ink);
+        transition: letter-spacing 0.3s;
+      }
+      .work .work-index .project .discipline {
+        display: block;
+        font: 500 14px/1.35 var(--f-text);
+        letter-spacing: 0.012em;
+        color: #3a403c;
+        margin-top: 7px;
+      }
+      .work .work-index .tones {
+        display: flex;
+        gap: 3px;
+        align-items: center;
+      }
+      .work .work-index .tones i {
+        display: block;
+        width: 9px;
+        height: 9px;
+        background: var(--c1, #5eace1);
+        clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+        opacity: 0.9;
+      }
+      .work .work-index .tones i + i {
+        background: var(--c2, #274e9d);
+      }
+      .work .work-index [data-tone="marta"] .tones {
+        --c1: #5eace1;
+        --c2: #274e9d;
+      }
+      .work .work-index [data-tone="eva"] .tones {
+        --c1: #f4cb69;
+        --c2: #f4cb69;
+      }
+      .work .work-index [data-tone="studies"] .tones {
+        --c1: #c4323d;
+        --c2: #274e9d;
+      }
+      .work .work-index [data-tone="painted"] .tones {
+        --c1: #a55177;
+        --c2: #a9d5c5;
+      }
+      .work .work-index .arrow {
+        display: block;
+        width: 18px;
+        height: 18px;
+        justify-self: end;
+        background: var(--red) !important;
+        -webkit-mask: var(--m) center/contain no-repeat;
+        mask: var(--m) center/contain no-repeat;
+        --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12L12 4M5.5 4H12v6.5'/%3E%3C/svg%3E");
+        transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .work .work-index .project:hover,
+      .work .work-index .project:focus-visible {
+        background: var(--tone-soft) !important;
+        box-shadow: inset 4px 0 0 var(--tone);
+      }
+      .work .work-index .project:hover strong,
+      .work .work-index .project:focus-visible strong {
+        font-style: italic;
+        color: var(--ink);
+      }
+      .work .work-index .project:hover .arrow,
+      .work .work-index .project:focus-visible .arrow {
+        transform: translate(3px, -3px);
+      }
+      .work .work-index .project:focus-visible {
+        outline: 3px solid var(--red);
+        outline-offset: -3px;
+      } /* the bodies answer the list */
+      .work-paths .sh {
+        transition:
+          transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+          opacity 0.4s;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .work-paths .sh:nth-child(2n) {
+        --rr: 1.3deg;
+      }
+      .work[data-tone] .work-paths .sh {
+        opacity: 0.86;
+      }
+      .work[data-tone="marta"] .work-paths :is(.t-sky, .t-blue),
+      .work[data-tone="eva"] .work-paths .t-gold,
+      .work[data-tone="studies"] .work-paths :is(.t-red, .t-blue),
+      .work[data-tone="painted"] .work-paths :is(.t-plum, .t-jade) {
+        opacity: 1;
+        transform: translate(0, -8px) rotate(var(--rr, -1.5deg));
+      } /* the gap: the bodies lean in, a thin line draws, they never touch */
+      .work-paths .left-assembly,
+      .work-paths .rl {
+        transform: translate(
+          calc(var(--reach, 0) * 10.5px),
+          calc(var(--reach, 0) * (-1.5px + var(--ay, 0) * 7px))
+        );
+      }
+      .work-paths .right-assembly,
+      .work-paths .rr {
+        transform: translate(
+          calc(var(--reach, 0) * -10.5px),
+          calc(var(--reach, 0) * (1.5px + var(--ay, 0) * 7px))
+        );
+      }
+      .work-paths .gapdot {
+        transform-box: fill-box;
+        transform-origin: center;
+        transform: scale(calc(1 + var(--reach, 0) * 0.9));
+      }
+      .work-paths .gapring {
+        fill: none;
+        stroke: #202523;
+        stroke-width: 1.1;
+        transform-box: fill-box;
+        transform-origin: center;
+        transform: scale(calc(0.55 + var(--reach, 0) * 0.45));
+        opacity: calc(var(--reach, 0) * 0.8);
+      }
+      .work-paths .gapcross {
+        opacity: calc(1 - var(--reach, 0) * 0.55);
+      }
+      .work-paths .spark {
+        fill: none;
+        stroke: #202523;
+        stroke-width: 1.3;
+        stroke-linecap: round;
+        stroke-dasharray: calc(var(--reach, 0) * 100) 100;
+        opacity: calc(var(--reach, 0) * 1.4);
+      } /* three depths follow the pointer */
+      .work-connector:before,
+      .work-connector:after {
+        translate: calc(var(--px, 0) * -8px) calc(var(--py, 0) * -5px);
+      }
+      .work-paths {
+        translate: calc(var(--px, 0) * -13px) calc(var(--py, 0) * -7px);
+      }
+      .work .canvas {
+        translate: calc(var(--px, 0) * -22px)
+          calc(var(--py, 0) * -12px + var(--p, 0) * var(--k, 0) * var(--amp, 16) * 1px);
+        rotate: calc(var(--p, 0) * var(--k, 0) * var(--rot, 2.2) * 1deg);
+      }
+      .work .coda-piece {
+        translate: calc(var(--px, 0) * var(--d, 9) * -1px)
+          calc(
+            var(--py, 0) * var(--d, 9) * -0.6px + var(--p, 0) * var(--k, 0) * var(--amp, 16) * 1px
+          );
+        rotate: calc(var(--p, 0) * var(--k, 0) * var(--rot, 2.2) * 1deg);
+      }
+      .coda-build {
+        --d: 9;
+      }
+      .coda-design {
+        --d: 6;
+      }
+      .coda-drawing {
+        --d: 15;
+      }
+      .coda-arm {
+        --d: 12;
+      }
+      .coda-colour {
+        --d: 17;
+      }
+      .coda-circuit {
+        --d: 10;
+      }
+      .coda-motor {
+        --d: 14;
+      }
+      .coda-colour-tag {
+        --d: 18;
+      }
+      .work .creation-coda {
+        margin-top: 42px;
+      } /* the page loosens as you go down: existing scraps and photos drift and tilt a little, more in later chapters */
+      .scrap,
+      .child-photo,
+      .extra-art,
+      .pasted-note,
+      .origin-prototype {
+        translate: 0 calc(var(--p, 0) * var(--k, 0) * var(--amp, 16) * 1px);
+        rotate: calc(var(--p, 0) * var(--k, 0) * var(--rot, 2.2) * 1deg);
+      }
+      @media (max-width: 900px) {
+        .work {
+          --cH: 470px;
+          --drop: 112px;
+        }
+        .work-connector {
+          left: -60% !important;
+          right: -60% !important;
+          top: var(--drop) !important;
+          height: var(--cH) !important;
+        }
+        .work-connector:before,
+        .work-connector:after {
+          display: none !important;
+        }
+        .work .work-index {
+          width: auto;
+          margin: calc(var(--cH) * 0.5 + var(--drop) + 10px) var(--gut) 0;
+        }
+        .work .work-index .project {
+          padding: 18px 16px 18px 14px;
+          grid-template-columns: 2.2rem minmax(0, 1fr) 1.4rem;
+        }
+        .work .work-index .tones {
+          display: none;
+        }
+        .work .work-index .project strong {
+          font-size: clamp(23px, 6.4vw, 30px);
+        }
+        .work .work-index .project .discipline {
+          font-size: 13.5px;
+        }
+        .work .creation-coda {
+          margin-top: 40px;
+        }
+      }
+      @media (max-width: 600px) {
+        .work .work-index {
+          margin-top: calc(var(--drop) - 10px);
+        }
+        .work .work-index .project {
+          padding: 17px 14px 17px 12px;
+        }
+        .work .work-index .project strong {
+          font-size: clamp(21px, 5.8vw, 28px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .work-paths .sh,
+        .work .work-index .project,
+        .work .work-index .arrow {
+          transition: none;
+        }
+        .work[data-tone] .work-paths .sh {
+          transform: none !important;
+        }
+        .work .work-index .project:hover .arrow {
+          transform: none;
+        }
+      }
+      :root {
+        --chrome-footer-bg: #a9d5c5;
+        --chrome-footer-fg: #202523;
+      }
+      .site-header {
+        position: relative;
+        z-index: 5;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="frame">
+        <a aria-label="Koodins home" class="site-tag" href="#entrance"
+          ><img alt="Koodins original handwritten tag" src="assets/1255b9132312.png" /></a
+        ><span class="edition">A personal exhibition / 2026</span>
+        <nav aria-label="Portfolio navigation">
+          <a href="work.html">work</a><a href="archive.html">archive</a
+          ><a href="research.html">research</a><a href="about.html">about</a
+          ><a href="contact.html">contact</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="hero" id="entrance">
+        <div class="wrap">
+          <div class="intro">
+            <div class="mono" style="color: var(--blue)">01 / An ongoing exploration</div>
+            <h1>The Nature of <em>Things.</em></h1>
+            <div class="line"></div>
+            <p class="literary">
+              A story of chaos and order,<br />and the beauty<br />that can be found in both.
+            </p>
+            <div class="hero-position">
+              <p class="position-name">Rihards Kudins <span> / </span> Koodins</p>
+              <p class="position-role">
+                Multidisciplinary designer &amp; emerging creative technologist.
+              </p>
+              <p class="position-availability">
+                Based in the Netherlands · Open to creative internships and collaborations.
+              </p>
+            </div>
+            <a class="entry" href="#origins"
+              >Enter the exhibition <span aria-hidden="true">↘</span></a
+            ><svg aria-hidden="true" class="intro-ornament" viewbox="0 0 480 280">
+              <g fill="none" opacity=".34" stroke="#274e9d" stroke-width="1.4">
+                <circle cx="102" cy="118" r="74"></circle>
+                <circle cx="102" cy="118" r="95" stroke-dasharray="4 8"></circle>
+                <path d="M12 118H210M102 18V230M34 42L176 194M34 194L176 42"></path>
+                <path d="M210 50H455V214H210Z" stroke-dasharray="6 6"></path>
+              </g>
+              <path d="M14 208L102 70L174 188L54 242Z" fill="#5eace1" opacity=".72"></path>
+              <path d="M198 146L273 112L326 212L232 230Z" fill="#c4323d" opacity=".68"></path>
+              <path d="M316 40L454 40L399 124L280 124Z" fill="#a9d5c5" opacity=".58"></path>
+              <path
+                d="M202 232q84-35 185 2"
+                fill="none"
+                opacity=".75"
+                stroke="#c4323d"
+                stroke-linecap="round"
+                stroke-width="3"
+              ></path>
+              <circle cx="220" cy="62" fill="#f4cb69" opacity=".85" r="14"></circle>
+            </svg>
+            <aside
+              aria-label="Artistic direction"
+              class="design-annotation"
+              style="
+                --annotation-paper: #f0dfb8;
+                --annotation-ink: #35423b;
+                --annotation-line: #8d6542;
+              "
+            >
+              <svg aria-hidden="true" class="annotation-arrow" viewbox="0 0 64 42">
+                <path
+                  d="M62 33C40 39 34 8 5 10M5 10l12-6M5 10l10 9"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.6"
+                ></path></svg
+              ><span>Artistic direction</span><strong>Constructivism · Deconstructivism</strong>
+              <p>Expressive collage, asymmetry and order emerging from chaos.</p>
+            </aside>
+          </div>
+          <div class="art">
+            <svg aria-hidden="true" class="float" viewbox="0 0 740 755">
+              <g fill="none" stroke="#827f72" stroke-width="1">
+                <circle cx="365" cy="364" r="294" stroke-dasharray="2 7"></circle>
+                <circle cx="365" cy="364" r="241"></circle>
+                <path d="M10 364H735M365 16V742M80 80L664 670M90 650L660 90"></path>
+              </g>
+              <path d="M48 260L365 80L501 250L233 458Z" fill="#5eace1"></path>
+              <path d="M126 403L389 349L548 612L249 679Z" fill="#274e9d"></path>
+              <path d="M408 546L697 380L658 665L474 706Z" fill="#c4323d"></path>
+              <path d="M60 530L126 403L233 458L120 653Z" fill="#a55177"></path>
+              <g fill="none" stroke="#f5eedd" stroke-width="1">
+                <path d="M48 260L233 458L365 80M126 403L548 612L249 679Z"></path>
+              </g></svg
+            ><img
+              alt="Original geometric painting with sky blue, cobalt, jade and red architectural planes"
+              class="hero-painting"
+              src="assets/6209bb2b0c57.webp"
+              width="840"
+              height="1040"
+            /><span aria-hidden="true" class="hero-sun"></span
+            ><small class="caption">Fig. 01 / Colour &amp; spatial study</small>
+          </div>
+          <div class="hero-foot mono">
+            <span>Rihards Kudins / Multidisciplinary creative</span
+            ><a href="work.html">Selected work ↗</a>
+          </div>
+        </div>
+      </section>
+      <section class="chapter dark origins" id="origins">
+        <div class="seam-gap" aria-hidden="true"></div>
+        <div class="wrap">
+          <div class="reveal">
+            <div aria-hidden="true" class="origin-head-accent">
+              <span></span><span></span><span></span>
+            </div>
+            <small class="kicker">02 / Chapter I / Origins</small>
+            <h2>Before order,<br /><em>possibility.</em></h2>
+            <p class="assertive">
+              The desire to understand,<br />to take things apart,<br />and to see what I could
+              make<br />of what remains.
+            </p>
+            <div class="technical-pair">
+              <figure class="origin-prototype">
+                <img
+                  alt="Cardboard robotic arm prototype"
+                  src="assets/8d89ac2fd3f7.jpg"
+                  width="600"
+                  height="532"
+                />
+                <figcaption class="mono">03 / Form in progress</figcaption>
+              </figure>
+              <figure class="origin-prototype">
+                <img
+                  alt="Exposed e-bike motor components"
+                  src="assets/137ad025af32.jpg"
+                  loading="lazy"
+                  decoding="async"
+                  width="135"
+                  height="156"
+                />
+                <figcaption class="mono">02 / Motor repair</figcaption>
+              </figure>
+              <figure class="origin-prototype controller-study">
+                <img
+                  alt="Arduino controller and jumper wiring"
+                  src="assets/03a7fb50a774.jpg"
+                  loading="lazy"
+                  decoding="async"
+                  width="863"
+                  height="1000"
+                />
+                <figcaption class="mono">04 / Controller detail</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="origin-art reveal">
+            <div class="origin-stage">
+              <div aria-hidden="true" class="engineering-index mono">
+                <span>A / OBSERVE</span><span>B / DISASSEMBLE</span><span>C / REBUILD</span>
+              </div>
+              <svg
+                aria-label="Geometric fragments gradually form a mountain range"
+                class="mountain-morph"
+                role="img"
+                viewbox="0 0 710 710"
+              >
+                <g fill="none" stroke="#82948b" stroke-width="1">
+                  <circle cx="315" cy="340" r="280" stroke-dasharray="3 8"></circle>
+                  <circle cx="315" cy="340" opacity=".35" r="215"></circle>
+                  <path d="M25 340H690M315 25V680M80 80L620 620M80 620L620 80" opacity=".65"></path>
+                </g>
+                <g class="morph-forms">
+                  <polygon
+                    data-from="35,265 225,115 295,305 110,395"
+                    data-to="35,510 155,170 315,510 35,510"
+                    fill="#5eace1"
+                    points="35,510 155,170 315,510 35,510"
+                  ></polygon>
+                  <polygon
+                    data-from="247,133 385,165 390,363 270,318"
+                    data-to="155,170 235,310 315,510 175,456"
+                    fill="#a9d5c5"
+                    points="155,170 235,310 315,510 175,456"
+                  ></polygon>
+                  <polygon
+                    data-from="65,350 186,302 250,490 110,570"
+                    data-to="35,510 155,170 135,410 175,456"
+                    fill="#274e9d"
+                    points="35,510 155,170 135,410 175,456"
+                  ></polygon>
+                  <polygon
+                    data-from="415,135 540,230 635,410 415,390"
+                    data-to="235,310 280,205 480,510 315,510"
+                    fill="#f5eedd"
+                    points="235,310 280,205 480,510 315,510"
+                  ></polygon>
+                  <polygon
+                    data-from="380,430 525,370 515,530 338,590"
+                    data-to="235,310 280,205 300,440 315,510"
+                    fill="#a55177"
+                    points="235,310 280,205 300,440 315,510"
+                  ></polygon>
+                  <polygon
+                    data-from="100,550 340,505 270,650 160,675"
+                    data-to="35,510 175,456 315,510 184,575"
+                    fill="#c4323d"
+                    points="35,510 175,456 315,510 184,575"
+                  ></polygon>
+                </g>
+                <circle cx="160" cy="94" fill="#f4cb69" r="62"></circle>
+                <g fill="none" opacity=".8" stroke="#f5eedd" stroke-width="1.2">
+                  <path class="mountain-outline" d="M35 510L155 170L235 310L280 205L480 510"></path>
+                  <path d="M40 580Q140 637 265 574" stroke-dasharray="4 8"></path>
+                </g>
+              </svg>
+              <figure class="child-photo">
+                <img
+                  alt="Childhood photograph working on electronics at a table"
+                  src="assets/775fd5a0e43b.webp"
+                  loading="lazy"
+                  decoding="async"
+                  width="550"
+                  height="736"
+                />
+                <figcaption>
+                  From the personal archive<br /><span>Early curiosity.</span>
+                </figcaption>
+              </figure>
+              <svg aria-hidden="true" class="origin-overlay" viewbox="0 0 710 710">
+                <path d="M38 547L152 516L108 617Z" fill="#f4cb69"></path>
+                <path
+                  d="M470 42l22 34 40-16-19 41 30 27-43-2-19 38-10-42-43-9 38-24Z"
+                  fill="none"
+                  stroke="#a9d5c5"
+                  stroke-width="2"
+                ></path>
+                <path
+                  d="M70 620q96 54 218-6"
+                  fill="none"
+                  stroke="#f4cb69"
+                  stroke-dasharray="3 6"
+                  stroke-width="1.5"
+                ></path></svg
+              ><svg aria-hidden="true" class="origin-framework" viewbox="0 0 710 710">
+                <g fill="none" opacity=".45" stroke="#a9d5c5" stroke-width="1">
+                  <path d="M22 80V22H102M608 22H688V80M688 610V688H608M102 688H22V610"></path>
+                  <path d="M22 125H120M590 586H688"></path>
+                </g>
+                <g fill="#f4cb69">
+                  <rect height="5" width="5" x="22" y="22"></rect>
+                  <rect height="5" width="5" x="683" y="683"></rect>
+                </g>
+              </svg>
+              <figure class="scrap origin-scrap tech-circuit">
+                <img
+                  alt="Detail of an Arduino breadboard experiment with a glowing red LED"
+                  src="assets/2e3310c7f714.jpg"
+                  loading="lazy"
+                  decoding="async"
+                  width="600"
+                  height="248"
+                />
+                <figcaption>01 / Circuit study</figcaption>
+              </figure>
+              <span class="morph-label mono">Fragments → form</span>
+            </div>
+          </div>
+        </div>
+        <svg
+          class="seam"
+          aria-hidden="true"
+          viewBox="0 0 1000 100"
+          preserveAspectRatio="none"
+          focusable="false"
+        >
+          <polygon points="0,-8 1000,-8 1000,50 0,66" fill="#f5eedd" />
+          <polygon points="905,52 962,34 948,74" fill="#f4cb69" />
+        </svg>
+      </section>
+      <section class="chapter fragments" id="fragments">
+        <div class="seam-gap" aria-hidden="true"></div>
+        <svg
+          aria-hidden="true"
+          class="fragment-drawing"
+          preserveaspectratio="xMidYMid slice"
+          viewbox="0 0 1440 1100"
+        >
+          <g fill="none" opacity=".34" stroke="#274e9d" stroke-width="1.2">
+            <circle cx="1050" cy="460" r="300"></circle>
+            <circle cx="1050" cy="460" r="330" stroke-dasharray="3 9"></circle>
+            <path d="M85 790Q520 1050 980 585T1360 250M100 740L1400 180M780 80L1260 1000"></path>
+          </g>
+          <path d="M0 730L180 650L310 1050H0Z" fill="#5eace1"></path>
+          <path d="M1180 760L1440 650V1100L1290 960Z" fill="#c4323d" opacity=".9"></path>
+          <circle cx="109" cy="850" fill="#f4cb69" r="63"></circle>
+          <path d="M50 835l95-47 38 90-89 27Z" fill="#a55177"></path>
+          <path
+            d="M672 305q40-80 81-30t80 10"
+            fill="none"
+            stroke="#c4323d"
+            stroke-linecap="round"
+            stroke-width="4"
+          ></path>
+          <path
+            d="M810 160v46m-23-23h46m-39-16 32 32m0-32-32 32"
+            stroke="#274e9d"
+            stroke-width="3"
+          ></path>
+        </svg>
+        <div class="wrap">
+          <small class="kicker">03 / Chapter II / Fragments</small>
+          <h2 class="reveal">The freedom to play.</h2>
+          <figure aria-hidden="true" class="scrap tag-scrap">
+            <img
+              alt=""
+              src="assets/5917e635e524.jpg"
+              loading="lazy"
+              decoding="async"
+              width="800"
+              height="171"
+            />
+          </figure>
+          <div class="collage">
+            <figure class="graffiti reveal" style="margin: 0">
+              <img
+                alt="Hand-drawn pink, blue and yellow graffiti with a skeleton, on its original sketchbook page"
+                src="assets/552912f8965b.webp"
+                loading="lazy"
+                decoding="async"
+                width="1375"
+                height="978"
+              /><small>From the sketchbook / Colour, lettering, form</small>
+            </figure>
+            <div class="play reveal">
+              <p class="literary">
+                <em
+                  >To explore simply because I can, without having to belong to one discipline.</em
+                >
+              </p>
+              <figure class="paper-art sweets">
+                <img
+                  alt="Hand-painted colourful circular forms with long shadows, with the original paper border"
+                  src="assets/7aabb59f259d.webp"
+                  loading="lazy"
+                  decoding="async"
+                  width="903"
+                  height="1413"
+                />
+                <figcaption>Study in colour &amp; shadow</figcaption>
+              </figure>
+            </div>
+            <figure class="extra-art reveal">
+              <img
+                alt="Orange and green geometric perspective painting with its original signature and paper margins"
+                src="assets/55cf3f82e5e6.webp"
+                loading="lazy"
+                decoding="async"
+                width="960"
+                height="1333"
+              />
+              <figcaption class="mono">A small experiment in perspective</figcaption>
+            </figure>
+            <figure aria-hidden="true" class="scrap ink-scrap">
+              <img
+                alt=""
+                src="assets/2861f58049b0.jpg"
+                loading="lazy"
+                decoding="async"
+                width="391"
+                height="305"
+              />
+            </figure>
+            <figure aria-hidden="true" class="scrap hand-scrap">
+              <img
+                alt=""
+                src="assets/2f3d21762db3.jpg"
+                loading="lazy"
+                decoding="async"
+                width="321"
+                height="521"
+              />
+            </figure>
+            <div class="note reveal">
+              <div class="pasted-note both-note">
+                <small>A note to myself</small
+                ><img
+                  alt="Handwritten note: To be a specialist or generalist? Both."
+                  src="assets/f2ec1aa96644.webp"
+                  loading="lazy"
+                  decoding="async"
+                  width="1082"
+                  height="185"
+                /><svg aria-hidden="true" class="note-mark" viewbox="0 0 220 72">
+                  <path
+                    d="M209 8Q190 58 22 56M22 56l16-13M22 56l18 9"
+                    fill="none"
+                    stroke="#c4323d"
+                    stroke-linecap="round"
+                    stroke-width="2.6"
+                  ></path>
+                </svg>
+              </div>
+              <p class="literary">
+                The means of creating change.<br />The desire to create remains.
+              </p>
+            </div>
+          </div>
+        </div>
+        <svg
+          class="seam"
+          aria-hidden="true"
+          viewBox="0 0 1000 100"
+          preserveAspectRatio="none"
+          focusable="false"
+        >
+          <polygon points="0,-8 1000,-8 1000,70 390,42 0,60" fill="#202928" />
+          <polygon points="566,50 642,26 694,68 604,80" fill="#a9d5c5" />
+          <polygon points="870,66 902,48 926,78" fill="#f4cb69" />
+        </svg>
+      </section>
+      <section
+        aria-labelledby="understanding-title"
+        class="chapter dark understanding"
+        id="understanding"
+      >
+        <div class="seam-gap" aria-hidden="true"></div>
+        <div aria-hidden="true" class="lab-edge"></div>
+        <div class="wrap lab-wrap">
+          <div class="lab-head">
+            <div>
+              <small class="kicker">04 / Chapter III / Understanding</small>
+              <h2 id="understanding-title">Beneath the <em>surface.</em></h2>
+              <p class="lab-intro">
+                I find as much beauty in understanding how something works as I do in experiencing
+                what it creates.
+              </p>
+            </div>
+            <div class="lab-index mono">
+              <span>STUDIES IN MAKING</span><span>01 / INPUT</span><span>02 / LOGIC</span
+              ><span>03 / OUTPUT</span><span class="lab-index-accent">HARDWARE × SOFTWARE</span>
+            </div>
+          </div>
+          <div aria-label="System architecture" class="lab-flow">
+            <span><b>01</b> <span>Observe</span><small>Input</small></span
+            ><i aria-hidden="true"></i
+            ><span><b>02</b> <span>Interpret</span><small>Logic</small></span
+            ><i aria-hidden="true"></i
+            ><span><b>03</b> <span>Respond</span><small>Output</small></span>
+          </div>
+          <div class="lab-layout">
+            <article aria-labelledby="lab-game-title" class="lab-panel lab-console">
+              <div class="lab-panel-bar">
+                <span class="mono">FIG. 01 / HUMAN PERCEPTION</span
+                ><span class="lab-status"><i></i> Hardware tested</span>
+              </div>
+              <h3 id="lab-game-title">The perception of time.</h3>
+              <p class="lab-description">
+                Two games I built with Arduino and was rather proud of. I learnt through guided
+                explanations and wrote the original code myself. Here you can play them in the
+                browser.
+              </p>
+              <div aria-label="Select experiment" class="lab-tabs" role="group">
+                <button aria-pressed="true" data-game="reaction" type="button">
+                  01 / Reaction time</button
+                ><button aria-pressed="false" data-game="blind" type="button">
+                  02 / Blind second
+                </button>
+              </div>
+              <div class="lab-machine">
+                <div class="lab-machine-top mono">
+                  <span>KOODINS / INTERFACE 01</span><span>SIMULATION</span>
+                </div>
+                <div aria-live="polite" class="lab-lcd">
+                  <span id="lcd-top">REACTION TIME</span><strong id="lcd-main">READY</strong
+                  ><span id="lcd-bottom">Press start to begin</span>
+                </div>
+                <div aria-hidden="true" class="lab-leds">
+                  <i data-led="red"></i><i data-led="amber"></i><i data-led="amber2"></i
+                  ><i data-led="green"></i>
+                </div>
+                <div class="lab-controls">
+                  <label hidden="" id="lab-mode-label"
+                    >Target
+                    <select id="lab-target">
+                      <option>6</option>
+                      <option selected="">10</option>
+                      <option>30</option>
+                      <option>60</option>
+                    </select>
+                    sec</label
+                  ><button class="lab-push" id="lab-action" type="button">START</button
+                  ><button class="lab-reset" id="lab-reset" type="button">Reset</button>
+                </div>
+                <p class="lab-instructions" id="lab-instructions">
+                  Wait for green, then press the button as quickly as you can.
+                </p>
+              </div>
+              <div class="lab-caption mono">
+                Browser timing is approximate · no hardware connected
+              </div>
+            </article>
+            <article class="lab-panel lab-record">
+              <div class="lab-panel-bar">
+                <span class="mono">FIG. 02 / DEVELOPMENT RECORD</span
+                ><span class="mono">ARDUINO MEGA</span>
+              </div>
+              <figure class="lab-photo">
+                <img
+                  alt="Original photograph of Arduino, LCD, breadboard and jumper wires"
+                  src="assets/a03ed4e5457b.jpg"
+                  loading="lazy"
+                  decoding="async"
+                  width="1000"
+                  height="563"
+                />
+                <figcaption>01 / Physical circuit documentation</figcaption>
+              </figure>
+              <div class="lab-code-head">
+                <span class="mono" id="lab-code-filename">ReactionTimeLCDButtonLED.ino</span
+                ><span class="mono">EXCERPT</span>
+              </div>
+              <pre class="lab-code"><code id="lab-code">unsigned long startTime;
+unsigned long endTime;
+unsigned long reactionTime;
+
+// ... signal and countdown ...
+startTime = millis();
+
+while (digitalRead(buttonpin) == HIGH){
+
+}
+
+endTime = millis();
+reactionTime = endTime - startTime;</code></pre>
+              <p class="lab-code-note" id="lab-code-note">
+                Time between the green signal and button input is measured with
+                <code>millis()</code>.
+              </p>
+            </article>
+            <article class="lab-panel lab-sensor">
+              <div class="lab-panel-bar">
+                <span class="mono">FIG. 03 / RESPONSIVE ENVIRONMENTS</span
+                ><span class="lab-status"><i></i> Hardware tested</span>
+              </div>
+              <h3>Distance becomes feedback.</h3>
+              <p class="lab-description">
+                I wanted to see how something as simple as distance could be expressed through
+                colour and sound. Move the object to see how the original code responds.
+              </p>
+              <svg
+                aria-label="Interactive diagram showing an ultrasonic sensor and movable obstacle"
+                class="lab-sensor-graphic"
+                role="img"
+                viewbox="0 0 440 150"
+              >
+                <g opacity=".2" stroke="#a9d5c5" stroke-width=".5">
+                  <path
+                    d="M0 25H440M0 50H440M0 75H440M0 100H440M0 125H440M50 0V150M100 0V150M150 0V150M200 0V150M250 0V150M300 0V150M350 0V150M400 0V150"
+                  ></path>
+                </g>
+                <rect fill="#274e9d" height="67" rx="3" width="54" x="15" y="39"></rect>
+                <circle
+                  cx="42"
+                  cy="56"
+                  fill="#9aa8a0"
+                  r="13"
+                  stroke="#e6e2d5"
+                  stroke-width="2"
+                ></circle>
+                <circle
+                  cx="42"
+                  cy="89"
+                  fill="#9aa8a0"
+                  r="13"
+                  stroke="#e6e2d5"
+                  stroke-width="2"
+                ></circle>
+                <g class="lab-waves" fill="none" stroke="#a9d5c5" stroke-width="1.5">
+                  <path d="M77 50Q99 75 77 100M91 39Q125 75 91 111M105 27Q155 75 105 123"></path>
+                </g>
+                <rect
+                  fill="#f4cb69"
+                  height="112"
+                  id="lab-obstacle"
+                  width="13"
+                  x="230"
+                  y="12"
+                ></rect>
+                <path
+                  d="M70 136H230"
+                  id="lab-measure-line"
+                  stroke="#a9d5c5"
+                  stroke-dasharray="3 5"
+                ></path>
+                <text
+                  fill="#f5eedd"
+                  font-family="monospace"
+                  font-size="11"
+                  id="lab-distance-svg"
+                  text-anchor="middle"
+                  x="150"
+                  y="147"
+                >
+                  36 cm
+                </text>
+              </svg>
+              <div class="sensor-control">
+                <label for="lab-distance">Object distance</label
+                ><output for="lab-distance" id="lab-distance-val">36 cm</output
+                ><input id="lab-distance" max="80" min="2" step="1" type="range" value="36" />
+              </div>
+              <div aria-live="polite" class="sensor-result">
+                <div aria-hidden="true" class="lab-leds sensor-leds">
+                  <i data-sensor-led="red"></i><i data-sensor-led="amber"></i
+                  ><i class="lit" data-sensor-led="green"></i>
+                </div>
+                <span id="lab-sensor-result">Green / 500 Hz</span>
+              </div>
+              <div class="lab-caption mono">
+                Visual simulation · buzzer frequency shown, not played
+              </div>
+            </article>
+            <article class="lab-panel lab-mechanisms">
+              <div class="lab-panel-bar">
+                <span class="mono">FIG. 04 / SYSTEMS &amp; MECHANISMS</span
+                ><span class="mono">FIELD NOTES</span>
+              </div>
+              <h3>Take apart. Understand. Rebuild.</h3>
+              <div class="lab-specimens">
+                <figure>
+                  <img
+                    alt="Disassembled pink plant monitor and circuit board on a cutting mat"
+                    src="assets/302cae188a1d.jpg"
+                    loading="lazy"
+                    decoding="async"
+                    width="1000"
+                    height="750"
+                  />
+                  <figcaption>
+                    <b>01 / Anatomy of an object</b
+                    ><span>Disassembled plant monitor; sensors salvaged, device not repaired.</span>
+                  </figcaption>
+                </figure>
+                <figure>
+                  <img
+                    alt="Opened e-bike hub motor showing windings and wiring"
+                    src="assets/fef30113ac59.jpg"
+                    loading="lazy"
+                    decoding="async"
+                    width="750"
+                    height="1000"
+                  />
+                  <figcaption>
+                    <b>02 / Mechanical diagnosis</b
+                    ><span>Motor disassembly, wiring repair and reassembly.</span>
+                  </figcaption>
+                </figure>
+              </div>
+              <div class="lab-wireless">
+                <span class="mono">03 / WIRELESS MOVEMENT</span
+                ><svg aria-hidden="true" viewbox="0 0 400 80">
+                  <g fill="none" stroke="#a9d5c5" stroke-width="1.4">
+                    <rect height="48" width="96" x="3" y="13"></rect>
+                    <rect height="48" width="91" x="154" y="13"></rect>
+                    <rect height="48" width="96" x="300" y="13"></rect>
+                    <path d="M99 37H154M245 37H300" stroke-dasharray="4 4"></path>
+                  </g>
+                  <g fill="#f5eedd" font-family="monospace" font-size="10" text-anchor="middle">
+                    <text x="51" y="33">JOYSTICK</text>
+                    <text x="51" y="47">TRANSMIT</text>
+                    <text x="199" y="33">ESP-NOW</text>
+                    <text x="199" y="47">RECEIVE</text>
+                    <text x="348" y="33">SERVO</text>
+                    <text x="348" y="47">STEPPER</text>
+                  </g>
+                </svg>
+                <p>
+                  I got the wireless communication to work with AI assistance and wrote the servo
+                  controls myself. The physical structure was not nearly as precise or strong as I
+                  wanted it to be.
+                </p>
+              </div>
+            </article>
+          </div>
+          <div class="lab-bottom">
+            <figure>
+              <img
+                alt="Original electronics workbench, Arduino kit and programming screen"
+                src="assets/484dcd5c4fc7.jpg"
+                loading="lazy"
+                decoding="async"
+                width="1000"
+                height="563"
+              />
+              <figcaption class="mono">Field record / learning by making</figcaption>
+            </figure>
+            <div>
+              <p class="lab-outro">
+                The more I understand, the more I realise there is to discover.
+              </p>
+              <a class="lab-link mono" href="studies.html"
+                >Explore the full laboratory <span>↗</span></a
+              ><a class="lab-link mono" href="#work">Continue to selected work <span>↗</span></a>
+            </div>
+          </div>
+        </div>
+        <svg
+          class="seam"
+          aria-hidden="true"
+          viewBox="0 0 1000 100"
+          preserveAspectRatio="none"
+          focusable="false"
+        >
+          <polygon points="0,-8 1000,-8 1000,36 740,68 470,38 210,74 0,48" fill="#f5eedd" />
+          <polyline
+            points="0,48 210,74 470,38 740,68 1000,36"
+            fill="none"
+            stroke="#274e9d"
+            stroke-width="8"
+            vector-effect="non-scaling-stroke"
+            stroke-linejoin="miter"
+          />
+          <polygon points="118,64 188,38 216,90" fill="#274e9d" />
+          <polygon points="700,54 792,28 772,84" fill="#c4323d" />
+          <polygon points="940,40 980,22 990,58" fill="#5eace1" />
+        </svg>
+      </section>
+      <section class="chapter dark becoming" id="becoming">
+        <div class="seam-gap" aria-hidden="true"></div>
+        <svg
+          class="rise"
+          aria-hidden="true"
+          viewBox="0 0 1000 300"
+          preserveAspectRatio="none"
+          focusable="false"
+        >
+          <path d="M0 300L0 196L88 150L205 214L190 300Z" fill="#a9d5c5" opacity="0.3" />
+          <path d="M120 300L210 176L330 226L360 300Z" fill="#5eace1" opacity="0.26" />
+          <path d="M0 300L0 252L92 238L150 300Z" fill="#274e9d" opacity="0.55" />
+          <path d="M300 300L402 238L520 262L560 300Z" fill="#a55177" opacity="0.3" />
+          <path d="M470 300L590 250L690 276L720 300Z" fill="#f4cb69" opacity="0.22" />
+          <path d="M640 300L760 214L880 250L910 300Z" fill="#c4323d" opacity="0.34" />
+          <path d="M820 300L920 170L1000 196L1000 300Z" fill="#5eace1" opacity="0.3" />
+          <path d="M900 300L960 236L1000 250L1000 300Z" fill="#a9d5c5" opacity="0.55" />
+          <path d="M0 300L0 276L60 270L96 300Z" fill="#c4323d" opacity="0.8" />
+          <path d="M930 300L1000 262L1000 300Z" fill="#f4cb69" opacity="0.7" />
+          <path d="M700 120L742 76L790 98L770 138Z" fill="#a9d5c5" opacity="0.12" />
+          <path d="M60 70L112 30L150 62L118 100Z" fill="#5eace1" opacity="0.1" />
+          <g
+            fill="none"
+            stroke="#f5eedd"
+            stroke-width="1"
+            vector-effect="non-scaling-stroke"
+            opacity=".22"
+          >
+            <path d="M0 214L205 214L330 226L520 262M1000 196L880 250L760 214" />
+            <path d="M0 120C200 190 360 140 540 250" stroke-dasharray="4 7" />
+            <path d="M1000 90C820 170 700 120 600 252" stroke-dasharray="4 7" />
+          </g>
+          <g fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke">
+            <path
+              d="M0 232C120 200 190 244 320 214S470 170 560 150"
+              stroke="#c4323d"
+              stroke-width="3"
+              opacity=".38"
+              vector-effect="non-scaling-stroke"
+            />
+            <path
+              d="M1000 210C890 180 840 226 730 196S600 160 560 150"
+              stroke="#5eace1"
+              stroke-width="3"
+              opacity=".38"
+              vector-effect="non-scaling-stroke"
+            />
+          </g>
+        </svg>
+        <div class="wrap">
+          <div aria-hidden="true" class="becoming-grid">
+            <span class="mono coord-a">A / FIELD OF VIEW</span
+            ><span class="mono coord-b">B / REFLECTION</span
+            ><svg preserveaspectratio="none" viewbox="0 0 1200 760">
+              <g fill="none" opacity=".26" stroke="#a9d5c5" stroke-width="1">
+                <path
+                  d="M25 30H1175V730H25ZM25 155H1175M25 605H1175M600 30V730M100 30V730M1100 30V730"
+                ></path>
+                <circle cx="600" cy="380" r="195"></circle>
+                <path
+                  d="M590 30h20m-10-10v20M590 730h20m-10-10v20M25 370v20m-10-10h20M1175 370v20m-10-10h20"
+                ></path>
+              </g>
+              <g fill="#f4cb69">
+                <rect height="7" width="7" x="25" y="30"></rect>
+                <rect height="7" width="7" x="1168" y="723"></rect>
+              </g>
+            </svg>
+          </div>
+          <div class="mountain reveal">
+            <img
+              alt="A person looking across a vast mountain landscape"
+              src="assets/2515fe9d81ae.jpg"
+              loading="lazy"
+              decoding="async"
+              width="736"
+              height="984"
+            />
+          </div>
+          <div class="reveal">
+            <small class="kicker">05 / Chapter IV / Becoming</small>
+            <h2>There is still<br />so much worth<br /><em>discovering.</em></h2>
+            <p class="body">
+              I create because I am here, and because there is something extraordinary about being
+              able to experience the world and give a part of that experience to someone else.
+            </p>
+            <div class="pasted-note life-note">
+              <img
+                alt="Handwritten note: Much of life is like art, you enjoy the process, learn, and make better pieces."
+                class="note-image"
+                src="assets/e9d676537012.webp"
+                loading="lazy"
+                decoding="async"
+                width="1091"
+                height="257"
+              /><svg aria-hidden="true" class="note-mark" viewbox="0 0 220 72">
+                <path
+                  d="M10 55q95-15 200-3M19 62q100-15 181-4"
+                  fill="none"
+                  stroke="#f4cb69"
+                  stroke-linecap="round"
+                  stroke-width="2.5"
+                ></path>
+              </svg>
+            </div>
+            <small class="life-caption">An excerpt from my notebook</small>
+          </div>
+        </div>
+        <svg
+          class="seam"
+          aria-hidden="true"
+          viewBox="0 0 1000 100"
+          preserveAspectRatio="none"
+          focusable="false"
+        >
+          <polygon points="0,-8 1000,-8 1000,26 800,62 520,30 300,66 0,40" fill="#1c292b" />
+          <polyline
+            points="0,40 300,66 520,30 800,62 1000,26"
+            fill="none"
+            stroke="#f4cb69"
+            stroke-width="12"
+            vector-effect="non-scaling-stroke"
+            stroke-linejoin="miter"
+          />
+          <polygon points="160,60 236,34 250,84" fill="#5eace1" />
+          <polygon points="610,36 668,12 700,56" fill="#c4323d" />
+          <polygon points="900,50 950,30 962,74" fill="#a55177" />
+        </svg>
+      </section>
+      <section class="chapter work" id="work">
+        <div class="seam-gap" aria-hidden="true"></div>
+        <div class="wrap">
+          <small class="kicker">06 / Chapter V / Creation</small>
+          <h2>Making it real.</h2>
+          <p class="literary"><em>Giving form and purpose to what was once only an idea.</em></p>
+          <div aria-hidden="true" class="creation-extensions">
+            <svg
+              class="extension-left"
+              preserveaspectratio="none"
+              viewbox="0 0 620 1700"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g>
+                <path
+                  d="M0 110L112 178L340 255L610 298L518 459L295 495L0 338Z"
+                  fill="#a9d5c5"
+                ></path>
+                <path
+                  d="M0 242L160 276L362 438L620 444L470 591L212 542L0 690Z"
+                  fill="#5eace1"
+                ></path>
+                <path
+                  d="M0 412L120 344L274 457L500 555L360 664L156 545L0 611Z"
+                  fill="#274e9d"
+                ></path>
+                <path
+                  d="M0 570L142 638L255 590L449 718L373 810L142 744L0 869Z"
+                  fill="#a55177"
+                ></path>
+                <path
+                  d="M0 795L187 712L350 770L590 694L445 948L211 1025L0 940Z"
+                  fill="#c4323d"
+                ></path>
+                <path d="M0 846L160 787L300 831L178 921L0 896Z" fill="#f4cb69"></path>
+                <path
+                  d="M0 1030L184 959L412 1046L620 1120L510 1350L179 1291L0 1387Z"
+                  fill="#a9d5c5"
+                ></path>
+                <path d="M0 1218L160 1157L318 1218L420 1460L210 1510L0 1445Z" fill="#5eace1"></path>
+                <path d="M0 1405L129 1385L262 1547L0 1615Z" fill="#a55177"></path>
+                <path d="M34 1102L99 971L120 1191L48 1372Z" fill="#274e9d" opacity=".82"></path>
+              </g>
+              <g
+                fill="none"
+                opacity=".55"
+                stroke="#202523"
+                stroke-width="1.7"
+                vector-effect="non-scaling-stroke"
+              >
+                <path d="M-10 607L160 276L550 430M-20 1155C123 924 354 784 620 708"></path>
+                <path d="M-10 1374Q223 1189 552 1284" stroke-dasharray="5 8"></path>
+                <circle cx="164" cy="498" r="128"></circle>
+              </g>
+            </svg>
+            <svg
+              class="extension-right"
+              preserveaspectratio="none"
+              viewbox="0 0 620 1700"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g>
+                <path
+                  d="M620 30L469 114L218 102L0 222L98 430L389 379L620 272Z"
+                  fill="#c4323d"
+                ></path>
+                <path d="M620 130L505 96L320 177L200 303L365 361L620 295Z" fill="#a55177"></path>
+                <path d="M620 269L431 314L285 280L154 425L315 572L620 465Z" fill="#274e9d"></path>
+                <path
+                  d="M620 447L468 426L322 519L115 457L0 619L226 710L435 648L620 747Z"
+                  fill="#5eace1"
+                ></path>
+                <path d="M620 583L462 526L354 570L439 700L620 762Z" fill="#a9d5c5"></path>
+                <path
+                  d="M620 810L454 706L223 808L37 918L165 1171L393 1088L620 1138Z"
+                  fill="#f4cb69"
+                ></path>
+                <path d="M620 1070L469 1016L331 1100L375 1300L620 1374Z" fill="#274e9d"></path>
+                <path
+                  d="M620 1314L467 1234L217 1310L0 1398L210 1524L438 1492L620 1575Z"
+                  fill="#a9d5c5"
+                ></path>
+                <path d="M620 1450L510 1380L389 1452L480 1615L620 1640Z" fill="#c4323d"></path>
+              </g>
+              <g fill="none" opacity=".55" stroke="#202523" stroke-width="1.7">
+                <path d="M620 68L365 361L105 470M620 716C404 654 217 784 0 914"></path>
+                <path d="M620 1420Q345 1290 32 1490" stroke-dasharray="5 8"></path>
+                <circle cx="449" cy="288" r="132"></circle>
+              </g>
+            </svg>
+          </div>
+          <div aria-hidden="true" class="work-connector">
+            <svg class="work-paths" preserveaspectratio="xMidYMid meet" viewbox="0 0 1400 760">
+              <!-- Two opposing bodies: broken planes, shoulders and extended fingers. -->
+              <g aria-hidden="true" class="adam-join">
+                <path
+                  class="sh t-sky"
+                  d="M-530 177L-389 185L-264 258L-103 247L109 337L207 277L292 356L267 460L390 515L330 620L164 733L-97 681L-250 733L-392 658L-530 701Z"
+                  fill="#5eace1"
+                ></path>
+                <path
+                  class="sh t-blue"
+                  d="M-530 559L-324 355L-174 463L-20 569L163 377L264 416L321 534L208 598L89 713L-108 672L-276 555L-404 647Z"
+                  fill="#274e9d"
+                ></path>
+                <path
+                  class="sh t-jade"
+                  d="M-402 260L-253 238L-113 277L-30 296L109 337L48 439L-93 388L-238 322Z"
+                  fill="#a9d5c5"
+                ></path>
+                <path
+                  class="sh t-red"
+                  d="M-388 654L-232 611L-22 646L127 628L207 720L127 790L0 782L-158 738L-306 792Z"
+                  fill="#c4323d"
+                ></path>
+                <path
+                  class="sh t-plum"
+                  d="M-306 614L-176 532L-84 607L28 646L-35 698L-204 651Z"
+                  fill="#a55177"
+                ></path>
+                <path
+                  d="M-520 559L-324 355L-174 463L-20 569"
+                  fill="none"
+                  opacity=".6"
+                  stroke="#202523"
+                  stroke-width="1.6"
+                ></path>
+              </g>
+              <g class="left-assembly">
+                <path
+                  class="sh t-sky"
+                  d="M-30 670L-30 296L109 337L207 277L292 356L267 460L390 515L330 620L164 733Z"
+                  fill="#5eace1"
+                ></path>
+                <path
+                  class="sh t-blue"
+                  d="M-20 569L163 377L264 416L321 534L208 598L89 713Z"
+                  fill="#274e9d"
+                ></path>
+                <path
+                  class="sh t-jade"
+                  d="M106 340L213 254L308 322L289 378L237 418Z"
+                  fill="#a9d5c5"
+                ></path>
+                <path
+                  class="sh t-gold"
+                  d="M169 347L153 289L204 233L268 274L230 330Z"
+                  fill="#f4cb69"
+                ></path>
+                <path
+                  class="sh t-blue"
+                  d="M236 365L375 267L478 299L594 246L653 267L592 288L490 357L398 337L302 460Z"
+                  fill="#274e9d"
+                ></path>
+                <path
+                  class="sh t-sky"
+                  d="M236 365L375 267L478 299L594 246L617 259L483 326L383 300L293 409Z"
+                  fill="#5eace1"
+                ></path>
+                <path
+                  class="sh t-jade"
+                  d="M565 277L609 241L670 246L688 255L669 262L635 258L614 278L645 278L631 290L599 290Z"
+                  fill="#a9d5c5"
+                ></path>
+                <path
+                  class="sh t-plum"
+                  d="M66 606L157 532L260 565L209 668L69 709Z"
+                  fill="#a55177"
+                ></path>
+                <path
+                  class="sh t-red"
+                  d="M-22 646L127 628L207 720L127 790L0 782Z"
+                  fill="#c4323d"
+                ></path>
+              </g>
+              <g class="right-assembly">
+                <path
+                  class="sh t-red"
+                  d="M1430 52L1430 443L1251 479L1160 414L1044 443L966 357L1028 247L1000 134L1155 70Z"
+                  fill="#c4323d"
+                ></path>
+                <path
+                  class="sh t-plum"
+                  d="M1430 78L1220 58L1127 137L1181 240L1304 303L1430 259Z"
+                  fill="#a55177"
+                ></path>
+                <path
+                  class="sh t-gold"
+                  d="M1100 177L1150 126L1209 153L1214 217L1145 243L1093 216Z"
+                  fill="#f4cb69"
+                ></path>
+                <path
+                  class="sh t-red"
+                  d="M1173 285L1055 269L954 288L853 251L778 258L745 271L784 277L857 272L955 348L1069 346L1174 390Z"
+                  fill="#c4323d"
+                ></path>
+                <path
+                  class="sh t-gold"
+                  d="M1173 285L1055 269L954 288L853 251L801 256L858 280L951 317L1051 301L1153 335Z"
+                  fill="#f4cb69"
+                ></path>
+                <path
+                  class="sh t-plum"
+                  d="M810 268L779 241L735 241L711 253L727 260L756 255L773 275L748 278L760 288L790 284Z"
+                  fill="#a55177"
+                ></path>
+                <path
+                  class="sh t-blue"
+                  d="M1271 279L1430 321L1400 494L1273 487L1190 387Z"
+                  fill="#274e9d"
+                ></path>
+                <path
+                  class="sh t-jade"
+                  d="M1152 372L1221 323L1305 403L1266 470L1172 488L1098 429Z"
+                  fill="#a9d5c5"
+                ></path>
+                <path
+                  class="sh t-sky"
+                  d="M1240 495L1371 446L1430 578L1354 677L1234 592Z"
+                  fill="#5eace1"
+                ></path>
+              </g>
+              <g fill="none" opacity=".6" stroke="#202523" stroke-width="1.6">
+                <path d="M0 653L375 267L670 246M1430 140L1055 269L735 241"></path>
+                <circle cx="220" cy="347" r="110"></circle>
+                <circle cx="1148" cy="222" r="142"></circle>
+                <path
+                  d="M18 500Q157 464 285 525T476 565M1400 419Q1260 520 1110 470T945 489"
+                  stroke-dasharray="4 7"
+                ></path>
+              </g>
+              <g fill="none" stroke-linecap="round">
+                <path
+                  d="M-5 578C162 483 215 531 376 405S526 320 678 257"
+                  stroke="#c4323d"
+                  stroke-width="4"
+                  class="rl"
+                ></path>
+                <path
+                  d="M1405 473C1264 376 1206 432 1053 351S862 295 720 254"
+                  stroke="#274e9d"
+                  stroke-width="4"
+                  class="rr"
+                ></path>
+              </g>
+              <path class="spark" pathLength="100" d="M680 257L699 254"></path>
+              <path class="spark" pathLength="100" d="M718 254L699 254"></path>
+              <circle class="gapring" cx="699" cy="254" r="17"></circle>
+              <circle class="gapdot" cx="699" cy="254" fill="#f4cb69" r="5"></circle>
+              <path
+                class="gapcross"
+                d="M699 229v13m0 24v13m-25-25h13m24 0h13"
+                stroke="#c4323d"
+                stroke-width="1.6"
+              ></path>
+              <path class="sh t-gold" d="M22 743L87 708L178 760H22Z" fill="#f4cb69"></path>
+            </svg>
+          </div>
+          <div aria-hidden="true" class="canvas-scatter">
+            <figure class="canvas canvas-forest">
+              <img
+                alt=""
+                src="assets/61c0db3d98cf.jpg"
+                loading="lazy"
+                decoding="async"
+                width="490"
+                height="490"
+              />
+            </figure>
+            <figure class="canvas canvas-path">
+              <img
+                alt=""
+                src="assets/e56794e53c05.jpg"
+                loading="lazy"
+                decoding="async"
+                width="492"
+                height="493"
+              />
+            </figure>
+          </div>
+          <div class="work-index" role="group" aria-label="The four projects">
+            <a class="project" href="marta.html" data-tone="marta"
+              ><span class="mono">01</span
+              ><span class="pname"
+                ><strong>Marta Productions</strong
+                ><span class="discipline">Digital design &amp; development</span></span
+              ><span class="tones" aria-hidden="true"><i></i><i></i></span
+              ><span class="arrow" aria-hidden="true"></span></a
+            ><a class="project" href="eva.html" data-tone="eva"
+              ><span class="mono">02</span
+              ><span class="pname"
+                ><strong>Eva Stikane</strong
+                ><span class="discipline">Digital design &amp; iteration</span></span
+              ><span class="tones" aria-hidden="true"><i></i><i></i></span
+              ><span class="arrow" aria-hidden="true"></span></a
+            ><a class="project" href="studies.html" data-tone="studies"
+              ><span class="mono">03</span
+              ><span class="pname"
+                ><strong>Studies in Making</strong
+                ><span class="discipline">Electronics &amp; physical prototyping</span></span
+              ><span class="tones" aria-hidden="true"><i></i><i></i></span
+              ><span class="arrow" aria-hidden="true"></span></a
+            ><a class="project" href="painted.html" data-tone="painted"
+              ><span class="mono">04</span
+              ><span class="pname"
+                ><strong>The Painted City</strong
+                ><span class="discipline">Speculative design &amp; research</span></span
+              ><span class="tones" aria-hidden="true"><i></i><i></i></span
+              ><span class="arrow" aria-hidden="true"></span
+            ></a>
+          </div>
+          <div class="creation-coda reveal">
+            <div class="coda-words">
+              <small class="mono">An ongoing exploration / 05</small
+              ><span class="mono coda-index">Observe · experiment · make</span>
+            </div>
+            <div class="coda-collage">
+              <svg
+                aria-hidden="true"
+                class="coda-geometry"
+                preserveaspectratio="xMidYMid meet"
+                viewbox="0 0 680 315"
+              >
+                <g fill="none" opacity=".54" stroke="#274e9d" stroke-width="1.2">
+                  <circle cx="318" cy="157" r="135"></circle>
+                  <circle cx="318" cy="157" r="151" stroke-dasharray="3 7"></circle>
+                  <path d="M20 157H660M318 5V310M61 43L605 277M61 277L605 43"></path>
+                  <path d="M178 39H594V260H178Z" stroke-dasharray="6 5"></path>
+                </g>
+                <path d="M18 170L179 63L224 220L57 270Z" fill="#5eace1"></path>
+                <path d="M228 32L412 84L335 265L183 187Z" fill="#a9d5c5"></path>
+                <path d="M487 103H645V261H487Z" fill="#274e9d"></path>
+                <path d="M327 244L440 187L473 301L344 305Z" fill="#c4323d"></path>
+                <circle cx="536" cy="47" fill="#f4cb69" r="35"></circle>
+                <path
+                  d="M44 284Q137 310 240 266"
+                  fill="none"
+                  stroke="#c4323d"
+                  stroke-dasharray="3 6"
+                  stroke-width="3"
+                ></path>
+              </svg>
+              <figure class="coda-piece coda-build">
+                <img
+                  alt="Creative workspace surrounded by personal art and collected images"
+                  src="assets/78c824dea4e4.jpg"
+                  loading="lazy"
+                  decoding="async"
+                  width="1000"
+                  height="750"
+                />
+                <figcaption>Space / 01</figcaption>
+              </figure>
+              <figure class="coda-piece coda-design">
+                <div class="marta-card">
+                  <span class="mono">MARTA PRODUCTIONS / 01</span>
+                  <div class="marta-statement-type">
+                    <b>CONCEPT.</b><b>CAPTURE.</b><b>CULTIVATE.</b>
+                  </div>
+                </div>
+                <figcaption>Digital / 02 / Marta Productions / type study</figcaption>
+              </figure>
+              <figure class="coda-piece coda-drawing">
+                <img
+                  alt="Fragment of an abstract ink drawing"
+                  src="assets/554de18449ef.webp"
+                  loading="lazy"
+                  decoding="async"
+                  width="800"
+                  height="612"
+                />
+                <figcaption>Visual / 03</figcaption>
+              </figure>
+              <figure class="coda-piece coda-arm">
+                <img
+                  alt="Pencil perspective sketch on notebook paper"
+                  src="assets/ca9b99696f1d.jpg"
+                  loading="lazy"
+                  decoding="async"
+                  width="515"
+                  height="1000"
+                />
+                <figcaption>Study / 04</figcaption>
+              </figure>
+              <figure class="coda-piece coda-colour">
+                <img
+                  alt="Printed photograph of skateboarding"
+                  src="assets/3679d4107c46.jpg"
+                  loading="lazy"
+                  decoding="async"
+                  width="617"
+                  height="1000"
+                />
+                <figcaption>Play / 05</figcaption>
+              </figure>
+              <figure class="coda-piece coda-circuit">
+                <img
+                  alt="Photograph of painted figures and markings on a wall"
+                  src="assets/0f913cdad8f4.jpg"
+                  loading="lazy"
+                  decoding="async"
+                  width="1000"
+                  height="750"
+                />
+                <figcaption>Observe / 06</figcaption>
+              </figure>
+              <figure class="coda-piece coda-motor">
+                <img
+                  alt="Warm sunlight and a cast shadow on an interior wall"
+                  src="assets/59023a7978e2.jpg"
+                  loading="lazy"
+                  decoding="async"
+                  width="503"
+                  height="1000"
+                />
+                <figcaption>Light / 07</figcaption>
+              </figure>
+              <figure class="coda-colour-tag">
+                <img
+                  alt="Green handwritten Koodins graffiti tag"
+                  src="assets/1e6746cd5b69.jpg"
+                  loading="lazy"
+                  decoding="async"
+                  width="920"
+                  height="179"
+                />
+              </figure>
+              <figure class="canvas canvas-water">
+                <img
+                  alt="Small original painting of a goldfish in blue water"
+                  src="assets/c92ea0ffc8ab.jpg"
+                  loading="lazy"
+                  decoding="async"
+                  width="505"
+                  height="496"
+                />
+              </figure>
+              <span aria-hidden="true" class="coda-axis mono">01 / 02 / 03 / 04 / 05</span>
+            </div>
+          </div>
+        </div>
+        <svg
+          class="seam"
+          aria-hidden="true"
+          viewBox="0 0 1000 100"
+          preserveAspectRatio="none"
+          focusable="false"
+        >
+          <polygon
+            points="0,-8 1000,-8 1000,70 840,42 690,90 520,36 390,84 230,30 120,62 0,22"
+            fill="#202928"
+          />
+          <polygon points="-6,40 40,-70 130,-104 170,-20 110,56" fill="#a9d5c5" />
+          <polygon points="96,30 176,-52 250,-8 214,52" fill="#5eace1" />
+          <polygon points="-6,100 34,34 84,98" fill="#274e9d" />
+          <polygon points="842,52 902,-30 968,-84 1006,-48 1006,48" fill="#c4323d" />
+          <polygon points="780,40 836,-22 884,26 838,70" fill="#f4cb69" />
+          <polygon points="950,62 990,4 1006,80" fill="#a55177" />
+        </svg>
+      </section>
+    </main>
+    <footer class="footer" id="contact">
+      <div class="frame">
+        <span>Koodins / The Nature of Things</span><span>Independent creative practice</span
+        ><a href="#entrance">Back to the beginning ↑</a>
+      </div>
+    </footer>
+    <script>
+      document.documentElement.classList.add("js");
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduced && "IntersectionObserver" in window) {
+        const o = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("shown");
+                o.unobserve(e.target);
+              }
+            }),
+          { threshold: 0.12 },
+        );
+        document.querySelectorAll(".reveal").forEach((e) => o.observe(e));
+      } else document.querySelectorAll(".reveal").forEach((e) => e.classList.add("shown"));
+      const art = document.querySelector(".art");
+      const floating = art.querySelector(".float");
+      if (!reduced) {
+        art.addEventListener("pointermove", (e) => {
+          const r = art.getBoundingClientRect();
+          floating.style.setProperty("--dx", ((e.clientX - r.left) / r.width - 0.5) * 18 + "px");
+          floating.style.setProperty("--dy", ((e.clientY - r.top) / r.height - 0.5) * 18 + "px");
+        });
+        art.addEventListener("pointerleave", () => {
+          floating.style.setProperty("--dx", "0px");
+          floating.style.setProperty("--dy", "0px");
+        });
+      }
+      /* Scroll-linked interpolation: separated polygons settle into the mountain silhouette. */
+      const stage = document.querySelector(".origin-stage"),
+        morphPolys = [...stage.querySelectorAll("polygon[data-from]")],
+        outline = stage.querySelector(".mountain-outline");
+      const points = (str) => str.split(/[ ,]+/).map(Number);
+      const shapes = morphPolys.map((p) => ({
+        p,
+        a: points(p.dataset.from),
+        b: points(p.dataset.to),
+      }));
+      let pending = false;
+      function updateMountain() {
+        pending = false;
+        const r = stage.getBoundingClientRect(),
+          vh = window.innerHeight;
+        let v = reduced ? 1 : Math.max(0, Math.min(1, (vh * 0.89 - r.top) / (vh * 0.62)));
+        v = v * v * (3 - 2 * v);
+        shapes.forEach(({ p, a, b }) =>
+          p.setAttribute("points", a.map((n, i) => (n + (b[i] - n) * v).toFixed(1)).join(" ")),
+        );
+        outline.style.opacity = String(v * 0.8);
+      }
+      function scheduleMountain() {
+        if (!pending) {
+          pending = true;
+          requestAnimationFrame(updateMountain);
+        }
+      }
+      window.addEventListener("scroll", scheduleMountain, { passive: true });
+      window.addEventListener("resize", scheduleMountain, { passive: true });
+      updateMountain();
+
+      /* V16 laboratory: digital adaptations of the original Arduino experiments. */
+      (() => {
+        const $ = (id) => document.getElementById(id),
+          action = $("lab-action"),
+          reset = $("lab-reset"),
+          target = $("lab-target"),
+          tabs = [...document.querySelectorAll("[data-game]")];
+        let mode = "reaction",
+          state = "idle",
+          timers = [],
+          raf = 0,
+          start = 0,
+          token = 0;
+        const reactionCode = `unsigned long startTime;
+unsigned long endTime;
+unsigned long reactionTime;
+
+// ... signal and countdown ...
+startTime = millis();
+
+while (digitalRead(buttonpin) == HIGH){
+
+}
+
+endTime = millis();
+reactionTime = endTime - startTime;`;
+        const blindCode = `unsigned long startTime = millis();
+unsigned long targetMillis = (unsigned long)targetSeconds[currentMode] * 1000UL;
+bool switchedToBlind = false;
+
+while (digitalRead(startbutton) == HIGH) {
+  unsigned long elapsed = millis() - startTime;
+
+  if (elapsed < 2500) {
+    lcd.setCursor(0, 0);
+    lcd.print("Time: ");
+    lcd.print(elapsed / 1000.0, 2);
+    lcd.print("s   ");`;
+        const lcd = (a, b, c) => {
+          $("lcd-top").textContent = a;
+          $("lcd-main").textContent = b;
+          $("lcd-bottom").textContent = c;
+        };
+        const led = (...names) =>
+          document
+            .querySelectorAll("[data-led]")
+            .forEach((n) => n.classList.toggle("lit", names.includes(n.dataset.led)));
+        function clear() {
+          token++;
+          timers.forEach(clearTimeout);
+          timers = [];
+          cancelAnimationFrame(raf);
+          led();
+        }
+        function later(ms, fn) {
+          let t = token;
+          timers.push(
+            setTimeout(() => {
+              if (t === token) fn();
+            }, ms),
+          );
+        }
+        function idle() {
+          clear();
+          document.querySelector(".lab-lcd").setAttribute("aria-live", "polite");
+          state = "idle";
+          target.disabled = false;
+          action.textContent = "START";
+          lcd(
+            mode === "reaction" ? "REACTION TIME" : "BLIND SECOND",
+            "READY",
+            mode === "reaction" ? "Press start to begin" : "Target: " + target.value + " seconds",
+          );
+          $("lab-instructions").textContent =
+            mode === "reaction"
+              ? "Wait for green, then press the button as quickly as you can."
+              : "The clock disappears after 2.5 seconds. Press stop when you think the target time has elapsed.";
+        }
+        function switchMode(next) {
+          mode = next;
+          tabs.forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.game === next)));
+          $("lab-mode-label").hidden = next !== "blind";
+          $("lab-code-filename").textContent =
+            next === "reaction" ? "ReactionTimeLCDButtonLED.ino" : "BlindSecondGame.ino";
+          $("lab-code").textContent = next === "reaction" ? reactionCode : blindCode;
+          $("lab-code-note").textContent =
+            next === "reaction"
+              ? "Time between the green signal and button input is measured with millis()."
+              : "The visible timer is replaced by an estimating prompt after 2,500 milliseconds. Excerpt from the original sketch.";
+          idle();
+        }
+        function begin() {
+          clear();
+          state = "waiting";
+          target.disabled = true;
+          action.textContent = "WAIT";
+          lcd(
+            mode === "reaction" ? "REACTION TIME" : "BLIND SECOND",
+            "READY",
+            "Wait for the signal",
+          );
+          led("red");
+          later(mode === "reaction" ? 1500 : 1000, () => {
+            lcd("GET READY", "SET", "Wait for the signal");
+            led("amber");
+          });
+          later(mode === "reaction" ? 3000 : 2000, () => {
+            led("amber2");
+            lcd("GET READY", "SET", "Wait for the signal");
+          });
+          later(mode === "reaction" ? 3000 + 1500 + Math.random() * 6500 : 3000, () => {
+            start = performance.now();
+            state = "running";
+            led("green");
+            action.textContent = mode === "reaction" ? "PRESS" : "STOP";
+            if (mode === "reaction") {
+              lcd("REACTION TIME", "GO!", "Press now");
+            } else {
+              document.querySelector(".lab-lcd").setAttribute("aria-live", "off");
+              function frame(now) {
+                if (state !== "running") return;
+                let elapsed = now - start;
+                let visible = elapsed < 2500; // avoid continuous screen-reader announcements
+                $("lcd-top").textContent = "BLIND SECOND";
+                $("lcd-main").textContent = visible ? (elapsed / 1000).toFixed(2) : "--.--";
+                $("lcd-bottom").textContent = visible
+                  ? "Target: " + target.value + " seconds"
+                  : "Estimating...";
+                raf = requestAnimationFrame(frame);
+              }
+              raf = requestAnimationFrame(frame);
+            }
+          });
+        }
+        action.addEventListener("click", () => {
+          if (state === "idle" || state === "done") {
+            begin();
+            return;
+          }
+          if (state === "waiting") {
+            if (mode === "reaction") {
+              clear();
+              state = "done";
+              target.disabled = false;
+              lcd("REACTION TIME", "TOO SOON", "Wait until green");
+              action.textContent = "TRY AGAIN";
+            }
+            return;
+          }
+          if (state === "running") {
+            const elapsed = performance.now() - start;
+            clear();
+            document.querySelector(".lab-lcd").setAttribute("aria-live", "polite");
+            state = "done";
+            target.disabled = false;
+            action.textContent = "TRY AGAIN";
+            if (mode === "reaction") {
+              lcd("RESULT", Math.round(elapsed) + " ms", "Reaction time");
+            } else {
+              const diff = elapsed / 1000 - Number(target.value);
+              lcd(
+                "RESULT",
+                (diff >= 0 ? "+" : "") + diff.toFixed(2) + " s",
+                "Total: " + (elapsed / 1000).toFixed(2) + " s",
+              );
+            }
+          }
+        });
+        reset.addEventListener("click", idle);
+        tabs.forEach((b) => b.addEventListener("click", () => switchMode(b.dataset.game)));
+        target.addEventListener("change", idle);
+        idle();
+        const distance = $("lab-distance");
+        function sensor() {
+          const d = +distance.value,
+            x = 85 + d * 4;
+          $("lab-obstacle").setAttribute("x", x);
+          $("lab-measure-line").setAttribute("d", "M70 136H" + x);
+          $("lab-distance-svg").setAttribute("x", (70 + x) / 2);
+          $("lab-distance-svg").textContent = d + " cm";
+          $("lab-distance-val").textContent = d + " cm";
+          let c = d < 10 ? "red" : d < 30 ? "amber" : d < 50 ? "green" : "";
+          document
+            .querySelectorAll("[data-sensor-led]")
+            .forEach((el) => el.classList.toggle("lit", el.dataset.sensorLed === c));
+          $("lab-sensor-result").textContent =
+            d < 10
+              ? "Red / 1000 Hz"
+              : d < 30
+                ? "Yellow / 700 Hz"
+                : d < 50
+                  ? "Green / 500 Hz"
+                  : "No signal / silent";
+        }
+        distance.addEventListener("input", sensor);
+        sensor();
+      })();
+    </script>
+    <script>
+      /* V52: the last section answers the pointer, and the page loosens as you scroll */
+      (() => {
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+        const clamp = (v, a, b) => Math.max(a, Math.min(b, v)),
+          ss = (t) => t * t * (3 - 2 * t);
+        const work = document.getElementById("work");
+        if (work) {
+          const idx = work.querySelector(".work-index");
+          if (idx) {
+            const on = (a) => {
+                work.dataset.tone = a.dataset.tone;
+              },
+              off = () => {
+                delete work.dataset.tone;
+              };
+            idx.querySelectorAll(".project").forEach((a) => {
+              a.addEventListener("pointerenter", () => on(a));
+              a.addEventListener("pointerleave", off);
+              a.addEventListener("focus", () => on(a));
+              a.addEventListener("blur", off);
+            });
+          }
+          if (!reduce) {
+            const dot = work.querySelector(".gapdot");
+            let tx = 0,
+              ty = 0,
+              cx = 0,
+              cy = 0,
+              pr = 0,
+              sr = 0,
+              cr = 0,
+              ay = 0,
+              tay = 0,
+              run = false,
+              vis = false;
+            const frame = () => {
+              run = false;
+              cx += (tx - cx) * 0.12;
+              cy += (ty - cy) * 0.12;
+              ay += (tay - ay) * 0.12;
+              const tg = Math.max(pr, sr);
+              cr += (tg - cr) * 0.14;
+              work.style.setProperty("--px", cx.toFixed(3));
+              work.style.setProperty("--py", cy.toFixed(3));
+              work.style.setProperty("--reach", cr.toFixed(3));
+              work.style.setProperty("--ay", ay.toFixed(3));
+              if (
+                Math.abs(tx - cx) > 0.002 ||
+                Math.abs(ty - cy) > 0.002 ||
+                Math.abs(tg - cr) > 0.002 ||
+                Math.abs(tay - ay) > 0.002
+              ) {
+                run = true;
+                requestAnimationFrame(frame);
+              }
+            };
+            const kick = () => {
+              if (!run && vis) {
+                run = true;
+                requestAnimationFrame(frame);
+              }
+            };
+            const dotPos = () => {
+              const r = dot.getBoundingClientRect();
+              return [r.left + r.width / 2, r.top + r.height / 2];
+            };
+            const scrollReach = () => {
+              if (!vis || !dot) return;
+              const [, y] = dotPos();
+              const t = clamp((innerHeight * 0.9 - y) / (innerHeight * 0.45), 0, 1);
+              sr = ss(t) * (fine ? 0.3 : 0.9);
+              kick();
+            };
+            new IntersectionObserver(
+              (es) => {
+                vis = es[0].isIntersecting;
+                if (vis) {
+                  scrollReach();
+                  kick();
+                }
+              },
+              { rootMargin: "160px 0px" },
+            ).observe(work);
+            addEventListener("scroll", scrollReach, { passive: true });
+            addEventListener("resize", scrollReach, { passive: true });
+            if (fine && dot) {
+              work.addEventListener("pointermove", (e) => {
+                tx = clamp((e.clientX / innerWidth) * 2 - 1, -1, 1);
+                ty = clamp((e.clientY / innerHeight) * 2 - 1, -1, 1);
+                const [x, y] = dotPos(),
+                  d = Math.hypot(e.clientX - x, e.clientY - y),
+                  R = Math.min(innerWidth * 0.45, 720);
+                pr = clamp(1.4 * (1 - d / R), 0, 1);
+                pr = ss(pr);
+                tay = clamp((e.clientY - y) / (innerHeight * 0.35), -1, 1);
+                kick();
+              });
+              work.addEventListener("pointerleave", () => {
+                tx = ty = 0;
+                pr = 0;
+                tay = 0;
+                kick();
+              });
+            }
+          }
+        }
+        if (!reduce) {
+          const sel =
+            ".scrap,.child-photo,.extra-art,.pasted-note,.origin-prototype,.work .coda-piece,.work .canvas";
+          let items = [],
+            pend = false;
+          const measure = () => {
+            const els = [...document.querySelectorAll(sel)];
+            els.forEach((e) => e.style.removeProperty("--p"));
+            items = els.map((e) => {
+              const r = e.getBoundingClientRect();
+              return { e, y: r.top + scrollY + r.height / 2, h: r.height, p: null };
+            });
+            upd();
+          };
+          const upd = () => {
+            pend = false;
+            const vh = innerHeight,
+              sy = scrollY;
+            for (const it of items) {
+              const p = clamp((it.y - sy - vh / 2) / (vh / 2 + it.h / 2), -1, 1);
+              if (Math.abs(p) >= 1 && (it.p === 1 || it.p === -1)) continue;
+              const q = Math.round(p * 500) / 500;
+              if (q !== it.p) {
+                it.p = q;
+                it.e.style.setProperty("--p", q);
+              }
+            }
+          };
+          const sched = () => {
+            if (!pend) {
+              pend = true;
+              requestAnimationFrame(upd);
+            }
+          };
+          let rt;
+          const remeasure = () => {
+            clearTimeout(rt);
+            rt = setTimeout(measure, 150);
+          };
+          addEventListener("scroll", sched, { passive: true });
+          addEventListener("resize", remeasure, { passive: true });
+          addEventListener("load", remeasure);
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
+          measure();
+        }
+      })();
+    </script>
+  </body>
+</html>

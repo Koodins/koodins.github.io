@@ -1,0 +1,203 @@
+/*
+  Shared header and footer, used by every page.
+  Change the look of the bar here once and it changes everywhere.
+
+  Fonts: Jost for the navigation, JetBrains Mono for the small labels.
+  Per-page footer tint (optional): set --chrome-footer-bg, --chrome-footer-fg
+  and --chrome-footer-rule on :root in the page's own stylesheet.
+*/
+
+@font-face {
+  font-family: "Chrome Jost";
+  src: url(../fonts/jost-var.woff) format("woff");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Chrome Mono";
+  src: url(../fonts/jetbrains-mono-var.woff) format("woff");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --chrome-paper: #f5eedd;
+  --chrome-ink: #24221f;
+  --chrome-rule: #b4afa2;
+  --chrome-blue: #274e9d;
+  --chrome-red: #a7333c;
+  --chrome-green: #436e54;
+  --chrome-ochre: #86641a;
+  --chrome-plum: #93466d;
+  --chrome-sans: "Chrome Jost", "Jost", "Century Gothic", sans-serif;
+  --chrome-mono: "Chrome Mono", "JetBrains Mono", "Courier New", monospace;
+}
+
+/* ---------- header ---------- */
+
+.site-header {
+  background: var(--chrome-paper);
+  border-bottom: 1px solid var(--chrome-rule);
+  color: var(--chrome-ink);
+}
+
+.site-header .frame {
+  width: min(1450px, calc(100% - 96px));
+  max-width: none;
+  min-height: 95px;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.site-header .site-tag {
+  display: block;
+  flex: none;
+  width: 125px;
+}
+
+.site-header .site-tag img {
+  display: block;
+  width: 100%;
+  height: 64px;
+  object-fit: contain;
+}
+
+.site-header .edition {
+  font: 500 11px/1.5 var(--chrome-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--chrome-blue);
+}
+
+.site-header nav {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: clamp(10px, 1.5vw, 24px);
+}
+
+.site-header nav a {
+  font: 500 15px/1.2 var(--chrome-sans);
+  letter-spacing: 0.04em;
+  text-transform: none;
+  text-decoration: none;
+  padding: 5px 2px 3px;
+  border-bottom: 2px solid currentColor;
+}
+
+.site-header nav a:nth-child(1) {
+  color: var(--chrome-blue);
+}
+.site-header nav a:nth-child(2) {
+  color: var(--chrome-red);
+}
+.site-header nav a:nth-child(3) {
+  color: var(--chrome-green);
+}
+.site-header nav a:nth-child(4) {
+  color: var(--chrome-ochre);
+}
+.site-header nav a:nth-child(5) {
+  color: var(--chrome-plum);
+}
+
+/* the current page and the hovered link get a thicker underline (padding makes up the 2px) */
+.site-header nav a:hover,
+.site-header nav a:focus-visible,
+.site-header nav a[aria-current] {
+  border-bottom-width: 4px;
+  padding-bottom: 1px;
+}
+
+.site-header nav a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* ---------- footer ---------- */
+
+.footer {
+  padding: 25px 0;
+  background: var(--chrome-footer-bg, var(--chrome-paper));
+  color: var(--chrome-footer-fg, var(--chrome-ink));
+  border-top: var(--chrome-footer-rule, 1px solid var(--chrome-rule));
+}
+
+.footer .frame {
+  width: min(1450px, calc(100% - 96px));
+  max-width: none;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.footer .frame,
+.footer .frame a {
+  font: 500 11px/1.5 var(--chrome-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.footer .frame a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+.footer .frame a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* ---------- smaller screens ---------- */
+
+@media (max-width: 1000px) {
+  .site-header .edition {
+    display: none;
+  }
+}
+
+@media (max-width: 740px) {
+  .site-header .frame,
+  .footer .frame {
+    width: calc(100% - 32px);
+  }
+
+  .site-header .frame {
+    min-height: 78px;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 9px 0;
+  }
+
+  .site-header .site-tag {
+    width: 82px;
+  }
+
+  .site-header .site-tag img {
+    height: 42px;
+  }
+
+  .site-header nav {
+    gap: 10px;
+  }
+
+  .site-header nav a {
+    font-size: 14px;
+  }
+
+  .footer .frame {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
